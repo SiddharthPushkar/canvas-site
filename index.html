@@ -64,6 +64,12 @@
     .plugin .facts div { border-color: #505050; }
     .facts dd { text-align: right; font-weight: 700; }
     .download .button { margin-top: auto; }
+    .older { margin-top: 24px; padding: 40px; background: var(--panel); border-radius: 16px; }
+    .older > p { margin-top: 8px; color: var(--muted); }
+    .older-list { margin: 24px 0 0; padding: 0; list-style: none; font-size: 16px; }
+    .older-list li { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto auto; align-items: baseline; gap: 4px 32px; padding: 11px 0; border-top: 1px solid var(--line); }
+    .older-list .zip { color: var(--muted); }
+    .older-list a { font-weight: 700; }
 
     .setup { padding: 128px 0 0; }
     .setup .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 80px; }
@@ -134,7 +140,11 @@
       .downloads, .claude { padding: 72px 0; }
       .setup { padding-top: 80px; }
       .download-grid, .claude .wrap, .task { grid-template-columns: 1fr; }
-      .download { padding: 28px 24px; }
+      .download, .older { padding: 28px 24px; }
+      .older-list li { grid-template-columns: 1fr auto; }
+      .older-list .what { grid-row: 2; grid-column: 1 / -1; }
+      .older-list .zip { grid-row: 3; }
+      .older-list a { grid-row: 1; grid-column: 2; padding: 4px 0; }
       .steps > li { padding-left: 50px; }
       .command { flex-direction: column; }
       .prompts li:nth-child(2) { margin-left: 0; }
@@ -168,7 +178,7 @@
         <div class="hero-text">
           <p>Canvas is a design tool that runs on your computer. Draw, drag and type on an open canvas, and every frame is saved as an ordinary HTML file. Claude can work on the same frames while you watch.</p>
           <div class="actions">
-            <a class="button primary" href="downloads/canvas-0.25.0.zip" download="">Download Canvas</a>
+            <a class="button primary" href="downloads/canvas-0.26.0.zip" download="">Download Canvas</a>
             <a class="button dark" href="#plugin">Add the Claude plugin</a>
           </div>
         </div>
@@ -203,11 +213,11 @@
             <h3>Canvas</h3>
             <p>The design tool itself, with a sample page to try things on. It opens in its own window on Windows, or in your browser.</p>
             <dl class="facts">
-              <div><dt>Version</dt><dd>0.25.0</dd></div>
+              <div><dt>Version</dt><dd>0.26.0</dd></div>
               <div><dt>Size</dt><dd>633 KB zip</dd></div>
               <div><dt>You need</dt><dd>Node.js 20 or newer</dd></div>
             </dl>
-            <a class="button primary" href="downloads/canvas-0.25.0.zip" download="">Download Canvas</a>
+            <a class="button primary" href="downloads/canvas-0.26.0.zip" download="">Download Canvas</a>
           </article>
           <article class="download plugin">
             <svg class="plug" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M17 5v11M31 5v11" stroke-linecap="round"></path><path d="M10 16h28v8a14 14 0 0 1-28 0z" fill="#ee7027"></path><path d="M24 38v7" stroke-linecap="round"></path></svg>
@@ -220,6 +230,15 @@
             </dl>
             <a class="button primary" href="downloads/canvas-plugin-1.1.0.zip" download="">Download the plugin</a>
           </article>
+        </div>
+        <div class="older" id="older-versions">
+          <h3>Older versions of Canvas</h3>
+          <p>For going back if a newer version does not suit you.</p>
+          <ul class="older-list">
+            <li><strong>0.25.0</strong><span class="what">Copy the sections of a page into frames of their own, from a list</span><span class="zip">633 KB zip</span><a href="downloads/canvas-0.25.0.zip" download="" aria-label="Download Canvas 0.25.0">Download</a></li>
+            <li><strong>0.24.1</strong><span class="what">Clearer setup steps</span><span class="zip">631 KB zip</span><a href="downloads/canvas-0.24.1.zip" download="" aria-label="Download Canvas 0.24.1">Download</a></li>
+            <li><strong>0.24.0</strong><span class="what">First version to download here</span><span class="zip">631 KB zip</span><a href="downloads/canvas-0.24.0.zip" download="" aria-label="Download Canvas 0.24.0">Download</a></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -371,7 +390,7 @@
     <div class="wrap">
       <a class="brand" href="#top"><svg class="logo" viewBox="0 0 20 16" width="34" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="11" fill="none" stroke="#0d99ff" stroke-width="1.2"></rect><path d="M1 1h3v3H1zM16 1h3v3h-3zM1 12h3v3H1zM16 12h3v3h-3z" fill="#fff" stroke="#0d99ff"></path><path d="M6.91 5.97C6.75 5.46 7.23 4.99 7.74 5.16L17.02 8.35C17.57 8.54 17.62 9.3 17.09 9.55L13.12 11.45C12.99 11.52 12.88 11.62 12.81 11.75L11.03 15.35C10.77 15.88 10 15.82 9.83 15.26L6.91 5.97z" fill="#ee7027"></path></svg>Canvas</a>
       <nav aria-label="Downloads">
-        <a href="downloads/canvas-0.25.0.zip" download="">Download Canvas</a>
+        <a href="downloads/canvas-0.26.0.zip" download="">Download Canvas</a>
         <a href="downloads/canvas-plugin-1.1.0.zip" download="">Download the plugin</a>
       </nav>
     </div>
