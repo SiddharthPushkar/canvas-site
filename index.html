@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canvas</title>
+  <script>if (location.hash.length < 2) location.replace('home.html');</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -2 20 20'><rect x='2.5' y='2.5' width='15' height='11' fill='none' stroke='%230d99ff' stroke-width='1.2'/><path d='M1 1h3v3H1zM16 1h3v3h-3zM1 12h3v3H1zM16 12h3v3h-3z' fill='white' stroke='%230d99ff'/><path d='M6.91 5.97 C6.75 5.46 7.23 4.99 7.74 5.16 L17.02 8.35 C17.57 8.54 17.62 9.3 17.09 9.55 L13.12 11.45 C12.99 11.52 12.88 11.62 12.81 11.75 L11.03 15.35 C10.77 15.88 10 15.82 9.83 15.26 L6.91 5.97z' fill='%23ee7027'/></svg>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="boot.css">
+  <meta name="description" content="A design tool in your browser where every frame is a real HTML file, saved in a folder on your computer.">
+</head>
+<body>
+  <header id="topbar">
+    <a class="home" href="home.html" title="All files" aria-label="All files"><svg class="logo" viewBox="0 -2 20 20" width="20" height="20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="11" fill="none" stroke="#0d99ff" stroke-width="1.2"/><path d="M1 1h3v3H1zM16 1h3v3h-3zM1 12h3v3H1zM16 12h3v3h-3z" fill="white" stroke="#0d99ff"/><path d="M6.91 5.97 C6.75 5.46 7.23 4.99 7.74 5.16 L17.02 8.35 C17.57 8.54 17.62 9.3 17.09 9.55 L13.12 11.45 C12.99 11.52 12.88 11.62 12.81 11.75 L11.03 15.35 C10.77 15.88 10 15.82 9.83 15.26 L6.91 5.97z" fill="#ee7027"/></svg></a>
+    <div id="file"></div>
+    <span class="space"></span>
+    <div class="set">
+      <button id="undo" data-icon="undo" aria-label="Undo" title="Undo (Ctrl+Z)"></button>
+      <button id="redo" data-icon="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"></button>
+    </div>
+    <div class="set zoom">
+      <button id="zoom-out" data-icon="minus" aria-label="Zoom out" title="Zoom out (Ctrl+-)"></button>
+      <button id="zoom-fit" title="Fit all frames (Shift+1)">100%</button>
+      <button id="zoom-in" data-icon="plus" aria-label="Zoom in" title="Zoom in (Ctrl+=)"></button>
+    </div>
+    <div class="set">
+      <button id="help" data-icon="help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"></button>
+      <button id="panels" data-icon="panels" aria-pressed="false" aria-label="Hide panels" title="Hide panels (Ctrl+\)"></button>
+      <button id="full" data-icon="full" aria-pressed="false" aria-label="Full screen" title="Full screen"></button>
+    </div>
+    <button id="preview" hidden title="Open the main page in a new tab"><span data-icon="play"></span>Preview</button>
+  </header>
+
+  <aside id="left" aria-label="Frames and layers">
+    <div id="files"></div>
+    <div id="tree"></div>
+  </aside>
+
+  <main id="stage" aria-label="Canvas">
+    <div id="glide"><div id="world"></div></div>
+    <div id="hit"></div>
+    <div id="overlay"></div>
+    <div id="empty" hidden>
+      <h2>No frames yet</h2>
+      <p>Press F to draw a Web frame or D for a Design frame, paste HTML, or ask Claude to make a page.</p>
+    </div>
+    <div id="toolbar" role="toolbar" aria-label="Tools">
+      <button data-tool="select" data-icon="select" title="Move (V)" aria-label="Move"></button>
+      <button data-tool="hand" data-icon="hand" title="Hand (H, or hold Space)" aria-label="Hand"></button>
+      <span class="sep"></span>
+      <button data-tool="frame" data-icon="frame" title="Web frame: HTML (F)" aria-label="Web frame"></button>
+      <button data-tool="design" data-icon="design" title="Design frame: vector shapes (D)" aria-label="Design frame"></button>
+      <select id="preset" class="more" aria-label="Add a frame at a preset size" title="Frame sizes">
+        <option value="">Frame size</option>
+        <optgroup label="Web frame">
+          <option value="1440x900">Desktop 1440</option>
+          <option value="768x1024">Tablet 768</option>
+          <option value="390x844">Phone 390</option>
+        </optgroup>
+        <optgroup label="Design frame">
+          <option value="d1440x900">Desktop 1440 × 900</option>
+          <option value="d390x844">Phone 390 × 844</option>
+          <option value="d1080x1080">Square 1080 × 1080</option>
+          <option value="d400x400">Icon or logo 400 × 400</option>
+        </optgroup>
+      </select>
+      <span class="sep"></span>
+      <button id="shape" data-tool="rect" data-icon="rect" title="Rectangle (R)" aria-label="Rectangle"></button>
+      <button id="shape-more" data-icon="down" title="More shapes" aria-label="More shapes"></button>
+      <button data-tool="pen" data-icon="pen" title="Pen (P)" aria-label="Pen"></button>
+      <button data-tool="pencil" data-icon="pencil" title="Pencil (Shift+P)" aria-label="Pencil"></button>
+      <button data-tool="text" data-icon="text" title="Text (T)" aria-label="Text"></button>
+      <button id="components" data-icon="component" title="Insert component (Shift+I)" aria-label="Insert component"></button>
+      <span class="sep"></span>
+      <select id="insert" aria-label="Insert an element" title="Insert an element into a Web frame">
+        <option value="">Insert</option>
+        <option value="heading">Heading</option>
+        <option value="text">Text</option>
+        <option value="button">Button</option>
+        <option value="image">Image</option>
+        <option value="section">Section</option>
+      </select>
+    </div>
+    <div id="toast" role="status"></div>
+  </main>
+
+  <aside id="right" aria-label="Properties"></aside>
+  <script type="module" src="boot.js" data-app="main.js"></script>
+</body>
+</html>

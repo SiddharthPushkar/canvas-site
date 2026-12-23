@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4.5 2.5l8.5 5.5-8.500 5.500z' fill='%23f05829'/></svg>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="preview.css">
+  <link rel="stylesheet" href="boot.css">
+  <meta name="description" content="A design tool in your browser where every frame is a real HTML file, saved in a folder on your computer.">
+</head>
+<body class="preview">
+  <header id="bar">
+    <select id="which" aria-label="Page to preview" title="Page to preview"></select>
+    <div id="sizes" role="group" aria-label="Screen size">
+      <button type="button" data-width="0">Full width</button>
+      <button type="button" data-width="768">Tablet</button>
+      <button type="button" data-width="390">Phone</button>
+    </div>
+  </header>
+  <main id="view" aria-label="Page preview"></main>
+  <button type="button" id="toggle" aria-controls="versions" aria-label="Show versions" title="Show versions"></button>
+  <aside id="versions" aria-label="Versions">
+    <header><h2>Versions</h2><button type="button" id="close" class="ib" aria-label="Hide versions" title="Hide versions (Esc)">✕</button></header>
+    <div id="rows"></div>
+    <footer id="keep"></footer>
+  </aside>
+  <div id="toast" role="status"></div>
+  <script type="module" src="boot.js" data-app="preview.js"></script>
+</body>
+</html>

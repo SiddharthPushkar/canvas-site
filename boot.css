@@ -1,0 +1,18 @@
+/* The first screen of the online version. Colors come from style.css. */
+.start { width: min(460px, calc(100vw - 32px)); padding: 32px; border: 0; border-radius: 20px; background: var(--panel); color: var(--ink); box-shadow: var(--float); font-size: 14px; line-height: 1.5; }
+.start::backdrop { background: radial-gradient(var(--dots) 1px, transparent 1.4px) 0 0 / 16px 16px, var(--canvas); }
+.start h1 { margin: 0 0 10px; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.start p { margin: 0 0 10px; }
+.start .hint { color: var(--muted); font-size: 13px; }
+.start .choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.start button { height: 40px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-weight: 600; }
+.start button:hover { background: var(--field); }
+.start button.main { border-color: transparent; background: var(--ink); color: var(--panel); }
+.start button.main:hover { background: var(--brand); color: #1e1e1e; }
+.start button:disabled { opacity: .5; }
+.start .error { margin: 14px 0 0; color: var(--accent); }
+.start .error:empty { display: none; }
+.start.failed { position: fixed; inset: 0; z-index: 50; height: max-content; margin: auto; }
+.place { display: flex; align-items: center; gap: 8px; margin: -8px 0 16px; color: var(--muted); }
+.place button { height: 24px; padding: 0 6px; border: 0; border-radius: 6px; background: none; color: var(--accent); font-weight: 600; }
+.place button:hover { background: var(--field); }
