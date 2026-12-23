@@ -26,9 +26,18 @@
       <p id="count" role="status"></p>
       <select id="sort" aria-label="Sort files"><option value="edited">Last edited</option><option value="name">Name</option></select>
     </div>
+    <p id="place" class="place" hidden><span></span><button type="button">Change</button></p>
     <div id="cards"></div>
     <p id="none" hidden></p>
   </main>
+  <dialog id="folder" aria-labelledby="folder-title">
+    <form method="dialog">
+      <h2 id="folder-title">Where your files are saved</h2>
+      <div class="path"><input type="text" aria-label="Folder" autocomplete="off" spellcheck="false"><button type="button">Browse…</button></div>
+      <p role="status"></p>
+      <div class="choices"><button value="cancel">Cancel</button></div>
+    </form>
+  </dialog>
   <div id="toast" role="status"></div>
   <script type="module" src="boot.js" data-app="home.js"></script>
 </body>

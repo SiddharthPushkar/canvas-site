@@ -105,7 +105,7 @@ function draw(force = false) {
 
 async function refresh(force = false) {
   if (renaming) return;
-  try { files = (await call('GET', '/api/home')).files; draw(force); } catch (error) { if (files.length) toast(error.message); else problem(error); }
+  try { const home = await call('GET', '/api/home'); if (home.problem) { files = []; draw(true); return problem(new Error(home.problem)); } files = home.files; draw(force); } catch (error) { if (files.length) toast(error.message); else problem(error); }
 }
 // Stays on the page, so an empty list is never a mystery. The page tries again by itself.
 let retry;
@@ -117,6 +117,64 @@ function problem(error) {
   retry = setTimeout(refresh, 2000);
 }
 
+/* ---------- The folder with the files ---------- */
+
+// The online version has its own line and choice (web/boot.js); there the server gives no folder.
+const place = $('place'), dialog = $('folder');
+async function showPlace() {
+  const { folder } = await call('GET', '/api/folder').catch(() => ({}));
+  place.hidden = !folder;
+  place.firstChild.textContent = place.firstChild.title = folder ? `Saved in ${folder}` : '';
+  return folder;
+}
+{
+  const path = dialog.querySelector('input'), browse = dialog.querySelector('.path button'), status = dialog.querySelector('p'), choices = dialog.querySelector('.choices'), cancel = choices.firstElementChild;
+  let asked = 0, timer, busy = false;
+  const count = (n) => `${n} ${n === 1 ? 'file' : 'files'}`;
+  const offer = (text, ...buttons) => { status.textContent = text; choices.replaceChildren(cancel, ...buttons); };
+  const work = (on) => { busy = on; dialog.querySelectorAll('button, input').forEach((el) => { el.disabled = on; }); };
+  const use = (label, folder, move, main) => h('button', {
+    type: 'button', className: main ? 'main' : '', textContent: label,
+    onclick: async () => {
+      work(true);
+      status.textContent = move ? 'Moving your files. This can take a while if there are many pictures.' : 'Opening the folder…';
+      try {
+        const { from, left } = await call('POST', '/api/folder', { folder, move });
+        dialog.close();
+        toast(left ? `Your files are now in ${folder}. Some could not be removed from ${from}.` : move ? `Your files are now in ${folder}` : `Now using ${folder}`);
+        await showPlace();
+        await refresh(true);
+      } catch (error) { status.textContent = error.message; } finally { work(false); }
+    },
+  });
+  const check = async () => {
+    const turn = ++asked;
+    try {
+      const { folder, kind, nested, files: there } = await call('POST', '/api/folder/check', { folder: path.value });
+      if (turn !== asked) return;
+      const into = nested ? `That folder has other things in it, so Canvas uses ${folder}. ` : '';
+      if (kind === 'current') offer('Your files are saved here now. Choose another folder to change it.');
+      else if (kind === 'canvas') offer(`${into}There ${there === 1 ? 'is' : 'are'} already ${count(there)} in it. Your current files stay where they are.`, use('Open this folder', folder, false, true));
+      else if (!files.length) offer(`${into}The folder is empty.`, use('Use this folder', folder, false, true));
+      else offer(`${into}Move your ${count(files.length)} there, or leave them and start with an empty folder?`, use('Start empty', folder, false), use(`Move ${files.length === 1 ? 'file' : 'files'}`, folder, true, true));
+    } catch (error) { if (turn === asked) offer(error.message); }
+  };
+  place.lastElementChild.onclick = async () => { path.value = await showPlace() ?? ''; offer(''); dialog.showModal(); path.select(); check(); };
+  path.oninput = () => { asked++; offer(''); clearTimeout(timer); timer = setTimeout(check, 350); };
+  path.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); check(); } };
+  browse.onclick = async () => {
+    work(true);
+    offer('Choose a folder in the window that opens.');
+    let folder = null, wrong = '';
+    try { ({ folder } = await call('POST', '/api/folder/pick', {})); } catch (error) { wrong = error.message; }
+    work(false);
+    if (folder) path.value = folder;
+    if (wrong) offer(wrong); else check();
+  };
+  dialog.addEventListener('cancel', (e) => { if (busy) e.preventDefault(); });
+  showPlace();
+}
+
 /* ---------- Actions ---------- */
 
 const pick = h('input', { type: 'file', accept: '.fig', hidden: true, onchange: () => { const [file] = pick.files; if (file) importFigma(file, open); pick.value = ''; } });
@@ -126,7 +184,7 @@ $('new').onclick = run(async () => open((await call('POST', '/api/files/create',
 search.oninput = () => draw();
 sort.value = localStorage.getItem('canvas-sort') === 'name' ? 'name' : 'edited';
 sort.onchange = () => { localStorage.setItem('canvas-sort', sort.value); draw(); };
-addEventListener('keydown', (e) => { if (e.key === '/' && !e.target.closest('input, select')) { e.preventDefault(); search.focus(); } if (e.key === 'Escape' && e.target === search) { search.value = ''; draw(); } });
+addEventListener('keydown', (e) => { if (e.key === '/' && !e.target.closest('input, select, dialog')) { e.preventDefault(); search.focus(); } if (e.key === 'Escape' && e.target === search) { search.value = ''; draw(); } });
 addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.toggle('drop', [...e.dataTransfer.items].some((i) => i.kind === 'file')); });
 addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.classList.remove('drop'); });
 addEventListener('drop', (e) => { e.preventDefault(); document.body.classList.remove('drop'); const list = [...e.dataTransfer.files], file = list.find(isFig) ?? list[0]; if (file) importFigma(file, open); });
@@ -135,4 +193,4 @@ addEventListener('pageshow', (e) => { if (e.persisted) refresh(); });
 
 refresh();
 let timer;
-new EventSource('/api/events').onmessage = () => { clearTimeout(timer); timer = setTimeout(refresh, 600); };
+new EventSource('/api/events').onmessage = () => { clearTimeout(timer); timer = setTimeout(() => { refresh(); showPlace(); }, 600); };

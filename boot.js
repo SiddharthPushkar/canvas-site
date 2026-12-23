@@ -1,4 +1,5 @@
-// Remembers which folder the user chose, for the pages and the service worker: { root, kind: 'folder' | 'browser' }.
+// Remembers which folder the user chose, for the pages and the service worker: { root, kind: 'folder' | 'browser', designs }.
+// `designs` is true when the folder holds the designs themselves, and not a folder "frames" with them.
 function store(mode, use) {
   return new Promise((resolve, reject) => {
     const open = indexedDB.open('canvas', 1);
@@ -39,11 +40,12 @@ tabs.onmessage = (e) => { if (e.data === 'moved') location.reload(); }; // anoth
 const tell = (message) => navigator.serviceWorker.controller?.postMessage(message);
 
 // Changes made by other programs, such as Claude or a code editor.
-async function follow(root) {
+async function follow({ root, designs }) {
+  const inCanvas = (path) => (designs && !path.startsWith('.canvas/') ? `frames/${path}` : path);
   if ('FileSystemObserver' in window) {
     try {
       const seen = new FileSystemObserver((records) => {
-        const changed = records.map((r) => r.relativePathComponents.join('/')).filter((p) => !p.endsWith('.crswap'));
+        const changed = records.map((r) => inCanvas(r.relativePathComponents.join('/'))).filter((p) => !p.endsWith('.crswap'));
         if (changed.length) tell({ changed });
       });
       await seen.observe(root, { recursive: true });
@@ -61,7 +63,7 @@ async function follow(root) {
     };
     try {
       if (!document.hidden) {
-        await walk(await root.getDirectoryHandle('frames'), 'frames');
+        await walk(designs ? root : await root.getDirectoryHandle('frames'), 'frames');
         const changed = before ? [...new Set([...now.keys(), ...before.keys()])].filter((p) => now.get(p) !== before.get(p)) : [];
         before = now;
         if (changed.length) tell({ changed });
@@ -76,8 +78,27 @@ async function follow(root) {
 
 async function has(dir, name) { try { await dir.getDirectoryHandle(name); return true; } catch { return false; } }
 
+// Folders in folders with Canvas frames in them: <file>/<page>/<frame>.html
+async function holdsDesigns(root) {
+  let looked = 0;
+  for await (const file of root.values()) {
+    if (file.kind !== 'directory' || file.name.startsWith('.')) continue;
+    for await (const page of file.values()) {
+      if (page.kind !== 'directory') continue;
+      for await (const frame of page.values()) {
+        if (++looked > 500) return false;
+        if (frame.kind === 'file' && /\.html$/i.test(frame.name) && /<meta[^>]*name=["']canvas["']/i.test(await (await frame.getFile()).slice(0, 5000).text())) return true;
+      }
+    }
+  }
+  return false;
+}
+
 async function pickFolder() {
   let root = await window.showDirectoryPicker({ id: 'canvas', mode: 'readwrite' });
+  if (!await has(root, 'frames') && await holdsDesigns(root)) return { root, kind: 'folder', designs: true };
+  // Browsers do not follow links, and Canvas on Windows makes "frames" one when another folder is chosen for the files.
+  if (!await has(root, 'frames') && await has(root, '.canvas')) throw new Error('The files of this Canvas are in another folder, which the browser cannot reach from here. Choose that folder instead. Canvas on your computer shows it on the home page, after “Saved in”.');
   // A Canvas folder has "frames" in it. In a folder with other things, Canvas makes a folder of its own.
   if (!await has(root, 'frames')) {
     let empty = true;
@@ -135,7 +156,7 @@ function ask(place, change = false) {
       : canPick ? 'Choose a folder on your computer. Every frame is saved there as an ordinary HTML file, and nothing is uploaded.'
       : 'Your designs are saved in this browser, and nothing is uploaded. To save them as files in a folder, open this page in Chrome or Edge on a computer.';
     const box = make('dialog', { className: 'start' }, make('h1', { textContent: title }), make('p', { textContent: text }),
-      ...(canPick && !again ? [make('p', { className: 'hint', textContent: 'Do you use Canvas on this computer already? Choose its folder to open the same files. Designs saved in this browser are lost if you clear its data.' })] : []),
+      ...(canPick && !again ? [make('p', { className: 'hint', textContent: 'Do you use Canvas on this computer already? Choose the folder your files are saved in to open them here. Designs saved in this browser are lost if you clear its data.' })] : []),
       make('div', { className: 'choices' }, ...buttons), error);
     box.addEventListener('cancel', (e) => { e.preventDefault(); if (change) { box.close(); box.remove(); resolve(null); } });
     box.addEventListener('keydown', (e) => e.stopPropagation());
@@ -147,7 +168,7 @@ function ask(place, change = false) {
 async function choose(place, change) {
   const chosen = await ask(place, change);
   if (!chosen) return null;
-  await writeStore({ root: chosen.root, kind: chosen.kind });
+  await writeStore({ root: chosen.root, kind: chosen.kind, designs: !!chosen.designs });
   await resetServer();
   return chosen;
 }
@@ -168,10 +189,12 @@ async function connect() {
 try {
   await connect();
   let place = await readStore();
+  // A folder that was deleted or renamed: ask again.
+  if (place.root) try { await place.root.keys().next(); } catch (error) { if (error.name === 'NotFoundError') place = {}; }
   const ready = place.root && (place.kind === 'browser' || await place.root.queryPermission({ mode: 'readwrite' }) === 'granted');
   if (!ready) place = await choose(place);
   setInterval(() => tell('awake'), 20000);
-  if (place.kind === 'folder') follow(place.root);
+  if (place.kind === 'folder') follow(place);
   const tools = document.querySelector('.home .tools');
   if (tools) {
     tools.after(make('p', { className: 'place' }, make('span', { textContent: place.kind === 'folder' ? `Saved on this computer, in “${place.root.name}”` : 'Saved in this browser' }),

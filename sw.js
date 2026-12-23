@@ -1,6 +1,7 @@
-// Canvas 0.22.0, online version. Made by web/build.mjs.
-const VERSION = "0.22.0";
-// Remembers which folder the user chose, for the pages and the service worker: { root, kind: 'folder' | 'browser' }.
+// Canvas 0.23.1, online version. Made by web/build.mjs.
+const VERSION = "0.23.1";
+// Remembers which folder the user chose, for the pages and the service worker: { root, kind: 'folder' | 'browser', designs }.
+// `designs` is true when the folder holds the designs themselves, and not a folder "frames" with them.
 function store(mode, use) {
   return new Promise((resolve, reject) => {
     const open = indexedDB.open('canvas', 1);
@@ -19,7 +20,8 @@ const writeStore = (place) => store('readwrite', (s) => s.put(place, 'place'));
 // Stand-ins for the parts of Node.js that server.mjs uses, on top of a folder the browser may write to.
 // build.mjs puts this file and server.mjs together into sw.js. Paths look like /canvas/frames/<file>/…
 
-function nodeFor(root, version, onwrite) {
+// With `designs`, the folder holds the designs themselves: it stands for /canvas/frames, and has .canvas in it.
+function nodeFor(root, designs, version, onwrite) {
   const ROOT = '/canvas';
 
   /* path */
@@ -59,7 +61,7 @@ function nodeFor(root, version, onwrite) {
   }
 
   /* fs */
-  const partsOf = (p) => clean(p).split('/').slice(2);
+  const partsOf = (p) => clean(p).split('/').slice(designs && clean(p).startsWith(`${ROOT}/frames`) ? 3 : 2);
   // The browser's errors get the codes that Node.js would give.
   const coded = (error) => {
     if (error.name === 'NotFoundError' || error.name === 'TypeMismatchError') return Object.assign(new Error('That no longer exists'), { code: 'ENOENT' });
@@ -260,7 +262,10 @@ const PORT = Number(process.env.PORT) || 4400;
 const GAP = 120;
 const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version; // of the running server; the desktop app compares it with the file
 
-for (const dir of [FRAMES, DATA, TRASH]) fs.mkdirSync(dir, { recursive: true });
+const PLACES = path.join(DATA, 'folders'); // positions and order for design folders that are not in use now
+
+for (const dir of [DATA, TRASH]) fs.mkdirSync(dir, { recursive: true });
+try { fs.mkdirSync(FRAMES, { recursive: true }); } catch { /* a link to a folder that is away, see readTree() */ }
 
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -314,6 +319,10 @@ async function move(from, to) {
   for (let tries = 0; ; tries++) {
     try { return await fsp.rename(from, to); } catch (error) {
       if (error.code === 'ENOENT') throw fail(404, 'That no longer exists');
+      if (error.code === 'EXDEV') { // the designs can be on another drive than .canvas
+        try { await fsp.cp(from, to, { recursive: true, preserveTimestamps: true }); } catch (problem) { await fsp.rm(to, { recursive: true, force: true }).catch(() => {}); throw problem; }
+        return await fsp.rm(from, { recursive: true, force: true, maxRetries: 8, retryDelay: 60 });
+      }
       if (tries > 8 || !['EPERM', 'EBUSY', 'EACCES'].includes(error.code)) throw error;
       await new Promise((resolve) => setTimeout(resolve, 60));
     }
@@ -329,7 +338,10 @@ async function readTree() {
   const known = await readOrder();
   const arrange = (names, order) => [...order.filter((n) => names.includes(n)), ...names.filter((n) => !order.includes(n))];
   const tree = {};
-  for (const file of arrange(await foldersIn(FRAMES), Object.keys(known))) {
+  let names;
+  try { names = await foldersIn(FRAMES); } catch { throw fail(503, 'The folder with your files was not found. Connect its drive, or choose another folder on the home page.'); }
+  watchFrames();
+  for (const file of arrange(names, Object.keys(known))) {
     tree[file] = arrange(await foldersIn(path.join(FRAMES, file)), known[file] ?? []);
   }
   if (JSON.stringify(tree) !== JSON.stringify(known)) await fsp.writeFile(ORDER, JSON.stringify(tree, null, 2) + '\n');
@@ -380,11 +392,13 @@ function versionOf(html) {
   const attr = (name) => unescapeAttr(tag.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? '');
   return { of: attr('content'), section: attr('data-section'), number: Number(attr('data-number')) || 1, at: attr('data-at') };
 }
+const clients = new Set(); // open tabs, waiting for changes
+let timer;
 const VERSION_PAUSE = 3 * 60 * 1000; // a break this long starts a new version
 const rounds = new Map();   // "page/frame/section" -> { by, last }: the round of edits in progress
 const savedHere = new Set(); // content hashes written by the editor, to tell them from outside edits
 
-let assetRev = 0;
+let assetRev = 0, watcher = null;
 
 // On a page with many frames, plain drawings load when they come into view. Web frames, versions and
 // components are needed for links between frames, so those always load.
@@ -444,7 +458,7 @@ async function getState(asked) {
 
 // Earlier versions kept every frame directly in ./frames. Move those into a first file and page.
 async function upgrade() {
-  const loose = (await fsp.readdir(FRAMES)).filter((n) => /\.html$/i.test(n));
+  const loose = (await fsp.readdir(FRAMES).catch(() => [])).filter((n) => /\.html$/i.test(n));
   if (!loose.length) return;
   const { page } = await getState();
   const layout = await readLayout();
@@ -467,7 +481,9 @@ for (const name of await fsp.readdir(DATA)) if (/^import-[0-9a-f-]{36}(\.fig)?$/
 
 // One card per file: its pages, when it was last edited, and the frame shown on the card.
 async function getHome() {
-  const tree = await readTree(), layout = await readLayout(), files = [];
+  let tree;
+  try { tree = await readTree(); } catch (error) { if (error.status !== 503) throw error; return { version: VERSION, files: [], problem: error.message }; }
+  const layout = await readLayout(), files = [];
   for (const [name, pages] of Object.entries(tree)) {
     let edited = 0, count = 0, cover = null;
     for (const page of pages) {
@@ -584,16 +600,21 @@ async function importFigma(req, res, url) {
 }
 
 // Live updates
-const clients = new Set();
-let timer;
 function announce() {
   clearTimeout(timer);
   timer = setTimeout(() => { for (const res of clients) res.write('data: changed\n\n'); }, 80);
 }
-fs.watch(FRAMES, { recursive: true }, (_event, file) => {
-  if (file && !/\.html$/i.test(file) && path.extname(file) && path.basename(file) !== 'styles.json' && !/[0-9a-f]{40}\.\w+$/.test(file)) assetRev++;
-  announce();
-});
+// Starts again by itself after the folder was changed or its drive was away.
+function watchFrames() {
+  if (watcher) return;
+  watcher = fs.watch(FRAMES, { recursive: true }, (_event, file) => {
+    if (file && !/\.html$/i.test(file) && path.extname(file) && path.basename(file) !== 'styles.json' && !/[0-9a-f]{40}\.\w+$/.test(file)) assetRev++;
+    announce();
+  }) ?? {};
+  watcher.on?.('error', stopWatching);
+}
+function stopWatching() { watcher?.close?.(); watcher = null; }
+await readTree().catch(() => {});
 fs.watch(DATA, (_event, file) => { if (file === 'layout.json') announce(); });
 setInterval(() => { for (const res of clients) res.write(': ping\n\n'); }, 25000).unref();
 
@@ -616,6 +637,42 @@ async function uniqueName(dir, wanted) {
   return name;
 }
 
+/* The folder with the designs (folder.mjs). The online version has its own choice of folder. */
+
+const canMove = process.platform === 'win32';
+const placeFile = (folder) => path.join(PLACES, `${hashOf(folder.toLowerCase())}.json`);
+const folderTools = async () => {
+  if (!canMove) throw fail(404, 'The folder can only be changed on Windows');
+  return { ...await import('./folder.mjs'), about: { frames: FRAMES, root: ROOT, known: (folder) => fs.statSync(placeFile(folder), { throwIfNoEntry: false }) } };
+};
+
+async function changeFolder({ folder: wanted, move }) {
+  const { checkFolder: check, useFolder, about } = await folderTools();
+  const { folder, kind } = await check(wanted, about);
+  if (kind === 'current') return { folder };
+  if (move && kind !== 'empty') throw fail(400, 'That folder is no longer empty');
+  const layout = await readLayout(), order = await readOrder();
+  stopWatching();
+  try {
+    const { from, left } = await useFolder(folder, { ...about, move });
+    if (!move) { // each folder keeps its own positions
+      await fsp.mkdir(PLACES, { recursive: true });
+      await fsp.writeFile(placeFile(from), JSON.stringify({ folder: from, layout, order }, null, 2) + '\n');
+      let kept = {};
+      try { kept = JSON.parse(await fsp.readFile(placeFile(folder), 'utf8')); } catch { /* not used before */ }
+      await writeLayout(kept.layout ?? {});
+      await fsp.writeFile(ORDER, JSON.stringify(kept.order ?? {}, null, 2) + '\n');
+    }
+    await fsp.rm(placeFile(folder), { force: true });
+    await fsp.rm(SELECTION, { force: true });
+    return { folder, from, left };
+  } finally {
+    assetRev++;
+    await readTree().catch(() => {});
+    announce();
+  }
+}
+
 const cleanBox = (b) => {
   const box = { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.w), h: Math.round(b.h), auto: !!b.auto };
   if (![box.x, box.y, box.w, box.h].every(Number.isFinite)) throw fail(400, 'Invalid frame size');
@@ -625,6 +682,14 @@ const cleanBox = (b) => {
 const api = {
   'GET /api/home': () => getHome(),
   'GET /api/state': (_data, url) => getState(url.searchParams.get('page')),
+
+  'GET /api/folder': async () => {
+    if (!canMove) return {};
+    const { folderOf } = await folderTools();
+    return { folder: folderOf(FRAMES) };
+  },
+  'POST /api/folder/check': async ({ folder }) => { const { checkFolder: check, about } = await folderTools(); return check(folder, about); },
+  'POST /api/folder': changeFolder,
 
   'PUT /api/layout': async ({ page, boxes }) => {
     splitPage(page);
@@ -832,6 +897,12 @@ const server = http.createServer(async (req, res) => {
     if (route === 'POST /api/figma') return await importFigma(req, res, url);
     if (route === 'POST /api/figma/paste') return await pasteFigma(req, res, url);
     if (route === 'POST /api/pictures') return await addPicture(req, res, url);
+    if (route === 'POST /api/folder/pick') { // not in the queue: it waits for the user
+      const { pickFolder, folderOf } = await folderTools(), folder = await pickFolder(folderOf(FRAMES));
+      res.writeHead(200, { 'content-type': MIME['.json'], 'cache-control': 'no-store' });
+      res.end(JSON.stringify({ folder }));
+      return;
+    }
     if (Object.hasOwn(api, route)) {
       const data = req.method === 'GET' ? undefined : await body(req);
       const result = await exclusive(() => api[route](data, url));
@@ -867,11 +938,11 @@ const tabs = new BroadcastChannel('canvas');
 let running = null;
 
 async function start() {
-  const { root } = await readStore();
+  const { root, designs } = await readStore();
   if (!root) throw Object.assign(new Error('Choose a folder first'), { status: 503 });
   if (root.queryPermission && await root.queryPermission({ mode: 'readwrite' }) !== 'granted') throw Object.assign(new Error('Reload the page to open your folder again'), { status: 503 });
-  for (const parts of [['frames'], ['.canvas', 'trash']]) { let dir = root; for (const part of parts) dir = await dir.getDirectoryHandle(part, { create: true }); }
-  const node = nodeFor(root, VERSION, () => tabs.postMessage('changed'));
+  for (const parts of [...(designs ? [] : [['frames']]), ['.canvas', 'trash']]) { let dir = root; for (const part of parts) dir = await dir.getDirectoryHandle(part, { create: true }); }
+  const node = nodeFor(root, designs, VERSION, () => tabs.postMessage('changed'));
   await startServer(node.modules);
   node.listen();
   return node;
