@@ -1,4 +1,4 @@
-const DOWNLOADS = {"app":"downloads/canvas-0.24.0.zip","plugin":"downloads/canvas-plugin-1.1.0.zip"};
+const DOWNLOADS = {"app":"downloads/canvas-0.24.1.zip","plugin":"downloads/canvas-plugin-1.1.0.zip"};
 // Remembers which folder the user chose, for the pages and the service worker: { root, kind: 'folder' | 'browser', designs }.
 // `designs` is true when the folder holds the designs themselves, and not a folder "frames" with them.
 function store(mode, use) {
@@ -79,7 +79,7 @@ async function follow({ root, designs }) {
 
 // The download starts at once, and a window says what to do next.
 function nextSteps(kind) {
-  const code = (text) => make('code', { textContent: text }), step = (...parts) => make('li', {}, ...parts);
+  const code = (text, className = '') => make('code', { textContent: text, className }), step = (...parts) => make('li', {}, ...parts);
   const link = (text, href) => make('a', { textContent: text, href, target: '_blank', rel: 'noopener' });
   const [title, note, ...steps] = kind === 'app' ? ['Set up the Canvas app', 'The app is for Windows. It works without the internet, can import .fig files, and connects to Claude.',
     step('Install ', link('Node.js', 'https://nodejs.org'), ', version 20 or newer, if you do not have it.'),
@@ -87,8 +87,8 @@ function nextSteps(kind) {
     step('Open ', code('Canvas.exe'), ' in it. If Windows does not know the app, choose More info, then Run anyway.')]
     : ['Set up the Claude plugin', 'Claude Code can then see what you select in the Canvas app and edit your frames. It does not work with Canvas in the browser, so get the app first.',
       step('Unzip the download, and keep the ', code('canvas-plugin'), ' folder. Claude reads the plugin from there.'),
-      step('Open a terminal in that folder and run:', code('claude plugin marketplace add ./')),
-      step('Then run this, with the folder of your Canvas app:', code('claude plugin install canvas@canvas-local --config canvas_folder="C:\\canvas"')),
+      step('Open a terminal in that folder and run:', code('claude plugin marketplace add ./', 'command')),
+      step('Then run this, with the folder of your Canvas app:', code('claude plugin install canvas@canvas-local --config canvas_folder="C:\\canvas"', 'command')),
       step('Start a new Claude session.')];
   const box = make('dialog', { className: 'start steps' }, make('h1', { textContent: title }), make('p', { textContent: note }), make('ol', {}, ...steps),
     make('div', { className: 'choices' }, make('button', { type: 'button', className: 'main', textContent: 'Done', onclick: () => box.close() }), make('a', { href: DOWNLOADS[kind], download: '', textContent: 'Download again' })));

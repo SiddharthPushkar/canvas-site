@@ -23,7 +23,7 @@
 .steps ol { margin: 16px 0 0; padding-left: 20px; }
 .steps li { margin-bottom: 10px; }
 .steps code { padding: 1px 5px; border-radius: 5px; background: var(--field); font: 12.5px/1.5 ui-monospace, Consolas, monospace; user-select: all; }
-.steps li > code:last-child { display: block; margin-top: 4px; padding: 7px 10px; overflow-wrap: anywhere; }
+.steps code.command { display: block; margin-top: 4px; padding: 7px 10px; overflow-wrap: anywhere; }
 .steps .choices { align-items: center; gap: 16px; }
 #top .downloads { display: flex; gap: 8px; }
 #top #search { margin-left: auto; }
