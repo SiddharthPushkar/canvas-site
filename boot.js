@@ -1,3 +1,4 @@
+const DOWNLOADS = {"app":"downloads/canvas-0.24.0.zip","plugin":"downloads/canvas-plugin-1.1.0.zip"};
 // Remembers which folder the user chose, for the pages and the service worker: { root, kind: 'folder' | 'browser', designs }.
 // `designs` is true when the folder holds the designs themselves, and not a folder "frames" with them.
 function store(mode, use) {
@@ -17,7 +18,7 @@ const writeStore = (place) => store('readwrite', (s) => s.put(place, 'place'));
 
 // Starts the online version: asks where designs are saved, then loads the same app as on the desktop.
 // build.mjs puts store.js in front of this, and names the app's script in data-app.
-/* global readStore, writeStore */
+/* global readStore, writeStore, DOWNLOADS */
 
 const app = document.querySelector('script[data-app]').dataset.app;
 const canPick = 'showDirectoryPicker' in window;
@@ -73,6 +74,30 @@ async function follow({ root, designs }) {
   };
   look();
 }
+
+/* ---------- Downloads ---------- */
+
+// The download starts at once, and a window says what to do next.
+function nextSteps(kind) {
+  const code = (text) => make('code', { textContent: text }), step = (...parts) => make('li', {}, ...parts);
+  const link = (text, href) => make('a', { textContent: text, href, target: '_blank', rel: 'noopener' });
+  const [title, note, ...steps] = kind === 'app' ? ['Set up the Canvas app', 'The app is for Windows. It works without the internet, can import .fig files, and connects to Claude.',
+    step('Install ', link('Node.js', 'https://nodejs.org'), ', version 20 or newer, if you do not have it.'),
+    step('Unzip the download, and keep the ', code('canvas'), ' folder where you like.'),
+    step('Open ', code('Canvas.exe'), ' in it. If Windows does not know the app, choose More info, then Run anyway.')]
+    : ['Set up the Claude plugin', 'Claude Code can then see what you select in the Canvas app and edit your frames. It does not work with Canvas in the browser, so get the app first.',
+      step('Unzip the download, and keep the ', code('canvas-plugin'), ' folder. Claude reads the plugin from there.'),
+      step('Open a terminal in that folder and run:', code('claude plugin marketplace add ./')),
+      step('Then run this, with the folder of your Canvas app:', code('claude plugin install canvas@canvas-local --config canvas_folder="C:\\canvas"')),
+      step('Start a new Claude session.')];
+  const box = make('dialog', { className: 'start steps' }, make('h1', { textContent: title }), make('p', { textContent: note }), make('ol', {}, ...steps),
+    make('div', { className: 'choices' }, make('button', { type: 'button', className: 'main', textContent: 'Done', onclick: () => box.close() }), make('a', { href: DOWNLOADS[kind], download: '', textContent: 'Download again' })));
+  box.addEventListener('close', () => box.remove());
+  box.addEventListener('keydown', (e) => e.stopPropagation());
+  document.body.append(box);
+  box.showModal();
+}
+const downloadLink = (kind, text) => make('a', { href: DOWNLOADS[kind], download: '', textContent: text, onclick: () => nextSteps(kind) });
 
 /* ---------- Where designs are saved ---------- */
 
@@ -159,7 +184,8 @@ function ask(place, change = false) {
       : 'Your designs are saved in this browser, and nothing is uploaded. To save them as files in a folder, open this page in Chrome or Edge on a computer.';
     const box = make('dialog', { className: 'start' }, make('h1', { textContent: title }), make('p', { textContent: text }),
       ...(canPick && !again ? [make('p', { className: 'hint', textContent: 'Do you use Canvas on this computer already? Choose the folder your files are saved in to open them here. Designs saved in this browser are lost if you clear its data.' })] : []),
-      make('div', { className: 'choices' }, ...buttons), error);
+      make('div', { className: 'choices' }, ...buttons), error,
+      ...(change ? [] : [make('p', { className: 'get' }, 'Or work on your computer: ', downloadLink('app', 'Download the app'), downloadLink('plugin', 'Claude plugin'))]));
     box.addEventListener('cancel', (e) => { e.preventDefault(); if (change) { box.close(); box.remove(); resolve(null); } });
     box.addEventListener('keydown', (e) => e.stopPropagation());
     document.body.append(box);
@@ -197,6 +223,7 @@ try {
   if (!ready) place = await choose(place);
   setInterval(() => tell('awake'), 20000);
   if (place.kind === 'folder') follow(place);
+  document.querySelector('.home #top')?.append(make('nav', { className: 'downloads', ariaLabel: 'Downloads' }, downloadLink('plugin', 'Claude plugin'), downloadLink('app', 'Download app')));
   const tools = document.querySelector('.home .tools');
   if (tools) {
     tools.after(make('p', { className: 'place' }, make('span', { textContent: place.kind === 'folder' ? `Saved on this computer, in “${place.root.name}”` : 'Saved in this browser' }),
