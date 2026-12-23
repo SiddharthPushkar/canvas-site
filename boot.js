@@ -78,25 +78,27 @@ async function follow({ root, designs }) {
 
 async function has(dir, name) { try { await dir.getDirectoryHandle(name); return true; } catch { return false; } }
 
-// Folders in folders with Canvas frames in them: <file>/<page>/<frame>.html
-async function holdsDesigns(root) {
+// Whether there are Canvas frames this many folders down: 2 is <file>/<page>/<frame>.html, seen from the designs folder.
+async function holdsFrames(root, depth) {
   let looked = 0;
-  for await (const file of root.values()) {
-    if (file.kind !== 'directory' || file.name.startsWith('.')) continue;
-    for await (const page of file.values()) {
-      if (page.kind !== 'directory') continue;
-      for await (const frame of page.values()) {
-        if (++looked > 500) return false;
-        if (frame.kind === 'file' && /\.html$/i.test(frame.name) && /<meta[^>]*name=["']canvas["']/i.test(await (await frame.getFile()).slice(0, 5000).text())) return true;
-      }
+  const look = async (dir, down) => {
+    for await (const entry of dir.values()) {
+      if (++looked > 1000) return false;
+      if (down) { if (entry.kind === 'directory' && !entry.name.startsWith('.') && await look(entry, down - 1)) return true; }
+      else if (entry.kind === 'file' && /\.html$/i.test(entry.name) && /<meta[^>]*name=["']canvas["']/i.test(await (await entry.getFile()).slice(0, 5000).text())) return true;
     }
-  }
-  return false;
+    return false;
+  };
+  return look(root, depth);
 }
 
 async function pickFolder() {
   let root = await window.showDirectoryPicker({ id: 'canvas', mode: 'readwrite' });
-  if (!await has(root, 'frames') && await holdsDesigns(root)) return { root, kind: 'folder', designs: true };
+  if (root.name === '.canvas') throw new Error('“.canvas” holds what Canvas remembers, such as frame positions, and not your designs. Choose the folder your designs are in.');
+  if (!await has(root, 'frames') && await holdsFrames(root, 2)) return { root, kind: 'folder', designs: true };
+  if (!await has(root, 'frames')) for (const [depth, what] of [[1, 'one project'], [0, 'one page of a project']]) {
+    if (await holdsFrames(root, depth)) throw new Error(`“${root.name}” is ${what}. Choose the folder that holds all your projects.`);
+  }
   // Browsers do not follow links, and Canvas on Windows makes "frames" one when another folder is chosen for the files.
   if (!await has(root, 'frames') && await has(root, '.canvas')) throw new Error('The files of this Canvas are in another folder, which the browser cannot reach from here. Choose that folder instead. Canvas on your computer shows it on the home page, after “Saved in”.');
   // A Canvas folder has "frames" in it. In a folder with other things, Canvas makes a folder of its own.

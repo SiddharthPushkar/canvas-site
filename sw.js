@@ -1,5 +1,5 @@
-// Canvas 0.23.1, online version. Made by web/build.mjs.
-const VERSION = "0.23.1";
+// Canvas 0.23.2, online version. Made by web/build.mjs.
+const VERSION = "0.23.2";
 // Remembers which folder the user chose, for the pages and the service worker: { root, kind: 'folder' | 'browser', designs }.
 // `designs` is true when the folder holds the designs themselves, and not a folder "frames" with them.
 function store(mode, use) {
