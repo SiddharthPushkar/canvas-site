@@ -188,7 +188,7 @@
         <div class="hero-text">
           <p>Canvas is a design tool that runs on your computer. Draw, drag and type on an open canvas, and every frame is saved as an ordinary HTML file. Claude can work on the same frames while you watch.</p>
           <div class="actions">
-            <a class="button primary" href="downloads/canvas-0.31.0-alpha.zip" download="">Download Canvas</a>
+            <a class="button primary" href="downloads/canvas-0.35.0-alpha.zip" download="">Download Canvas</a>
             <a class="button dark" href="#plugin">Add the Claude plugin</a>
           </div>
           <p class="alpha-note">Canvas is in alpha testing. Things may break or change between versions, so keep a copy of your designs.</p>
@@ -225,11 +225,11 @@
             <p>The design tool itself, with a sample page to try things on. It opens in its own window on Windows, or in your browser.</p>
             <dl class="facts">
               <div><dt>Made for</dt><dd class="platform"><svg class="windows-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="#0078d4" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"></path></svg>Windows</dd></div>
-              <div><dt>Version</dt><dd>0.31.0 alpha</dd></div>
-              <div><dt>Size</dt><dd>671 KB zip</dd></div>
+              <div><dt>Version</dt><dd>0.35.0 alpha</dd></div>
+              <div><dt>Size</dt><dd>737 KB zip</dd></div>
               <div><dt>You need</dt><dd>Node.js 20 or newer</dd></div>
             </dl>
-            <a class="button primary" href="downloads/canvas-0.31.0-alpha.zip" download="">Download Canvas</a>
+            <a class="button primary" href="downloads/canvas-0.35.0-alpha.zip" download="">Download Canvas</a>
           </article>
           <article class="download plugin">
             <svg class="plug" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M17 5v11M31 5v11" stroke-linecap="round"></path><path d="M10 16h28v8a14 14 0 0 1-28 0z" fill="#ee7027"></path><path d="M24 38v7" stroke-linecap="round"></path></svg>
@@ -248,13 +248,14 @@
             <h3>Older versions of Canvas</h3>
             <p>For going back if a newer version does not suit you. These are alpha versions too.</p>
             <ul class="older-list">
+              <li><strong>0.31.0 alpha</strong><span class="what">First version marked as alpha testing</span><span class="zip">671 KB zip</span><a href="downloads/canvas-0.31.0-alpha.zip" download="" aria-label="Download Canvas 0.31.0 alpha">Download</a></li>
               <li><strong>0.30.0</strong><span class="what">Components list, variables, and Figma components</span><span class="zip">671 KB zip</span><a href="downloads/canvas-0.30.0.zip" download="" aria-label="Download Canvas 0.30.0">Download</a></li>
               <li><strong>0.29.0</strong><span class="what">New color picker and lists, and resizing from every side</span><span class="zip">642 KB zip</span><a href="downloads/canvas-0.29.0.zip" download="" aria-label="Download Canvas 0.29.0">Download</a></li>
-              <li><strong>0.26.0</strong><span class="what">Turn any selected part of a page into a section of its own</span><span class="zip">633 KB zip</span><a href="downloads/canvas-0.26.0.zip" download="" aria-label="Download Canvas 0.26.0">Download</a></li>
             </ul>
             <details class="see-more">
               <summary><span class="more">See more</span><span class="less">See less</span></summary>
               <ul class="older-list">
+                <li><strong>0.26.0</strong><span class="what">Turn any selected part of a page into a section of its own</span><span class="zip">633 KB zip</span><a href="downloads/canvas-0.26.0.zip" download="" aria-label="Download Canvas 0.26.0">Download</a></li>
                 <li><strong>0.25.0</strong><span class="what">Copy the sections of a page into frames of their own, from a list</span><span class="zip">633 KB zip</span><a href="downloads/canvas-0.25.0.zip" download="" aria-label="Download Canvas 0.25.0">Download</a></li>
                 <li><strong>0.24.1</strong><span class="what">Clearer setup steps</span><span class="zip">631 KB zip</span><a href="downloads/canvas-0.24.1.zip" download="" aria-label="Download Canvas 0.24.1">Download</a></li>
                 <li><strong>0.24.0</strong><span class="what">First version to download here</span><span class="zip">631 KB zip</span><a href="downloads/canvas-0.24.0.zip" download="" aria-label="Download Canvas 0.24.0">Download</a></li>
@@ -348,12 +349,13 @@
             <dl class="keys">
             <div><dt>Zoom</dt><dd><kbd>Ctrl</kbd> <kbd>scroll</kbd></dd></div>
             <div><dt>Fit everything</dt><dd><kbd>Shift</kbd> <kbd>1</kbd></dd></div>
+            <div><dt>Change page</dt><dd><kbd>Page Down</kbd> <kbd>Page Up</kbd></dd></div>
             <div><dt>Show shortcuts</dt><dd><kbd>?</kbd></dd></div>
             </dl>
           </article>
           <article class="task">
             <h3>Keep a version</h3>
-            <p>Save a version of a page, section or drawing before you try something new. Canvas can also keep versions as you edit, if you turn that on.</p>
+            <p>Save a version of a page, section or drawing before you try something new. Canvas also backs up every file while you work. Open <strong>Version history</strong> in the file’s menu to bring back a frame or the whole file.</p>
             <dl class="keys">
             <div><dt>Save a version</dt><dd><kbd>Ctrl</kbd> <kbd>S</kbd></dd></div>
             </dl>
@@ -385,8 +387,9 @@
       <div class="wrap">
         <h2>Good to know</h2>
         <dl>
-          <div><dt>Where are my designs?</dt><dd>In the <code>frames</code> folder inside Canvas, or in the folder you chose on the home page. Each frame is one HTML file, and you can open it in any browser. Copy the folder to back it up.</dd></div>
-          <div><dt>Does Canvas upload anything?</dt><dd>No. It runs on your computer, and other computers can’t reach it. It does load its font from Google Fonts. If you use Claude, Claude reads the frames it works on.</dd></div>
+          <div><dt>Where are my designs?</dt><dd>In the <code>frames</code> folder inside Canvas, or in the folder you chose on the home page. Each frame is one HTML file, and you can open it in any browser. A new file can also go in a folder of its own, such as a project you are working on. To back up a file, choose <strong>Version history</strong> in its menu, then <strong>Save a copy</strong>.</dd></div>
+          <div><dt>Does Canvas upload anything?</dt><dd>Not unless you share a file. Canvas runs on your computer, and other computers can’t reach it until you do. It does load its font from Google Fonts. If you use Claude, Claude reads the frames it works on.</dd></div>
+          <div><dt>Can I work on a file with others?</dt><dd>Yes. Open the file and press <strong>Share</strong>. Work live with people on the same network and see their cursors, or keep the file in a GitHub repository that you both sync with. Everyone needs Canvas. To work live over the internet, you need a relay server of your own.</dd></div>
           <div><dt>It says port 4400 is in use</dt><dd>Canvas is probably already running, or another program uses that port. Open localhost:4400 in your browser to check.</dd></div>
           <div><dt>How do I update?</dt><dd>Download the new version, then copy the <code>frames</code> and <code>.canvas</code> folders from your old one into it. If you chose another folder for your designs, copy only <code>.canvas</code> and choose that folder again.</dd></div>
           <div><dt>Which systems does it run on?</dt><dd>Canvas was made and tested on Windows 11.</dd></div>
@@ -399,7 +402,7 @@
     <div class="wrap">
       <a class="brand" href="#top"><svg class="logo" viewBox="0 0 20 16" width="34" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="11" fill="none" stroke="#0d99ff" stroke-width="1.2"></rect><path d="M1 1h3v3H1zM16 1h3v3h-3zM1 12h3v3H1zM16 12h3v3h-3z" fill="#fff" stroke="#0d99ff"></path><path d="M6.91 5.97C6.75 5.46 7.23 4.99 7.74 5.16L17.02 8.35C17.57 8.54 17.62 9.3 17.09 9.55L13.12 11.45C12.99 11.52 12.88 11.62 12.81 11.75L11.03 15.35C10.77 15.88 10 15.82 9.83 15.26L6.91 5.97z" fill="#ee7027"></path></svg>Canvas</a>
       <nav aria-label="Downloads">
-        <a href="downloads/canvas-0.31.0-alpha.zip" download="">Download Canvas</a>
+        <a href="downloads/canvas-0.35.0-alpha.zip" download="">Download Canvas</a>
         <a href="downloads/canvas-plugin-1.3.1.zip" download="">Download the plugin</a>
       </nav>
     </div>
