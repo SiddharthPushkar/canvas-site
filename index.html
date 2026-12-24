@@ -29,6 +29,8 @@
     .site-header { background: var(--panel); border-bottom: 1px solid var(--line); }
     .site-header .wrap { display: flex; align-items: center; gap: 32px; min-height: 72px; }
     .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
+    .stage-tag { padding: 3px 10px; border: 1.5px solid var(--brand); border-radius: 999px; font-size: 12px; line-height: 1.4; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-text > .alpha-note { grid-column: 1 / -1; margin-top: -8px; font-size: 16px; color: var(--muted); }
     .site-nav { display: flex; gap: 28px; margin-left: auto; font-size: 16px; font-weight: 600; }
     .site-nav a { padding: 8px 0; text-decoration: none; }
     .site-nav a:hover { text-decoration: underline; }
@@ -156,7 +158,7 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="#top"><svg class="logo" viewBox="0 0 20 16" width="34" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="11" fill="none" stroke="#0d99ff" stroke-width="1.2"></rect><path d="M1 1h3v3H1zM16 1h3v3h-3zM1 12h3v3H1zM16 12h3v3h-3z" fill="#fff" stroke="#0d99ff"></path><path d="M6.91 5.97C6.75 5.46 7.23 4.99 7.74 5.16L17.02 8.35C17.57 8.54 17.62 9.3 17.09 9.55L13.12 11.45C12.99 11.52 12.88 11.62 12.81 11.75L11.03 15.35C10.77 15.88 10 15.82 9.83 15.26L6.91 5.97z" fill="#ee7027"></path></svg>Canvas</a>
+      <a class="brand" href="#top"><svg class="logo" viewBox="0 0 20 16" width="34" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="11" fill="none" stroke="#0d99ff" stroke-width="1.2"></rect><path d="M1 1h3v3H1zM16 1h3v3h-3zM1 12h3v3H1zM16 12h3v3h-3z" fill="#fff" stroke="#0d99ff"></path><path d="M6.91 5.97C6.75 5.46 7.23 4.99 7.74 5.16L17.02 8.35C17.57 8.54 17.62 9.3 17.09 9.55L13.12 11.45C12.99 11.52 12.88 11.62 12.81 11.75L11.03 15.35C10.77 15.88 10 15.82 9.83 15.26L6.91 5.97z" fill="#ee7027"></path></svg>Canvas <span class="stage-tag">Alpha</span></a>
       <nav class="site-nav" aria-label="Main">
         <a href="#download">Download</a>
         <a href="#install">Install</a>
@@ -178,9 +180,10 @@
         <div class="hero-text">
           <p>Canvas is a design tool that runs on your computer. Draw, drag and type on an open canvas, and every frame is saved as an ordinary HTML file. Claude can work on the same frames while you watch.</p>
           <div class="actions">
-            <a class="button primary" href="downloads/canvas-0.30.0.zip" download="">Download Canvas</a>
+            <a class="button primary" href="downloads/canvas-0.31.0-alpha.zip" download="">Download Canvas</a>
             <a class="button dark" href="#plugin">Add the Claude plugin</a>
           </div>
+          <p class="alpha-note">Canvas is in alpha testing. Things may break or change between versions, so keep a copy of your designs.</p>
         </div>
         <img class="editor-shot" src="assets/canvas-editor.webp" width="2400" height="1500" alt="Canvas with a plant shop home page open. The headline is selected, with its layers on the left and its size, spacing and type settings on the right.">
       </div>
@@ -213,11 +216,11 @@
             <h3>Canvas</h3>
             <p>The design tool itself, with a sample page to try things on. It opens in its own window on Windows, or in your browser.</p>
             <dl class="facts">
-              <div><dt>Version</dt><dd>0.30.0</dd></div>
+              <div><dt>Version</dt><dd>0.31.0 alpha</dd></div>
               <div><dt>Size</dt><dd>671 KB zip</dd></div>
               <div><dt>You need</dt><dd>Node.js 20 or newer</dd></div>
             </dl>
-            <a class="button primary" href="downloads/canvas-0.30.0.zip" download="">Download Canvas</a>
+            <a class="button primary" href="downloads/canvas-0.31.0-alpha.zip" download="">Download Canvas</a>
           </article>
           <article class="download plugin">
             <svg class="plug" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M17 5v11M31 5v11" stroke-linecap="round"></path><path d="M10 16h28v8a14 14 0 0 1-28 0z" fill="#ee7027"></path><path d="M24 38v7" stroke-linecap="round"></path></svg>
@@ -233,8 +236,9 @@
         </div>
         <div class="older" id="older-versions">
           <h3>Older versions of Canvas</h3>
-          <p>For going back if a newer version does not suit you.</p>
+          <p>For going back if a newer version does not suit you. These are alpha versions too.</p>
           <ul class="older-list">
+            <li><strong>0.30.0</strong><span class="what">Components list, variables, and Figma components</span><span class="zip">671 KB zip</span><a href="downloads/canvas-0.30.0.zip" download="" aria-label="Download Canvas 0.30.0">Download</a></li>
             <li><strong>0.29.0</strong><span class="what">New color picker and lists, and resizing from every side</span><span class="zip">642 KB zip</span><a href="downloads/canvas-0.29.0.zip" download="" aria-label="Download Canvas 0.29.0">Download</a></li>
             <li><strong>0.26.0</strong><span class="what">Turn any selected part of a page into a section of its own</span><span class="zip">633 KB zip</span><a href="downloads/canvas-0.26.0.zip" download="" aria-label="Download Canvas 0.26.0">Download</a></li>
             <li><strong>0.25.0</strong><span class="what">Copy the sections of a page into frames of their own, from a list</span><span class="zip">633 KB zip</span><a href="downloads/canvas-0.25.0.zip" download="" aria-label="Download Canvas 0.25.0">Download</a></li>
@@ -364,7 +368,7 @@
     <div class="wrap">
       <a class="brand" href="#top"><svg class="logo" viewBox="0 0 20 16" width="34" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="11" fill="none" stroke="#0d99ff" stroke-width="1.2"></rect><path d="M1 1h3v3H1zM16 1h3v3h-3zM1 12h3v3H1zM16 12h3v3h-3z" fill="#fff" stroke="#0d99ff"></path><path d="M6.91 5.97C6.75 5.46 7.23 4.99 7.74 5.16L17.02 8.35C17.57 8.54 17.62 9.3 17.09 9.55L13.12 11.45C12.99 11.52 12.88 11.62 12.81 11.75L11.03 15.35C10.77 15.88 10 15.82 9.83 15.26L6.91 5.97z" fill="#ee7027"></path></svg>Canvas</a>
       <nav aria-label="Downloads">
-        <a href="downloads/canvas-0.30.0.zip" download="">Download Canvas</a>
+        <a href="downloads/canvas-0.31.0-alpha.zip" download="">Download Canvas</a>
         <a href="downloads/canvas-plugin-1.2.0.zip" download="">Download the plugin</a>
       </nav>
     </div>
