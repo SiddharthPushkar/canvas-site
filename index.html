@@ -66,12 +66,14 @@
     .plugin .facts div { border-color: #505050; }
     .facts dd { text-align: right; font-weight: 700; }
     .download .button { margin-top: auto; }
+    .platform { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
     .older { margin-top: 24px; padding: 40px; background: var(--panel); border-radius: 16px; }
     .older > p { margin-top: 8px; color: var(--muted); }
     .older-list { margin: 24px 0 0; padding: 0; list-style: none; font-size: 16px; }
     .older-list li { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto auto; align-items: baseline; gap: 4px 32px; padding: 11px 0; border-top: 1px solid var(--line); }
     .older-list .zip { color: var(--muted); }
     .older-list a { font-weight: 700; }
+    .older h3.older-plugin { margin-top: 48px; }
 
     .setup { padding: 128px 0 0; }
     .setup .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 80px; }
@@ -216,6 +218,7 @@
             <h3>Canvas</h3>
             <p>The design tool itself, with a sample page to try things on. It opens in its own window on Windows, or in your browser.</p>
             <dl class="facts">
+              <div><dt>Made for</dt><dd class="platform"><svg class="windows-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="#0078d4" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"></path></svg>Windows</dd></div>
               <div><dt>Version</dt><dd>0.31.0 alpha</dd></div>
               <div><dt>Size</dt><dd>671 KB zip</dd></div>
               <div><dt>You need</dt><dd>Node.js 20 or newer</dd></div>
@@ -244,6 +247,12 @@
             <li><strong>0.25.0</strong><span class="what">Copy the sections of a page into frames of their own, from a list</span><span class="zip">633 KB zip</span><a href="downloads/canvas-0.25.0.zip" download="" aria-label="Download Canvas 0.25.0">Download</a></li>
             <li><strong>0.24.1</strong><span class="what">Clearer setup steps</span><span class="zip">631 KB zip</span><a href="downloads/canvas-0.24.1.zip" download="" aria-label="Download Canvas 0.24.1">Download</a></li>
             <li><strong>0.24.0</strong><span class="what">First version to download here</span><span class="zip">631 KB zip</span><a href="downloads/canvas-0.24.0.zip" download="" aria-label="Download Canvas 0.24.0">Download</a></li>
+          </ul>
+          <h3 class="older-plugin">Older versions of the Claude plugin</h3>
+          <ul class="older-list">
+            <li><strong>1.2.0</strong><span class="what">Reads and saves variables with modes</span><span class="zip">12 KB zip</span><a href="downloads/canvas-plugin-1.2.0.zip" download="" aria-label="Download Claude plugin 1.2.0">Download</a></li>
+            <li><strong>1.1.1</strong><span class="what">Claude makes versions or copies only when asked</span><span class="zip">12 KB zip</span><a href="downloads/canvas-plugin-1.1.1.zip" download="" aria-label="Download Claude plugin 1.1.1">Download</a></li>
+            <li><strong>1.1.0</strong><span class="what">Shows your selection above the message box and sends it along</span><span class="zip">12 KB zip</span><a href="downloads/canvas-plugin-1.1.0.zip" download="" aria-label="Download Claude plugin 1.1.0">Download</a></li>
           </ul>
         </div>
       </div>
