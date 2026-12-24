@@ -55,21 +55,23 @@
     .feature p { max-width: 34em; color: var(--muted); }
 
     .downloads { padding: 112px 0; }
-    .download-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
-    .download { display: flex; flex-direction: column; align-items: flex-start; padding: 40px; background: var(--panel); border-radius: 16px; }
+    .download-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
+    .download { display: flex; flex-direction: column; align-items: flex-start; padding: 36px 28px; background: var(--panel); border-radius: 16px; }
     .download.plugin { background: var(--bar); color: #fff; }
-    .download .logo, .download .plug { height: 48px; width: auto; margin-bottom: 28px; }
-    .download h3 { font-size: 32px; }
+    .download .logo, .download .plug { height: 48px; width: auto; margin-bottom: 24px; }
+    .download h3 { font-size: clamp(24px, 2.2vw, 30px); white-space: nowrap; }
     .download > p { margin: 10px 0 28px; max-width: 30em; }
-    .facts { width: 100%; margin: 0 0 32px; font-size: 16px; }
-    .facts div { display: flex; justify-content: space-between; gap: 24px; padding: 11px 0; border-top: 1px solid var(--line); }
+    .facts { width: 100%; margin: 0 0 28px; font-size: 15px; }
+    .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
+    .facts dt { white-space: nowrap; }
     .plugin .facts div { border-color: #505050; }
     .facts dd { text-align: right; font-weight: 700; }
-    .download .button { margin-top: auto; }
+    .download .button { margin-top: auto; width: 100%; padding: 14px 18px; font-size: 15px; text-align: center; white-space: nowrap; }
     .platform { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
-    .older-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 24px; margin-top: 24px; }
-    .older { padding: 40px; background: var(--panel); border-radius: 16px; }
+    .older-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 24px; margin-top: 24px; }
+    .older { padding: 36px 28px; background: var(--panel); border-radius: 16px; }
     .older.plugin { background: var(--bar); color: #fff; }
+    .older h3 { font-size: clamp(20px, 1.7vw, 24px); }
     .older > p { margin-top: 8px; color: var(--muted); }
     .older.plugin > p, .older.plugin .zip { color: #bdbdbd; }
     .older-list { margin: 24px 0 0; padding: 0; list-style: none; font-size: 16px; }
@@ -188,8 +190,8 @@
         <div class="hero-text">
           <p>Canvas is a design tool that runs on your computer. Draw, drag and type on an open canvas, and every frame is saved as an ordinary HTML file. Claude can work on the same frames while you watch.</p>
           <div class="actions">
-            <a class="button primary" href="downloads/canvas-0.36.0-alpha.zip" download="">Download Canvas</a>
-            <a class="button dark" href="#plugin">Add the Claude plugin</a>
+            <a class="button primary" href="downloads/canvas-0.39.2-alpha.zip" download="">Download Canvas</a>
+            <a class="button dark" href="#plugin">Add a plugin</a>
           </div>
           <p class="alpha-note">Canvas is in alpha testing. Things may break or change between versions, so keep a copy of your designs.</p>
         </div>
@@ -225,22 +227,33 @@
             <p>The design tool itself, with a sample page to try things on. It opens in its own window on Windows, or in your browser.</p>
             <dl class="facts">
               <div><dt>Made for</dt><dd class="platform"><svg class="windows-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="#0078d4" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"></path></svg>Windows</dd></div>
-              <div><dt>Version</dt><dd>0.36.0 alpha</dd></div>
-              <div><dt>Size</dt><dd>739 KB zip</dd></div>
+              <div><dt>Version</dt><dd>0.39.2 alpha</dd></div>
+              <div><dt>Size</dt><dd>778 KB zip</dd></div>
               <div><dt>You need</dt><dd>Node.js 20 or newer</dd></div>
             </dl>
-            <a class="button primary" href="downloads/canvas-0.36.0-alpha.zip" download="">Download Canvas</a>
+            <a class="button primary" href="downloads/canvas-0.39.2-alpha.zip" download="">Download Canvas</a>
           </article>
           <article class="download plugin">
             <svg class="plug" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M17 5v11M31 5v11" stroke-linecap="round"></path><path d="M10 16h28v8a14 14 0 0 1-28 0z" fill="#ee7027"></path><path d="M24 38v7" stroke-linecap="round"></path></svg>
             <h3>Claude plugin</h3>
             <p>Lets Claude Code see what you have selected and edit your frames, from any project.</p>
             <dl class="facts">
-              <div><dt>Version</dt><dd>1.3.1</dd></div>
-              <div><dt>Size</dt><dd>12 KB zip</dd></div>
+              <div><dt>Version</dt><dd>1.4.0</dd></div>
+              <div><dt>Size</dt><dd>13 KB zip</dd></div>
               <div><dt>You need</dt><dd>Canvas and Claude Code</dd></div>
             </dl>
-            <a class="button primary" href="downloads/canvas-plugin-1.3.1.zip" download="">Download the plugin</a>
+            <a class="button primary" href="downloads/canvas-plugin-1.4.0.zip" download="">Download the plugin</a>
+          </article>
+          <article class="download plugin">
+            <svg class="plug" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><defs><linearGradient id="ag-a" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3186ff"/><stop offset=".45" stop-color="#00b95c"/><stop offset=".75" stop-color="#ffe432"/><stop offset="1" stop-color="#fc413d"/></linearGradient><radialGradient id="ag-b" cx="16" cy="14" r="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3186ff"/><stop offset="1" stop-color="#3186ff" stop-opacity="0"/></radialGradient></defs><path d="M10.4 40.5C7.6 42.3 5.2 40.8 6.4 37.8 10.6 27.6 15.1 13.5 18.8 8.9 21.4 5.7 26.6 5.7 29.2 8.9 32.9 13.5 37.4 27.6 41.6 37.8 42.8 40.8 40.4 42.3 37.6 40.5 31.4 36.5 28.1 29.5 24 29.5S16.6 36.5 10.4 40.5Z" fill="url(#ag-a)"/><path d="M10.4 40.5C7.6 42.3 5.2 40.8 6.4 37.8 10.6 27.6 15.1 13.5 18.8 8.9 21.4 5.7 26.6 5.7 29.2 8.9 32.9 13.5 37.4 27.6 41.6 37.8 42.8 40.8 40.4 42.3 37.6 40.5 31.4 36.5 28.1 29.5 24 29.5S16.6 36.5 10.4 40.5Z" fill="url(#ag-b)"/></svg>
+            <h3>Antigravity plugin</h3>
+            <p>Connects Antigravity to your local Canvas so it can read selections and edit frames from any project.</p>
+            <dl class="facts">
+              <div><dt>Version</dt><dd>1.0.1</dd></div>
+              <div><dt>Size</dt><dd>8 KB zip</dd></div>
+              <div><dt>You need</dt><dd>Canvas and Antigravity</dd></div>
+            </dl>
+            <a class="button primary" href="downloads/canvas-antigravity-plugin-1.0.1.zip" download="">Download for Antigravity</a>
           </article>
         </div>
         <div class="older-grid" id="older-versions">
@@ -248,13 +261,14 @@
             <h3>Older versions of Canvas</h3>
             <p>For going back if a newer version does not suit you. These are alpha versions too.</p>
             <ul class="older-list">
+              <li><strong>0.36.0 alpha</strong><span class="what">File menu for new files, sharing, history and exports</span><span class="zip">739 KB zip</span><a href="downloads/canvas-0.36.0-alpha.zip" download="" aria-label="Download Canvas 0.36.0 alpha">Download</a></li>
               <li><strong>0.35.0 alpha</strong><span class="what">Version history, sharing, and a folder for each file</span><span class="zip">737 KB zip</span><a href="downloads/canvas-0.35.0-alpha.zip" download="" aria-label="Download Canvas 0.35.0 alpha">Download</a></li>
               <li><strong>0.31.0 alpha</strong><span class="what">First version marked as alpha testing</span><span class="zip">671 KB zip</span><a href="downloads/canvas-0.31.0-alpha.zip" download="" aria-label="Download Canvas 0.31.0 alpha">Download</a></li>
-              <li><strong>0.30.0</strong><span class="what">Components list, variables, and Figma components</span><span class="zip">671 KB zip</span><a href="downloads/canvas-0.30.0.zip" download="" aria-label="Download Canvas 0.30.0">Download</a></li>
             </ul>
             <details class="see-more">
               <summary><span class="more">See more</span><span class="less">See less</span></summary>
               <ul class="older-list">
+                <li><strong>0.30.0</strong><span class="what">Components list, variables, and Figma components</span><span class="zip">671 KB zip</span><a href="downloads/canvas-0.30.0.zip" download="" aria-label="Download Canvas 0.30.0">Download</a></li>
                 <li><strong>0.29.0</strong><span class="what">New color picker and lists, and resizing from every side</span><span class="zip">642 KB zip</span><a href="downloads/canvas-0.29.0.zip" download="" aria-label="Download Canvas 0.29.0">Download</a></li>
                 <li><strong>0.26.0</strong><span class="what">Turn any selected part of a page into a section of its own</span><span class="zip">633 KB zip</span><a href="downloads/canvas-0.26.0.zip" download="" aria-label="Download Canvas 0.26.0">Download</a></li>
                 <li><strong>0.25.0</strong><span class="what">Copy the sections of a page into frames of their own, from a list</span><span class="zip">633 KB zip</span><a href="downloads/canvas-0.25.0.zip" download="" aria-label="Download Canvas 0.25.0">Download</a></li>
@@ -267,16 +281,24 @@
             <h3>Older versions of the Claude plugin</h3>
             <p>For going back to an earlier plugin.</p>
             <ul class="older-list">
+              <li><strong>1.3.1</strong><span class="what">Small fixes for plugin setup</span><span class="zip">12 KB zip</span><a href="downloads/canvas-plugin-1.3.1.zip" download="" aria-label="Download Claude plugin 1.3.1">Download</a></li>
               <li><strong>1.3.0</strong><span class="what">Blue label on the selection row</span><span class="zip">12 KB zip</span><a href="downloads/canvas-plugin-1.3.0.zip" download="" aria-label="Download Claude plugin 1.3.0">Download</a></li>
               <li><strong>1.2.0</strong><span class="what">Reads and saves variables with modes</span><span class="zip">12 KB zip</span><a href="downloads/canvas-plugin-1.2.0.zip" download="" aria-label="Download Claude plugin 1.2.0">Download</a></li>
-              <li><strong>1.1.1</strong><span class="what">Claude makes versions or copies only when asked</span><span class="zip">12 KB zip</span><a href="downloads/canvas-plugin-1.1.1.zip" download="" aria-label="Download Claude plugin 1.1.1">Download</a></li>
             </ul>
             <details class="see-more">
               <summary><span class="more">See more</span><span class="less">See less</span></summary>
               <ul class="older-list">
+                <li><strong>1.1.1</strong><span class="what">Claude makes versions or copies only when asked</span><span class="zip">12 KB zip</span><a href="downloads/canvas-plugin-1.1.1.zip" download="" aria-label="Download Claude plugin 1.1.1">Download</a></li>
                 <li><strong>1.1.0</strong><span class="what">Shows your selection above the message box and sends it along</span><span class="zip">12 KB zip</span><a href="downloads/canvas-plugin-1.1.0.zip" download="" aria-label="Download Claude plugin 1.1.0">Download</a></li>
               </ul>
             </details>
+          </article>
+          <article class="older plugin">
+            <h3>Older versions of the Antigravity plugin</h3>
+            <p>For going back to an earlier plugin.</p>
+            <ul class="older-list">
+              <li><strong>No older versions yet</strong><span class="what">1.0.1 is the first release. Earlier versions will appear here after future updates.</span></li>
+            </ul>
           </article>
         </div>
       </div>
@@ -403,8 +425,9 @@
     <div class="wrap">
       <a class="brand" href="#top"><svg class="logo" viewBox="0 0 20 16" width="34" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="11" fill="none" stroke="#0d99ff" stroke-width="1.2"></rect><path d="M1 1h3v3H1zM16 1h3v3h-3zM1 12h3v3H1zM16 12h3v3h-3z" fill="#fff" stroke="#0d99ff"></path><path d="M6.91 5.97C6.75 5.46 7.23 4.99 7.74 5.16L17.02 8.35C17.57 8.54 17.62 9.3 17.09 9.55L13.12 11.45C12.99 11.52 12.88 11.62 12.81 11.75L11.03 15.35C10.77 15.88 10 15.82 9.83 15.26L6.91 5.97z" fill="#ee7027"></path></svg>Canvas</a>
       <nav aria-label="Downloads">
-        <a href="downloads/canvas-0.36.0-alpha.zip" download="">Download Canvas</a>
-        <a href="downloads/canvas-plugin-1.3.1.zip" download="">Download the plugin</a>
+        <a href="downloads/canvas-0.39.2-alpha.zip" download="">Download Canvas</a>
+        <a href="downloads/canvas-plugin-1.4.0.zip" download="">Claude plugin</a>
+        <a href="downloads/canvas-antigravity-plugin-1.0.1.zip" download="">Antigravity plugin</a>
       </nav>
     </div>
   </footer>
