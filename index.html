@@ -56,21 +56,20 @@
 
     .downloads { padding: 112px 0; }
     .download-grid { display: grid; gap: 24px; margin-top: 48px; }
-    .download { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 80px; padding: 48px; background: var(--panel); border-radius: 16px; }
-    .download .logo { height: 48px; width: auto; margin-bottom: 24px; }
-    .download h3 { font-size: clamp(24px, 2.2vw, 30px); white-space: nowrap; }
-    .download .what-it-is p { margin-top: 10px; max-width: 30em; }
-    .facts { width: 100%; margin: 0 0 28px; font-size: 15px; }
+    .systems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .download { display: flex; flex-direction: column; padding: 36px 32px 32px; background: var(--panel); border-radius: 16px; }
+    .download .system-icon { margin-bottom: 24px; }
+    .download :is(.mac-icon, .linux-icon):not(:where([data-part="frame - Downloads v1.html"], [data-part="frame - Downloads v1.html"] *)) { margin-left: -7px; } /* they are narrower than their box */
+    @media (max-width: 960px) { .systems:not(:where([data-part="frame - Downloads v1.html"], [data-part="frame - Downloads v1.html"] *)) { grid-template-columns: 1fr; } }
+    .download h3 { font-size: clamp(22px, 1.9vw, 27px); }
+    .facts { width: 100%; margin: 24px 0 28px; font-size: 15px; }
     .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
     .facts dt { white-space: nowrap; }
     .facts dd { text-align: right; font-weight: 700; }
-    .download .button { padding: 14px 18px; font-size: 15px; text-align: center; white-space: nowrap; }
-    .get-it { display: grid; }
-    .systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .download .button { margin-top: auto; padding: 14px 18px; font-size: 15px; text-align: center; white-space: nowrap; }
     .button.second { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; }
     .button.second:hover { background: var(--stage); }
-    .platform { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
-    .see-older { justify-self: center; margin: 12px 0 -12px; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+    .see-older { justify-self: center; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
     .see-older:hover { text-decoration-thickness: 2px; }
     .older { padding: 40px 48px; background: var(--panel); border-radius: 16px; }
     .older h3 { font-size: clamp(20px, 1.7vw, 24px); }
@@ -154,7 +153,7 @@
       .features, .guide, .questions { padding: 80px 0; }
       .downloads, .claude { padding: 72px 0; }
       .setup { padding-top: 80px; }
-      .download, .claude .wrap, .task { grid-template-columns: 1fr; }
+      .systems, .claude .wrap, .task { grid-template-columns: 1fr; }
       .older-list li { grid-template-columns: minmax(0, 1fr) auto; }
       .older-list .what, .older-list .zip { grid-column: 1 / -1; }
       .older-list a { grid-row: 1; grid-column: 2; }
@@ -217,34 +216,52 @@
       </div>
     </section>
 
-    <section class="downloads dotted" id="download">
+    <section class="downloads dotted" id="download" data-part="frame - Downloads v1.html">
       <div class="wrap">
         <h2>Download</h2>
         <div class="download-grid">
-          <article class="download">
-            <div class="what-it-is">
-              <svg class="logo" viewBox="0 0 20 16" width="60" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="11" fill="none" stroke="#0d99ff" stroke-width="1.2"></rect><path d="M1 1h3v3H1zM16 1h3v3h-3zM1 12h3v3H1zM16 12h3v3h-3z" fill="#fff" stroke="#0d99ff"></path><path d="M6.91 5.97C6.75 5.46 7.23 4.99 7.74 5.16L17.02 8.35C17.57 8.54 17.62 9.3 17.09 9.55L13.12 11.45C12.99 11.52 12.88 11.62 12.81 11.75L11.03 15.35C10.77 15.88 10 15.82 9.83 15.26L6.91 5.97z" fill="#ee7027"></path></svg>
-              <h3>Canvas</h3>
-              <p>The design tool itself, with a sample page to try things on. It opens in its own window on Windows and Linux, or in your browser.</p>
-            </div>
-            <div class="get-it">
+          <div class="systems">
+            <article class="download" data-system="windows">
+              <svg class="system-icon windows-icon" viewBox="0 0 16 16" width="44" height="44" aria-hidden="true"><path fill="#0078d4" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"></path></svg>
+              <h3>Canvas for Windows</h3>
               <dl class="facts">
-                <div><dt>Made for</dt><dd class="platform"><svg class="windows-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="#0078d4" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"></path></svg>Windows <svg class="linux-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="#222" d="M8 .8c-2 0-3 1.5-3 3.4 0 2-.4 2.700-1.300 4.200C3 9.600 2.800 10.700 3.100 12c.5 1.900 2.500 3 4.900 3s4.400-1.100 4.900-3c.3-1.300.1-2.400-.6-3.600C11.400 6.900 11 6.200 11 4.200 11 2.300 10 .8 8 .8z"></path><path fill="#fff" d="M8 6.200c-1.600 0-3 2.300-3 4.700 0 1.900 1.200 3 3 3s3-1.100 3-3c0-2.400-1.400-4.700-3-4.700z"></path><circle cx="6.900" cy="3.900" r=".8" fill="#fff"></circle><circle cx="9.100" cy="3.900" r=".8" fill="#fff"></circle><path fill="#f5a623" d="M6.700 5.200 8 4.600l1.300.6L8 6.300zM2.600 14.100l2.300-1.700 1.900 2.500-1.300.8zM13.400 14.100l-2.300-1.700-1.900 2.500 1.300.8z"></path></svg>Linux</dd></div>
-                <div><dt>Version</dt><dd>0.43.1 alpha</dd></div>
-                <div><dt>Size</dt><dd>838 KB zip, 847 KB tar.gz</dd></div>
+                <div><dt>Version</dt><dd>0.46.0 alpha</dd></div>
+                <div><dt>Size</dt><dd>845 KB zip</dd></div>
+                <div><dt>Works on</dt><dd>Windows 10 and 11</dd></div>
                 <div><dt>You need</dt><dd>Node.js 20 or newer</dd></div>
               </dl>
-              <div class="systems">
-                <a class="button primary" data-system="windows" href="downloads/canvas-0.43.1-alpha.zip" download="">Download for Windows</a>
-                <a class="button second" data-system="linux" href="downloads/canvas-0.43.1-alpha-linux-x64.tar.gz" download="">Download for Linux</a>
-              </div>
-              <button class="see-older" type="button" aria-expanded="true" aria-controls="older-canvas" aria-label="See older versions of Canvas">See older versions</button>
-            </div>
-          </article>
+              <a class="button primary" href="downloads/canvas-0.46.0-alpha.zip" download="">Download for Windows</a>
+            </article>
+            <article class="download" data-system="mac">
+              <svg class="system-icon mac-icon" viewBox="0 0 16 16" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M11.180 8.460c-.020-1.640 1.340-2.430 1.400-2.470-.760-1.110-1.950-1.270-2.370-1.280-1.010-.100-1.970.590-2.480.590-.510 0-1.300-.580-2.140-.560-1.100.020-2.110.640-2.680 1.620-1.140 1.980-.290 4.920.820 6.530.550.790 1.200 1.670 2.050 1.640.820-.030 1.130-.530 2.130-.530.990 0 1.270.530 2.140.510.890-.010 1.450-.800 1.990-1.590.630-.920.890-1.810.900-1.850-.020-.010-1.730-.670-1.760-2.610zM9.540 3.640c.450-.550.760-1.310.670-2.070-.650.030-1.440.440-1.910.980-.420.480-.790 1.260-.690 2 .730.060 1.480-.370 1.930-.910z"></path></svg>
+              <h3>Canvas for Mac</h3>
+              <dl class="facts">
+                <div><dt>Version</dt><dd>0.46.0 alpha</dd></div>
+                <div><dt>Size</dt><dd>1.5 MB zip</dd></div>
+                <div><dt>Works on</dt><dd>macOS 14 or newer</dd></div>
+                <div><dt>You need</dt><dd>Node.js 20 or newer</dd></div>
+              </dl>
+              <a class="button second" href="downloads/canvas-0.46.0-alpha-mac.zip" download="">Download for Mac</a>
+            </article>
+            <article class="download" data-system="linux">
+              <svg class="system-icon linux-icon" viewBox="0 0 16 16" width="44" height="44" aria-hidden="true"><path fill="#222" d="M8 .8c-2 0-3 1.5-3 3.4 0 2-.4 2.700-1.300 4.200C3 9.600 2.800 10.700 3.100 12c.5 1.900 2.500 3 4.900 3s4.400-1.100 4.900-3c.3-1.300.1-2.400-.6-3.600C11.400 6.900 11 6.200 11 4.200 11 2.300 10 .8 8 .8z"></path><path fill="#fff" d="M8 6.200c-1.600 0-3 2.300-3 4.700 0 1.900 1.200 3 3 3s3-1.100 3-3c0-2.400-1.400-4.700-3-4.700z"></path><circle cx="6.900" cy="3.900" r=".8" fill="#fff"></circle><circle cx="9.100" cy="3.900" r=".8" fill="#fff"></circle><path fill="#f5a623" d="M6.700 5.200 8 4.600l1.300.6L8 6.300zM2.600 14.100l2.300-1.700 1.900 2.500-1.300.8zM13.400 14.100l-2.300-1.700-1.900 2.500 1.300.8z"></path></svg>
+              <h3>Canvas for Linux</h3>
+              <dl class="facts">
+                <div><dt>Version</dt><dd>0.46.0 alpha</dd></div>
+                <div><dt>Size</dt><dd>852 KB tar.gz</dd></div>
+                <div><dt>Works on</dt><dd>64-bit Intel and AMD</dd></div>
+                <div><dt>You need</dt><dd>Node.js 20 or newer</dd></div>
+              </dl>
+              <a class="button second" href="downloads/canvas-0.46.0-alpha-linux-x64.tar.gz" download="">Download for Linux</a>
+            </article>
+          </div>
+          <button class="see-older" type="button" aria-expanded="true" aria-controls="older-canvas" aria-label="See older versions of Canvas">See older versions</button>
           <article id="older-canvas" class="older">
             <h3>Older versions of Canvas</h3>
             <p>For going back if a newer version does not suit you. These are alpha versions too.</p>
             <ul class="older-list">
+              <li><strong>0.43.1 alpha</strong><span class="what">Icons on the tabs for designs and previews</span><span class="zip">838 KB zip</span><a href="downloads/canvas-0.43.1-alpha.zip" download="" aria-label="Download Canvas 0.43.1 alpha">Download</a></li>
+              <li><strong>0.43.1 alpha for Linux</strong><span class="what">Icons on the tabs for designs and previews</span><span class="zip">847 KB tar.gz</span><a href="downloads/canvas-0.43.1-alpha-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.43.1 alpha for Linux">Download</a></li>
               <li><strong>0.43.0 alpha</strong><span class="what">Better editing in web pages, documents, settings and live sync with GitHub</span><span class="zip">837 KB zip</span><a href="downloads/canvas-0.43.0-alpha.zip" download="" aria-label="Download Canvas 0.43.0 alpha">Download</a></li>
               <li><strong>0.43.0 alpha for Linux</strong><span class="what">First version for Linux</span><span class="zip">847 KB tar.gz</span><a href="downloads/canvas-0.43.0-alpha-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.43.0 alpha for Linux">Download</a></li>
               <li><strong>0.39.2 alpha</strong><span class="what">Joining and syncing through GitHub, and purple outlines for components</span><span class="zip">778 KB zip</span><a href="downloads/canvas-0.39.2-alpha.zip" download="" aria-label="Download Canvas 0.39.2 alpha">Download</a></li>
@@ -272,7 +289,7 @@
       <div class="wrap">
         <div class="intro">
           <h2>Install Canvas</h2>
-          <p>There is no installer. You unpack a folder and open Canvas from it.</p>
+          <p>There is no installer. You unpack the download and open Canvas.</p>
         </div>
         <ol class="steps">
           <li>
@@ -281,11 +298,15 @@
           </li>
           <li>
             <h3>Unpack Canvas</h3>
-            <p>Put the <code>canvas</code> folder where you want to keep it. Your designs are saved inside it. On Windows, you can choose another folder on the home page.</p>
+            <p>On Windows and Linux, put the <code>canvas</code> folder where you want to keep it. Your designs are saved inside it. On a Mac, move <code>Canvas</code> to Applications.</p>
           </li>
           <li>
             <h3>On Windows, open Canvas.exe</h3>
             <p>It is in the <code>canvas</code> folder. Windows may warn that it does not know the app, because it is not signed. Choose “More info”, then “Run anyway”.</p>
+          </li>
+          <li>
+            <h3>On a Mac, allow it once</h3>
+            <p>macOS stops Canvas the first time you open it, because it is not signed with an Apple account. Open System Settings, choose “Privacy &amp; Security”, and press “Open Anyway”. Your designs go in a folder named <code>Canvas</code> in your home folder.</p>
           </li>
           <li>
             <h3>On Linux, add it to your apps</h3>
@@ -387,12 +408,12 @@
       <div class="wrap">
         <h2>Good to know</h2>
         <dl>
-          <div><dt>Where are my designs?</dt><dd>In the <code>frames</code> folder inside Canvas, or on Windows in the folder you chose on the home page. Each frame is one HTML file, and you can open it in any browser. On Windows, a new file can also go in a folder of its own, such as a project you are working on. To back up a file, open it and choose <strong>Save a copy</strong> in the File menu.</dd></div>
+          <div><dt>Where are my designs?</dt><dd>In the <code>frames</code> folder inside the Canvas folder, or on Windows in the folder you chose on the home page. Each frame is one HTML file, and you can open it in any browser. On Windows, a new file can also go in a folder of its own, such as a project you are working on. To back up a file, open it and choose <strong>Save a copy</strong> in the File menu.</dd></div>
           <div><dt>Does Canvas upload anything?</dt><dd>Not unless you share a file. Canvas runs on your computer, and other computers can’t reach it until you do. It does load its font from Google Fonts. If you use Claude, Claude reads the frames it works on.</dd></div>
           <div><dt>Can I work on a file with others?</dt><dd>Yes. Open the file and press <strong>Share</strong>. Work live with people on the same network and see their cursors, or share the file on GitHub, where changes sync by themselves while you work. Everyone needs Canvas. Sharing on GitHub also needs GitHub’s command line tool. To work live over the internet, you need a relay server of your own.</dd></div>
           <div><dt>It says port 4400 is in use</dt><dd>Canvas is probably already running, or another program uses that port. Open localhost:4400 in your browser to check.</dd></div>
-          <div><dt>How do I update?</dt><dd>Download the new version, then copy the <code>frames</code> and <code>.canvas</code> folders from your old one into it. If you chose another folder for your designs, copy only <code>.canvas</code> and choose that folder again.</dd></div>
-          <div><dt>Which systems does it run on?</dt><dd>Windows, and Linux on 64-bit Intel and AMD computers. Canvas is made and tested on Windows 11. The Linux app is new and was tested on Ubuntu 22.04. Choosing another folder for your designs works on Windows only.</dd></div>
+          <div><dt>How do I update?</dt><dd>On a Mac, replace the app; your designs stay. On Windows and Linux, download the new version, then copy the <code>frames</code> and <code>.canvas</code> folders from your old one into it. If you chose another folder for your designs, copy only <code>.canvas</code> and choose that folder again.</dd></div>
+          <div><dt>Which systems does it run on?</dt><dd>Windows, Macs with macOS 14 or newer, and Linux on 64-bit Intel and AMD computers. Canvas is made and tested on Windows 11. The Mac and Linux apps are new, and were tested on macOS 15 and Ubuntu 22.04. Choosing another folder for your designs works on Windows only.</dd></div>
         </dl>
       </div>
     </section>
@@ -402,19 +423,19 @@
     <div class="wrap">
       <a class="brand" href="#top"><svg class="logo" viewBox="0 0 20 16" width="34" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="11" fill="none" stroke="#0d99ff" stroke-width="1.2"></rect><path d="M1 1h3v3H1zM16 1h3v3h-3zM1 12h3v3H1zM16 12h3v3h-3z" fill="#fff" stroke="#0d99ff"></path><path d="M6.91 5.97C6.75 5.46 7.23 4.99 7.74 5.16L17.02 8.35C17.57 8.54 17.62 9.3 17.09 9.55L13.12 11.45C12.99 11.52 12.88 11.62 12.81 11.75L11.03 15.35C10.77 15.88 10 15.82 9.83 15.26L6.91 5.97z" fill="#ee7027"></path></svg>Canvas</a>
       <nav aria-label="Downloads">
-        <a href="downloads/canvas-0.43.1-alpha.zip" download="">Canvas for Windows</a>
-        <a href="downloads/canvas-0.43.1-alpha-linux-x64.tar.gz" download="">Canvas for Linux</a>
+        <a href="downloads/canvas-0.46.0-alpha.zip" download="">Canvas for Windows</a>
+        <a href="downloads/canvas-0.46.0-alpha-mac.zip" download="">Canvas for Mac</a>
+        <a href="downloads/canvas-0.46.0-alpha-linux-x64.tar.gz" download="">Canvas for Linux</a>
       </nav>
     </div>
   </footer>
 
   <script>
-    // On Linux, the Linux download comes first. Everywhere else it is the one for Windows.
-    const linux = document.querySelector('.systems [data-system="linux"]'), windows = document.querySelector('.systems [data-system="windows"]');
-    if (/Linux|X11/.test(navigator.userAgent) && !/Android|CrOS/.test(navigator.userAgent)) {
-      linux.className = 'button primary';
-      windows.className = 'button second';
-      windows.before(linux);
+    // The card for the visitor's own system comes first and has the filled button.
+    const agent = navigator.userAgent, own = /Macintosh/.test(agent) ? 'mac' : /Linux|X11/.test(agent) && !/Android|CrOS/.test(agent) ? 'linux' : 'windows';
+    for (const card of document.querySelectorAll('.download')) {
+      card.querySelector('.button').className = `button ${card.dataset.system === own ? 'primary' : 'second'}`;
+      if (card.dataset.system === own) card.parentElement.prepend(card);
     }
     // The older versions are closed until someone asks for them.
     for (const button of document.querySelectorAll('.see-older')) {
