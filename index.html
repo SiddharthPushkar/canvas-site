@@ -5,163 +5,290 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Canvas is a design tool that runs on your computer. Every frame is a real HTML file, and Claude can edit the same frames.">
   <title>Canvas: design websites in real HTML</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500..700&amp;family=Manrope:wght@400..800&amp;display=swap">
   <style>
-    :root { --ink: #1e1e1e; --muted: #595959; --stage: #eaeaea; --dot: #d2d2d2; --panel: #ffffff; --line: #dcdcdc; --bar: #2d2d2d; --brand: #f05829; --select: #0d99ff; --size: #0768cf; }
+    :root { --ink: #1e1e1e; --muted: #595959; --stage: #eaeaea; --dot: #d2d2d2; --panel: #ffffff; --line: #dcdcdc; --bar: #2d2d2d; --brand: #f05829; --select: #0d99ff; --tag: #0768cf; --mint: #5ceab5; --forest: #0b3b2b; --leaf: #187a5a; --sun: #f2c14e; }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; font: 500 17px/1.6 Manrope, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--panel); }
     a { color: inherit; text-underline-offset: 4px; }
     :focus-visible { outline: 3px solid var(--select); outline-offset: 3px; }
-    h1, h2, h3, p, dl, dd, ol { margin: 0; }
-    h2 { font-size: 52px; line-height: 1.08; font-weight: 700; letter-spacing: -0.035em; text-wrap: balance; }
-    h3 { font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; }
-    img { display: block; max-width: 100%; height: auto; }
-    code, kbd { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
-    .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+    h1, h2, h3, p, dl, dd, ol, ul, pre, fieldset { margin: 0; }
+    h2 { font-size: 64px; line-height: 1.02; font-weight: 700; letter-spacing: -0.045em; text-wrap: balance; }
+    h3 { font-size: 22px; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; }
+    img, svg { display: block; }
+    img { max-width: 100%; height: auto; }
+    code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+    .wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 40px; }
     .dotted { background: var(--stage) radial-gradient(var(--dot) 1.5px, transparent 1.6px) 0 0 / 24px 24px; }
-    .button { display: inline-block; padding: 15px 26px; border-radius: 999px; font-weight: 700; line-height: 1.3; text-decoration: none; }
+    .button { display: inline-block; padding: 16px 28px; border-radius: 999px; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; }
     .button.primary { background: var(--brand); color: var(--ink); }
     .button.primary:hover { background: #ff7245; }
     .button.dark { background: var(--ink); color: #fff; }
     .button.dark:hover { background: #444; }
+    .button.second { box-shadow: inset 0 0 0 1.5px currentColor; }
+    .button.second:hover { background: rgb(0 0 0 / .07); }
 
-    .site-header { background: var(--panel); border-bottom: 1px solid var(--line); }
-    .site-header .wrap { display: flex; align-items: center; gap: 32px; min-height: 72px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
-    .stage-tag { padding: 3px 10px; border: 1.5px solid var(--brand); border-radius: 999px; font-size: 12px; line-height: 1.4; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .hero-text > .alpha-note { grid-column: 1 / -1; margin-top: -8px; font-size: 16px; color: var(--muted); }
-    .site-nav { display: flex; gap: 28px; margin-left: auto; font-size: 16px; font-weight: 600; }
+    .site-header { background: var(--panel); }
+    .site-header .wrap { display: flex; align-items: center; gap: 36px; min-height: 76px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
+    .site-nav { display: flex; gap: 32px; margin-left: auto; font-size: 16px; font-weight: 600; }
     .site-nav a { padding: 8px 0; text-decoration: none; }
     .site-nav a:hover { text-decoration: underline; }
+    .site-header .button { padding: 11px 20px; font-size: 15px; }
 
-    .hero { padding: 88px 0 96px; }
-    .selected { position: relative; width: fit-content; margin-left: -20px; padding: 10px 20px 18px; border: 2px solid var(--select); }
-    .selected h1 { max-width: 11.5em; font-size: 88px; line-height: 1; font-weight: 700; letter-spacing: -0.05em; }
-    .handle { position: absolute; width: 13px; height: 13px; background: #fff; border: 2px solid var(--select); }
-    .handle.tl { left: -7px; top: -7px; } .handle.tr { right: -7px; top: -7px; } .handle.bl { left: -7px; bottom: -7px; } .handle.br { right: -7px; bottom: -7px; }
-    .size { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 12px); padding: 3px 9px; border-radius: 5px; background: var(--size); color: #fff; font-size: 14px; line-height: 1.4; font-weight: 600; white-space: nowrap; }
-    .pointer { position: absolute; right: -36px; bottom: -40px; width: 38px; }
-    .hero-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px 64px; margin-top: 64px; }
-    .hero-text > p { max-width: 35em; font-size: 20px; line-height: 1.55; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .editor-shot { margin-top: 56px; border-radius: 12px; box-shadow: 0 0 0 1px rgb(0 0 0 / .1), 0 28px 60px -12px rgb(0 0 0 / .28); }
+    /* What a selected layer looks like in Canvas */
+    .selected { position: relative; outline: 2px solid var(--select); }
+    .handle { position: absolute; width: 11px; height: 11px; background: #fff; border: 2px solid var(--select); }
+    .handle.tl { left: -6px; top: -6px; } .handle.tr { right: -6px; top: -6px; } .handle.bl { left: -6px; bottom: -6px; } .handle.br { right: -6px; bottom: -6px; }
+    .frame-name { margin-bottom: 8px; color: var(--tag); font-size: 15px; line-height: 1.4; font-weight: 600; }
+    .pointer { position: absolute; display: flex; align-items: flex-start; font-size: 14px; line-height: 1.4; font-weight: 700; }
+    .pointer svg { flex: none; width: 26px; }
+    .pointer span { margin: 20px 0 0 -4px; padding: 3px 9px; border-radius: 6px; background: var(--paint); color: var(--ink); }
 
-    .features { padding: 128px 0; }
-    .features h2 { max-width: 15em; }
-    .feature-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 40px; margin-top: 56px; }
-    .feature img { width: 100%; height: 420px; object-fit: cover; border-radius: 12px; background: var(--stage); }
-    .feature h3 { margin: 24px 0 8px; }
-    .feature p { max-width: 34em; color: var(--muted); }
+    .hero { padding: 76px 0 104px; overflow: hidden; }
+    .hero-text { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .hero h1 { max-width: 10.5em; font-size: 104px; line-height: .96; font-weight: 700; letter-spacing: -0.055em; word-spacing: .05em; text-wrap: balance; }
+    .hero-text > p { max-width: 35em; margin-top: 30px; font-size: 20px; line-height: 1.55; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+    .hero-text > .alpha-note { margin-top: 20px; font-size: 15px; color: var(--muted); }
 
-    .downloads { padding: 112px 0; }
-    .download-grid { display: grid; gap: 24px; margin-top: 48px; }
-    .systems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    .download { display: flex; flex-direction: column; padding: 36px 32px 32px; background: var(--panel); border-radius: 16px; }
-    .download .system-icon { margin-bottom: 24px; }
-    .download :is(.mac-icon, .linux-icon):not(:where([data-part="frame - Downloads v1.html"], [data-part="frame - Downloads v1.html"] *)) { margin-left: -7px; } /* they are narrower than their box */
-    @media (max-width: 960px) { .systems:not(:where([data-part="frame - Downloads v1.html"], [data-part="frame - Downloads v1.html"] *)) { grid-template-columns: 1fr; } }
-    .download h3 { font-size: clamp(22px, 1.9vw, 27px); }
-    .facts { width: 100%; margin: 24px 0 28px; font-size: 15px; }
-    .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
-    .facts dt { white-space: nowrap; }
-    .facts dd { text-align: right; font-weight: 700; }
-    .download .button { margin-top: auto; padding: 14px 18px; font-size: 15px; text-align: center; white-space: nowrap; }
-    .button.second { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; }
-    .button.second:hover { background: var(--stage); }
-    .see-older { justify-self: center; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
-    .see-older:hover { text-decoration-thickness: 2px; }
-    .older { padding: 40px 48px; background: var(--panel); border-radius: 16px; }
-    .older h3 { font-size: clamp(20px, 1.7vw, 24px); }
-    .older > p { margin-top: 8px; color: var(--muted); }
-    .older-list { margin: 24px 0 0; padding: 0; list-style: none; font-size: 16px; }
-    .older-list li { display: grid; grid-template-columns: 200px minmax(0, 1fr) 110px auto; align-items: baseline; gap: 4px 24px; padding: 11px 0; border-top: 1px solid var(--line); }
-    .older-list .zip { color: var(--muted); }
-    .older-list a { font-weight: 700; }
-    .see-more .older-list { margin-top: 0; }
-    .see-more summary { display: inline-block; margin-top: 8px; padding: 9px 18px; border: 1.5px solid currentColor; border-radius: 999px; font-size: 15px; font-weight: 700; list-style: none; cursor: pointer; }
-    .see-more summary::-webkit-details-marker { display: none; }
-    .see-more[open] summary { margin-bottom: 16px; }
-    .see-more .less, .see-more[open] .more { display: none; }
-    .see-more[open] .less { display: inline; }
+    .demo { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 32px; align-items: end; margin-top: 52px; }
+    .plant-page { position: relative; min-height: 520px; padding: 28px 40px 40px; overflow: hidden; background: var(--mint); color: var(--forest); font-family: "Familjen Grotesk", Manrope, sans-serif; }
+    .plant-nav { display: flex; gap: 24px; font-size: 15px; }
+    .plant-nav strong { margin-right: auto; font-size: 20px; letter-spacing: -0.02em; }
+    .plant-page > .fern { position: absolute; right: -60px; bottom: 0; width: 500px; max-width: none; }
+    .plant-text { position: relative; max-width: 450px; margin-top: 52px; }
+    .plant-title { font-size: 68px; line-height: .98; font-weight: 700; letter-spacing: -0.05em; overflow-wrap: anywhere; outline: none; cursor: text; }
+    .plant-size { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 10px); padding: 2px 8px; border-radius: 5px; background: var(--tag); color: #fff; font: 600 13px/1.5 Manrope, sans-serif; white-space: nowrap; }
+    .plant-text > p { max-width: 20em; margin-top: 46px; font-size: 18px; line-height: 1.45; }
+    .plant-button { display: inline-block; margin-top: 18px; padding: 12px 20px; border-radius: 999px; background: var(--sun); font-weight: 700; line-height: 1.3; }
 
-    .setup { padding: 128px 0 0; }
-    .setup .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 80px; }
-    .setup .intro p { margin-top: 18px; max-width: 26em; color: var(--muted); }
-    .steps { padding: 0; list-style: none; counter-reset: step; }
-    .steps > li { position: relative; padding: 0 0 36px 60px; counter-increment: step; }
-    .steps > li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border: 2px solid var(--select); background: #fff; font-weight: 700; line-height: 32px; text-align: center; }
-    .steps > li:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 34px; bottom: 2px; width: 2px; background: var(--select); }
-    .steps h3 { font-size: 20px; line-height: 32px; }
-    .steps p { margin-top: 4px; color: var(--muted); }
-    .steps p code { color: var(--ink); font-size: .92em; }
-    .command { display: flex; align-items: flex-start; gap: 12px; margin-top: 12px; padding: 12px 12px 12px 18px; border-radius: 10px; background: var(--bar); color: #fff; }
-    .command code { flex: 1; min-width: 0; padding: 5px 0; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
-    .copy { flex: none; min-width: 72px; padding: 8px 12px; border: 0; border-radius: 6px; background: #4a4a4a; color: #fff; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.3; cursor: pointer; }
+    .inspector { border-radius: 14px; background: var(--panel); box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 24px 48px -16px rgb(0 0 0 / .25); overflow: hidden; }
+    .controls { display: grid; gap: 14px; padding: 22px 24px; }
+    .controls > p { font-size: 15px; line-height: 1.5; color: var(--muted); }
+    .control { display: flex; align-items: center; gap: 16px; min-height: 32px; font-size: 15px; font-weight: 600; }
+    .control > span:first-child { width: 52px; }
+    .control input[type="range"] { flex: 1; min-width: 0; height: 24px; accent-color: var(--tag); }
+    .control output { width: 44px; text-align: right; }
+    .swatches { display: flex; gap: 10px; }
+    .swatches button { width: 32px; height: 32px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--paint); box-shadow: 0 0 0 1.5px var(--line); cursor: pointer; }
+    .swatches button[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--select); }
+    .source { padding: 20px 24px 24px; background: var(--bar); color: #d6d6d6; font-size: 14px; font-weight: 400; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .source .live { display: block; margin: 0 -24px; padding: 2px 24px; background: rgb(13 153 255 / .24); color: #fff; }
+    .source .value { color: #7fe9c3; }
+
+    .editor { padding: 112px 0 0; background: var(--select); overflow: hidden; }
+    .editor h2 { max-width: 15em; }
+    .editor-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 56px; margin-top: 48px; }
+    .editor-notes p { margin-top: 6px; max-width: 26em; }
+    .editor-shot { width: 100%; height: 700px; margin-top: 64px; object-fit: cover; object-position: top; border-radius: 14px 14px 0 0; }
+
+    .features { padding: 136px 0; }
+    .features h2 { max-width: 11em; }
+    .mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 72px 32px; margin-top: 64px; }
+    .feature:is(.versions, .files) { grid-column: span 7; }
+    .feature:is(.vector, .together) { grid-column: span 5; }
+    .picture { position: relative; height: 440px; overflow: hidden; border-radius: 14px; background: var(--stage); }
+    .picture > img { width: 100%; height: 100%; object-fit: cover; }
+    .versions .picture > img { object-position: 20% 0; }
+    .feature h3 { margin: 24px 0 6px; font-size: 26px; }
+    .feature > p { max-width: 36em; color: var(--muted); }
+    .together .picture { background: var(--leaf); }
+    .together .picture > img { width: auto; height: 380px; max-width: none; margin: 60px auto 0; object-fit: contain; }
+    .files .picture { display: flex; align-items: center; padding: 32px 48px; background: var(--sun); }
+    .tree, .tree ul { padding: 0; list-style: none; }
+    .tree { font-size: 24px; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; }
+    .tree ul { margin-left: 13px; padding-left: 27px; border-left: 2px solid var(--ink); }
+    .tree span { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+    .tree svg { flex: none; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+    .tree .is-open { width: fit-content; margin-left: -12px; padding: 8px 16px 8px 12px; background: #fff; border-radius: 8px; }
+
+    .claude { padding: 128px 0; background: var(--ink); color: #fff; }
+    .claude .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 32px; align-items: end; }
+    .claude .intro h2 { max-width: 9em; }
+    .claude .intro p { color: #cfcfcf; }
+    .same-folder { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 32px; margin-top: 48px; }
+    .same-folder h3 { margin-bottom: 8px; font-size: 26px; }
+    .same-folder p { max-width: 38em; color: #cfcfcf; }
+    .same-folder > p { align-self: end; }
+    .pick { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; margin: 64px 0 20px; padding: 0; border: 0; min-width: 0; }
+    .pick legend { float: left; padding: 0; font-weight: 700; }
+    .claude .choice { background: #333; }
+    .claude .choice label:has(:checked) { background: #fff; color: var(--ink); }
+    .together-view { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; }
+    .result { position: relative; height: 580px; overflow: hidden; border-radius: 14px; color: var(--forest); }
+    .result .frame { position: absolute; left: 56px; right: 56px; top: 76px; }
+    .result .mini { position: relative; display: flex; align-items: center; height: 400px; padding: 0 0 0 36px; background: var(--mint); font-family: "Familjen Grotesk", Manrope, sans-serif; }
+    .result .mini-text { flex: 1 1 56%; min-width: 0; }
+    .result .mini-title { width: fit-content; font-size: 48px; line-height: 1; font-weight: 700; letter-spacing: -0.045em; }
+    .result .mini-text > p { max-width: 17em; margin-top: 18px; line-height: 1.4; }
+    .result .mini img { flex: 0 1 44%; min-width: 0; align-self: flex-end; height: 330px; object-fit: contain; object-position: bottom; }
+    .result .home .mini, .result .home .mini-title { cursor: default; }
+    .result .short { font-size: 68px; }
+    .result .pricing { left: calc(50% + 16px); right: 28px; }
+    .pricing .mini { flex-direction: column; align-items: stretch; justify-content: center; padding: 28px; }
+    .pricing .mini-title { font-size: 34px; }
+    .pricing dl { margin-top: 20px; }
+    .pricing dl div { display: flex; justify-content: space-between; padding: 12px 0; border-top: 2px solid var(--forest); font-size: 18px; font-weight: 700; }
+    .result .pointer { left: 57%; top: 372px; font-family: Manrope, sans-serif; }
+
+    .chat { display: flex; flex-direction: column; height: 580px; overflow: hidden; border-radius: 14px; background: #fff; color: var(--ink); }
+    .chat-folder { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; font-weight: 600; }
+    .chat-folder svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+    .chat-name { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-bottom: 1px solid var(--line); font-weight: 700; }
+    .chat-log { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; min-height: 0; padding: 24px; }
+    .chat-hint { margin: auto; max-width: 19em; color: var(--muted); text-align: center; text-wrap: balance; }
+    .chat-sent { align-self: flex-end; max-width: 88%; padding: 12px 18px; border-radius: 16px 16px 4px 16px; background: var(--stage); }
+    .chat-answer { max-width: 92%; }
+    .chat-box { margin: 0 16px 16px; border: 1.5px solid #b9b9b9; border-radius: 16px; overflow: hidden; }
+    .chat-selection { display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; background: #e3f2ff; font-size: 15px; }
+    .chat-selection b { color: var(--tag); }
+    .chat-selection span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .thumb { flex: none; display: flex; align-items: center; justify-content: center; width: 76px; height: 48px; padding: 4px 6px; overflow: hidden; border-radius: 6px; background: var(--mint); color: var(--forest); font: 700 11px/1 "Familjen Grotesk", Manrope, sans-serif; letter-spacing: -0.02em; }
+    .thumb img { flex: none; width: 34px; align-self: flex-end; margin-bottom: -4px; }
+    .chat-write { display: flex; align-items: flex-end; gap: 12px; min-height: 96px; padding: 14px 12px 12px 18px; }
+    .chat-write p { flex: 1; align-self: flex-start; font-size: 18px; line-height: 1.4; }
+    .chat-write .chat-empty { color: var(--muted); }
+    .send { position: relative; flex: none; padding: 10px 20px; border-radius: 999px; background: var(--brand); font-size: 15px; line-height: 1.4; font-weight: 700; cursor: pointer; }
+    .send:hover { background: #ff7245; }
+    .send input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .send:has(:focus-visible) { outline: 3px solid var(--select); outline-offset: 2px; }
+    .send:has(:checked) { background: var(--stage); }
+
+    /* What shows for each selection, before and after the message is sent */
+    .claude:not(:has(#ask-headline:checked)) .if-headline, .claude:not(:has(#ask-section:checked)) .if-section, .claude:not(:has(#ask-nothing:checked)) .if-nothing,
+    .claude:has(#ask-nothing:checked) .if-selected, .claude:has(#sent:checked) .if-before, .claude:not(:has(#sent:checked)) .if-after { display: none; }
+    .claude:has(#ask-headline:checked):has(#sent:checked) .long, .claude:not(:has(#ask-headline:checked):has(#sent:checked)) .short { display: none; }
+    .claude:not(:has(#ask-headline:checked)) .mini-title.selected { outline: 0; }
+    .claude:not(:has(#ask-headline:checked)) .mini-title > .handle, .claude:not(:has(#ask-section:checked)) .mini > .handle { display: none; }
+    .claude:has(#ask-section:checked) .home .mini { outline: 2px solid var(--select); }
+    .claude:has(#ask-section:checked):has(#sent:checked) .home .mini { flex-direction: row-reverse; padding: 0 28px 0 12px; }
+    .claude:has(#ask-section:checked) .pointer { left: 30%; top: 466px; }
+    .claude:has(#ask-nothing:checked):has(#sent:checked) .home { left: 28px; right: calc(50% + 16px); }
+    .claude:has(#ask-nothing:checked):has(#sent:checked) .home .mini { padding: 0 24px; }
+    .claude:has(#ask-nothing:checked):has(#sent:checked) .home .mini img { display: none; }
+    .claude:has(#ask-nothing:checked):has(#sent:checked) .home .mini-title { font-size: 40px; }
+    .claude:has(#ask-nothing:checked) .pointer { left: 74%; top: 432px; }
+
+    .downloads { padding: 128px 0 112px; }
+    .downloads .lead { max-width: 38em; margin-top: 20px; font-size: 19px; }
+    .systems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 48px; background: var(--panel); border-radius: 20px; }
+    .download { display: flex; flex-direction: column; padding: 44px 40px 40px; }
+    .download + .download { border-left: 1px solid var(--line); }
+    .download h3 { margin-top: 28px; font-size: 32px; letter-spacing: -0.035em; }
+    .download p { margin: 6px 0 32px; color: var(--muted); }
+    .download .button { margin-top: auto; }
+    .older { margin-top: 24px; }
+    .older > summary { width: fit-content; margin: 0 auto; padding: 8px 12px; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; list-style: none; cursor: pointer; }
+    .older > summary::-webkit-details-marker { display: none; }
+    .older[open] .more, .older:not([open]) .less { display: none; }
+    .older-box { margin-top: 16px; padding: 32px 40px; background: var(--panel); border-radius: 20px; overflow-x: auto; }
+    .older-box p { color: var(--muted); }
+    .older table { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 16px; text-align: left; }
+    .older :is(th, td) { padding: 12px 24px 12px 0; border-top: 1px solid var(--line); vertical-align: baseline; }
+    .older thead th { border: 0; }
+    .older th { font-weight: 700; white-space: nowrap; }
+    .older td:nth-child(n + 3) { white-space: nowrap; }
+    .older a { font-weight: 700; }
+
+    .setup { padding: 128px 0; }
+    .setup-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; }
+    .setup-head p { margin-top: 16px; color: var(--muted); }
+    .choice { display: flex; padding: 5px; border: 0; border-radius: 999px; background: var(--stage); }
+    .choice label { position: relative; padding: 11px 22px; border-radius: 999px; font-size: 16px; line-height: 1.4; font-weight: 700; cursor: pointer; }
+    .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .choice label:has(:checked) { background: var(--ink); color: #fff; }
+    .choice label:has(:focus-visible) { outline: 3px solid var(--select); outline-offset: 2px; }
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; margin-top: 64px; padding: 0; list-style: none; counter-reset: step; }
+    .steps > li { position: relative; counter-increment: step; }
+    .steps > li::before { content: counter(step); display: block; width: 40px; height: 40px; margin-bottom: 20px; border: 2px solid var(--select); background: #fff; font-weight: 700; line-height: 36px; text-align: center; }
+    .steps > li::after { content: ""; position: absolute; left: 40px; right: -32px; top: 19px; height: 2px; background: var(--select); }
+    .steps > li.last::after { display: none; }
+    .steps p { margin-top: 8px; font-size: 16px; color: var(--muted); }
+    .steps code { color: var(--ink); font-size: .94em; }
+    .steps [data-for] { display: none; }
+    .setup:has(#on-windows:checked) [data-for="windows"], .setup:has(#on-mac:checked) [data-for="mac"], .setup:has(#on-linux:checked) [data-for="linux"], .setup:has(#on-browser:checked) [data-for="browser"] { display: block; }
+    .command { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 8px 8px 8px 16px; border-radius: 10px; background: var(--bar); }
+    .steps .command code { flex: 1; min-width: 0; padding: 4px 0; color: #fff; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+    .copy { flex: none; min-width: 68px; padding: 8px 10px; border: 0; border-radius: 6px; background: #4a4a4a; color: #fff; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.3; cursor: pointer; }
     .copy:hover { background: #5e5e5e; }
 
-    .guide { padding: 128px 0; }
-    .guide h2 { max-width: 14em; }
-    .tasks { margin-top: 56px; }
-    .task { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); gap: 16px 48px; padding: 36px 0; border-top: 1px solid var(--line); }
-    .task > p { color: var(--muted); }
-    .keys { display: grid; gap: 8px; align-content: start; font-size: 16px; }
-    .keys div { display: flex; justify-content: space-between; gap: 16px; }
-    .keys dd { flex: none; }
-    kbd { display: inline-block; min-width: 28px; padding: 3px 8px; border-radius: 6px; background: var(--stage); font-size: 14px; line-height: 1.5; text-align: center; }
-
-    .claude { padding: 112px 0; }
-    .claude .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px 80px; }
-    .claude .intro p { margin-top: 20px; max-width: 31em; }
-    .prompts { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
-    .prompts li { padding: 20px 24px; background: var(--panel); border-radius: 16px 16px 16px 4px; }
-    .prompts li:nth-child(2) { margin-left: 48px; }
-    .prompts span { display: block; margin-bottom: 4px; color: var(--muted); font-size: 15px; }
-    .prompts strong { font-size: 20px; line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; }
-
     .questions { padding: 128px 0; }
-    .questions .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 80px; }
-    .questions dl { display: grid; gap: 32px; }
-    .questions dt { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
-    .questions dd { margin-top: 6px; max-width: 38em; color: var(--muted); }
+    .questions dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 72px; margin-top: 56px; }
+    .questions dt { font-size: 22px; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
+    .questions dd { margin-top: 8px; max-width: 36em; color: var(--muted); }
+    .questions code { color: var(--ink); font-size: .92em; }
 
-    .site-footer { background: var(--bar); color: #fff; }
-    .site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding-top: 48px; padding-bottom: 48px; }
-    .site-footer nav { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-left: auto; font-weight: 600; }
+    .site-footer { padding: 88px 0 48px; background: var(--ink); color: #fff; }
+    .site-footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 48px 96px; }
+    .site-footer .brand { align-self: start; font-size: 64px; line-height: 1; letter-spacing: -0.05em; gap: 20px; }
+    .site-footer nav { display: grid; gap: 10px; align-content: start; font-weight: 600; }
+    .site-footer nav a { text-decoration: none; }
+    .site-footer nav a:hover { text-decoration: underline; }
+    .site-footer p { grid-column: 1 / -1; color: #bdbdbd; font-size: 15px; }
 
-    @media (max-width: 1100px) {
-      .selected h1 { font-size: 68px; }
-      .hero-text { grid-template-columns: 1fr; }
-      .setup .wrap, .questions .wrap { grid-template-columns: 1fr; }
-      .task { grid-template-columns: 1fr 1fr; }
-      .task h3 { grid-column: 1 / -1; }
-      .feature-grid { grid-template-columns: 1fr; }
-      .feature img { height: auto; max-height: 460px; }
+    @media (max-width: 1240px) {
+      .hero h1 { font-size: 84px; }
+      .demo { grid-template-columns: minmax(0, 1fr); }
+      .claude .intro, .together-view, .same-folder { grid-template-columns: minmax(0, 1fr); }
+      .chat { height: 440px; }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps > li::after { display: none; }
+      .editor-shot { height: auto; }
+      .download { padding: 32px 28px; }
     }
-    @media (max-width: 720px) {
+    @media (max-width: 800px) {
       .wrap { padding: 0 20px; }
-      h2 { font-size: 36px; }
-      .site-header .wrap { flex-wrap: wrap; gap: 0 24px; padding-top: 12px; padding-bottom: 8px; }
-      .site-nav { width: 100%; margin: 0; justify-content: space-between; gap: 12px; font-size: 15px; }
+      h2 { font-size: 42px; }
+      .site-header .wrap { flex-wrap: wrap; gap: 0 20px; padding-top: 12px; padding-bottom: 6px; }
+      .site-header .button { margin-left: auto; }
+      .site-nav { order: 1; width: 100%; margin: 0; justify-content: space-between; gap: 12px; font-size: 15px; }
       .site-nav a { padding: 10px 0; }
-      .hero { padding: 48px 0 56px; }
-      .selected { margin-left: -8px; margin-right: 8px; padding: 8px 8px 14px; }
-      .selected h1 { font-size: clamp(38px, 11.4vw, 60px); }
-      .pointer { width: 30px; right: -20px; bottom: -32px; }
-      .hero-text > p { font-size: 18px; }
-      .editor-shot { margin-top: 40px; border-radius: 8px; }
-      .features, .guide, .questions { padding: 80px 0; }
-      .downloads, .claude { padding: 72px 0; }
-      .setup { padding-top: 80px; }
-      .systems, .claude .wrap, .task { grid-template-columns: 1fr; }
-      .older-list li { grid-template-columns: minmax(0, 1fr) auto; }
-      .older-list .what, .older-list .zip { grid-column: 1 / -1; }
-      .older-list a { grid-row: 1; grid-column: 2; }
-      .download, .older { padding: 28px 24px; }
-      .steps > li { padding-left: 50px; }
-      .command { flex-direction: column; }
-      .prompts li:nth-child(2) { margin-left: 0; }
-      .site-footer nav { margin-left: 0; }
+      .hero { padding: 56px 0 64px; }
+      .hero h1 { font-size: clamp(44px, 13.4vw, 84px); }
+      .hero-text > p { margin-top: 22px; font-size: 18px; }
+      .demo { margin-top: 48px; gap: 20px; }
+      .plant-page { padding: 20px 24px 230px; }
+      .plant-nav span { display: none; }
+      .plant-text { margin-top: 36px; }
+      .plant-page > .fern { width: 260px; right: -30px; }
+      .editor, .features, .claude, .downloads, .setup, .questions { padding-top: 80px; }
+      .features, .claude, .downloads, .setup, .questions { padding-bottom: 80px; }
+      .editor-notes, .systems, .steps, .questions dl { grid-template-columns: minmax(0, 1fr); }
+      .editor-shot { width: 760px; max-width: none; margin-top: 40px; }
+      .mosaic { gap: 48px 0; margin-top: 40px; }
+      .mosaic .feature { grid-column: 1 / -1; }
+      .picture { height: 300px; }
+      .together .picture > img { height: 260px; margin-top: 40px; }
+      .files .picture { padding: 20px 24px; }
+      .tree { font-size: 18px; }
+      .tree span { padding: 5px 0; }
+      .result { height: 420px; }
+      .result .frame { left: 20px; right: 20px; top: 48px; }
+      .result .mini { height: 300px; padding-left: 20px; }
+      .result .mini img { height: 210px; }
+      .result .mini-title { font-size: 32px; }
+      .result .short { font-size: 42px; }
+      .result .pointer { top: 300px; }
+      .result .pricing { left: calc(50% + 8px); right: 12px; }
+      .pricing .mini { padding: 16px; }
+      .pricing .mini-title { font-size: 24px; }
+      .claude .choice { flex: 1 1 100%; }
+      .pick { margin-top: 40px; }
+      .together-view { gap: 16px; }
+      .claude:has(#ask-nothing:checked):has(#sent:checked) .home { left: 12px; right: calc(50% + 8px); }
+      .claude:has(#ask-nothing:checked):has(#sent:checked) .home .mini { padding: 0 14px; }
+      .claude:has(#ask-nothing:checked):has(#sent:checked) .home .mini-title { font-size: 27px; }
+      .claude:has(#ask-section:checked) .pointer { top: 345px; }
+      .claude:has(#ask-nothing:checked) .pointer { left: 62%; top: 372px; }
+      .download + .download { border-left: 0; border-top: 1px solid var(--line); }
+      .older-box { padding: 24px 20px; }
+      .older table { min-width: 720px; }
+      .choice { width: 100%; }
+      .choice label { flex: 1; padding: 11px 6px; font-size: 15px; text-align: center; }
+      .site-footer { padding-top: 64px; }
+      .site-footer .wrap { grid-template-columns: 1fr; gap: 36px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -169,30 +296,70 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="#top"><svg class="logo" viewBox="0 0 20 20" width="28" height="28" aria-hidden="true"><path d="M15.52 0.94C15.84 0.94 16.12 1.15 16.22 1.46L17.14 4.39C17.28 4.86 16.93 5.34 16.44 5.34L6.22 5.34C5.49 5.34 4.9 5.93 4.9 6.66L4.9 12.83C4.9 13.56 5.49 14.15 6.22 14.15L7.65 14.15C7.97 14.15 8.26 14.36 8.35 14.66L9.28 17.6C9.43 18.07 9.08 18.55 8.58 18.55L5.49 18.55C2.73 18.55 0.5 16.32 0.5 13.56L0.5 5.93C0.5 3.17 2.73 0.94 5.49 0.94Z" fill="#0d99ff"/><path d="M7.73 8.2C7.55 7.63 8.09 7.1 8.65 7.29L19.01 10.85C19.62 11.06 19.67 11.91 19.09 12.19L14.65 14.31C14.51 14.38 14.39 14.5 14.31 14.64L12.32 18.66C12.03 19.24 11.18 19.17 10.98 18.55L7.72 8.2Z" fill="#ee7027"/></svg>Canvas <span class="stage-tag">Alpha</span></a>
+      <a class="brand" href="#top"><svg class="logo" viewBox="0 0 20 20" width="30" height="30" aria-hidden="true"><path d="M15.52 0.94C15.84 0.94 16.12 1.15 16.22 1.46L17.14 4.39C17.28 4.86 16.93 5.34 16.44 5.34L6.22 5.34C5.49 5.34 4.9 5.93 4.9 6.66L4.9 12.83C4.9 13.56 5.49 14.15 6.22 14.15L7.65 14.15C7.97 14.15 8.26 14.36 8.35 14.66L9.28 17.6C9.43 18.07 9.08 18.55 8.58 18.55L5.49 18.55C2.73 18.55 0.5 16.32 0.5 13.56L0.5 5.93C0.5 3.17 2.73 0.94 5.49 0.94Z" fill="#0d99ff"/><path d="M7.73 8.2C7.55 7.63 8.09 7.1 8.65 7.29L19.01 10.85C19.62 11.06 19.67 11.91 19.09 12.19L14.65 14.31C14.51 14.38 14.39 14.5 14.31 14.64L12.32 18.66C12.03 19.24 11.18 19.17 10.98 18.55L7.72 8.2Z" fill="#ee7027"/></svg>Canvas</a>
       <nav class="site-nav" aria-label="Main">
-        <a href="#download">Download</a>
+        <a href="#claude">Claude</a>
         <a href="#install">Install</a>
-        <a href="#guide">How to use it</a>
+        <a href="#questions">Questions</a>
       </nav>
+      <a class="button dark" href="#download">Download</a>
     </div>
   </header>
 
   <main id="top">
     <section class="hero dotted">
       <div class="wrap">
-        <div class="selected">
-          <h1>Design websites in the HTML they are made of</h1>
-          <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
-          <span class="size" aria-hidden="true">1056 × 208</span>
-          <svg class="pointer" viewBox="-1.5 -1.5 25 25" aria-hidden="true"><path d="M.065 1.765C-.268.705.741-.284 1.788.075l19.299 6.624c1.145.393 1.236 1.983.143 2.504l-8.262 3.942a1.5 1.5 0 0 0-.629.62l-3.708 7.484c-.54 1.09-2.129.966-2.495-.195L.064 1.764Z" fill="#ee7027" stroke="#fff" stroke-width="1.5" paint-order="stroke"></path></svg>
-        </div>
         <div class="hero-text">
-          <p>Canvas is a design tool that runs on your computer. Draw, drag and type on an open canvas, and every frame is saved as an ordinary HTML file. Claude can work on the same frames while you watch.</p>
+          <h1>Design websites in the HTML they are made of</h1>
+          <p>Canvas is a design tool that runs on your computer. Draw, drag and type on an open canvas, and every frame is saved as an ordinary HTML file.</p>
           <div class="actions">
             <a class="button primary" href="#download">Download Canvas</a>
           </div>
-          <p class="alpha-note">Canvas is in alpha testing. Things may break or change between versions, so keep a copy of your designs.</p>
+          <p class="alpha-note">In alpha testing, for Windows, Mac and Linux</p>
+        </div>
+        <div class="demo">
+          <div class="demo-frame">
+            <p class="frame-name">home</p>
+            <div class="plant-page">
+              <div class="plant-nav"><strong>Fernhouse</strong><span>Plants</span><span>Care guides</span><span>Visit</span></div>
+              <img class="fern" src="assets/fern.svg" alt="">
+              <div class="plant-text">
+                <div class="selected">
+                  <div class="plant-title" style="font-size: 68px; color: #0b3b2b;">Plants for rooms with little light</div>
+                  <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+                  <span class="plant-size" aria-hidden="true">450 × 200</span>
+                </div>
+                <p>Ferns, snake plants and other greens that do well away from the window.</p>
+                <span class="plant-button">See the plants</span>
+              </div>
+            </div>
+          </div>
+          <div class="inspector">
+            <div class="controls">
+              <p>Try it: rewrite the headline on the page, or change it here.</p>
+              <label class="control"><span>Size</span><input class="demo-size" type="range" min="40" max="76" value="68"><output class="demo-px">68</output></label>
+              <div class="control"><span>Color</span><span class="swatches">
+                <button type="button" style="--paint: #0b3b2b" data-color="#0b3b2b" aria-label="Dark green" aria-pressed="true"></button>
+                <button type="button" style="--paint: #1d3fb0" data-color="#1d3fb0" aria-label="Blue" aria-pressed="false"></button>
+                <button type="button" style="--paint: #8a1c3b" data-color="#8a1c3b" aria-label="Dark red" aria-pressed="false"></button>
+              </span></div>
+            </div>
+            <pre class="source"><code>&lt;section class="hero"&gt;
+<span class="live">  &lt;h1 style="font-size: <span class="value source-size">68px</span>; color: <span class="value source-color">#0b3b2b</span>"&gt;<span class="source-text">Plants for rooms with little light</span>&lt;/h1&gt;</span>  &lt;p&gt;Ferns, snake plants and other…&lt;/p&gt;
+  &lt;a class="button"&gt;See the plants&lt;/a&gt;
+&lt;/section&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editor">
+      <div class="wrap">
+        <h2>A design tool on the outside, a web page underneath</h2>
+        <div class="editor-notes">
+          <div><h3>Layers on the left</h3><p>Every element of the page, listed under its own class name.</p></div>
+          <div><h3>Settings on the right</h3><p>Position, layout, padding and type for whatever you select.</p></div>
+          <div><h3>HTML one tab away</h3><p>Switch the right panel to HTML to see the code of your selection.</p></div>
         </div>
         <img class="editor-shot" src="assets/canvas-editor.webp" width="2400" height="1500" alt="Canvas with a plant shop home page open. The headline is selected, with its layers on the left and its position, size and spacing settings on the right.">
       </div>
@@ -200,105 +367,189 @@
 
     <section class="features">
       <div class="wrap">
-        <h2>Compare ideas side by side, and draw what you can’t find</h2>
-        <div class="feature-grid">
-          <article class="feature">
-            <img src="assets/canvas-versions.webp" width="1980" height="1095" alt="Two versions of a hero section next to each other on the canvas: a yellow one and the green one it replaced.">
+        <h2>Room to try things, and nothing gets lost</h2>
+        <div class="mosaic">
+          <article class="feature versions">
+            <div class="picture"><img src="assets/canvas-versions.webp" width="1980" height="1095" alt="Two versions of a hero section next to each other on the canvas: a yellow one and the green one it replaced."></div>
             <h3>Earlier designs stay on the canvas</h3>
             <p>Save a version of a section before you change it, and Canvas keeps it as a frame beside the page. Put any version back when you like it better.</p>
           </article>
-          <article class="feature">
-            <img src="assets/canvas-vector.webp" width="1400" height="1280" alt="The Canvas logo in a design frame, with the points of its orange arrow ready to edit.">
+          <article class="feature vector">
+            <div class="picture"><img src="assets/canvas-vector.webp" width="1400" height="1280" alt="The Canvas logo in a design frame, with the points of its orange arrow ready to edit."></div>
             <h3>Vector drawing is built in</h3>
             <p>Draw logos and icons with a pen, shapes and components. Drawings are saved as plain SVG.</p>
+          </article>
+          <article class="feature together">
+            <div class="picture">
+              <img src="assets/snake-plant.svg" alt="">
+              <div class="pointer" style="--paint: #f2c14e; left: 14%; top: 34%;" aria-hidden="true"><svg viewBox="-1.5 -1.5 25 25"><path d="M.065 1.765C-.268.705.741-.284 1.788.075l19.299 6.624c1.145.393 1.236 1.983.143 2.504l-8.262 3.942a1.5 1.5 0 0 0-.629.62l-3.708 7.484c-.54 1.09-2.129.966-2.495-.195L.064 1.764Z" style="fill: var(--paint)"></path></svg><span>Maya</span></div>
+              <div class="pointer" style="--paint: #ffffff; left: 66%; top: 60%;" aria-hidden="true"><svg viewBox="-1.5 -1.5 25 25"><path d="M.065 1.765C-.268.705.741-.284 1.788.075l19.299 6.624c1.145.393 1.236 1.983.143 2.504l-8.262 3.942a1.5 1.5 0 0 0-.629.62l-3.708 7.484c-.54 1.09-2.129.966-2.495-.195L.064 1.764Z" style="fill: var(--paint)"></path></svg><span>Jonas</span></div>
+            </div>
+            <h3>Work on it together</h3>
+            <p>Share a file and see each other’s cursors on the same network, or let changes sync through GitHub.</p>
+          </article>
+          <article class="feature files">
+            <div class="picture">
+              <ul class="tree">
+                <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500A1.500 1.500 0 0 1 4.500 5h4.800l2.200 2.500h8A1.500 1.500 0 0 1 21 9v8.500a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500z"/></svg>My website</span>
+                  <ul>
+                    <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500A1.500 1.500 0 0 1 4.500 5h4.800l2.200 2.500h8A1.500 1.500 0 0 1 21 9v8.500a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500z"/></svg>Page 1</span>
+                      <ul>
+                        <li><span class="is-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4.500 4.500V21H6zM14 3v4.500h4.500"/></svg>home.html</span></li>
+                        <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4.500 4.500V21H6zM14 3v4.500h4.500"/></svg>pricing.html</span></li>
+                        <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4.500 4.500V21H6zM14 3v4.500h4.500"/></svg>logo.html</span></li>
+                      </ul>
+                    </li>
+                    <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500A1.500 1.500 0 0 1 4.500 5h4.800l2.200 2.500h8A1.500 1.500 0 0 1 21 9v8.500a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500z"/></svg>assets</span></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <h3>Your designs are files in a folder</h3>
+            <p>Each frame is one HTML file that opens in any browser. Files are folders, and so are pages. Nothing is uploaded unless you share it.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="downloads dotted" id="download" data-part="frame - Downloads v1.html">
+    <section class="claude" id="claude">
       <div class="wrap">
-        <h2>Download</h2>
-        <div class="download-grid">
-          <div class="systems">
-            <article class="download" data-system="windows">
-              <svg class="system-icon windows-icon" viewBox="0 0 16 16" width="44" height="44" aria-hidden="true"><path fill="#0078d4" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"></path></svg>
-              <h3>Canvas for Windows</h3>
-              <dl class="facts">
-                <div><dt>Version</dt><dd>0.58.0 alpha</dd></div>
-                <div><dt>Size</dt><dd>891 KB zip</dd></div>
-                <div><dt>Works on</dt><dd>Windows 10 and 11</dd></div>
-                <div><dt>You need</dt><dd>Node.js 20 or newer</dd></div>
-              </dl>
-              <a class="button primary" href="downloads/canvas-0.58.0-alpha.zip" download="">Download for Windows</a>
-            </article>
-            <article class="download" data-system="mac">
-              <svg class="system-icon mac-icon" viewBox="0 0 16 16" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M11.180 8.460c-.020-1.640 1.340-2.430 1.400-2.470-.760-1.110-1.950-1.270-2.370-1.280-1.010-.100-1.970.590-2.480.590-.510 0-1.300-.580-2.140-.560-1.100.020-2.110.640-2.680 1.620-1.140 1.980-.290 4.920.820 6.530.550.790 1.200 1.670 2.050 1.640.820-.030 1.130-.530 2.130-.530.990 0 1.270.530 2.140.510.890-.010 1.450-.800 1.990-1.590.630-.920.890-1.810.900-1.850-.020-.010-1.730-.670-1.760-2.610zM9.540 3.640c.450-.550.760-1.310.670-2.070-.650.030-1.440.440-1.910.980-.420.480-.790 1.260-.690 2 .730.060 1.480-.370 1.930-.910z"></path></svg>
-              <h3>Canvas for Mac</h3>
-              <dl class="facts">
-                <div><dt>Version</dt><dd>0.58.0 alpha</dd></div>
-                <div><dt>Size</dt><dd>1.6 MB zip</dd></div>
-                <div><dt>Works on</dt><dd>macOS 14 or newer</dd></div>
-                <div><dt>You need</dt><dd>Node.js 20 or newer</dd></div>
-              </dl>
-              <a class="button second" href="downloads/canvas-0.58.0-alpha-mac.zip" download="">Download for Mac</a>
-            </article>
-            <article class="download" data-system="linux">
-              <svg class="system-icon linux-icon" viewBox="0 0 16 16" width="44" height="44" aria-hidden="true"><path fill="#222" d="M8 .8c-2 0-3 1.5-3 3.4 0 2-.4 2.700-1.300 4.200C3 9.600 2.800 10.700 3.100 12c.5 1.900 2.500 3 4.900 3s4.400-1.100 4.900-3c.3-1.300.1-2.400-.6-3.600C11.400 6.900 11 6.200 11 4.200 11 2.300 10 .8 8 .8z"></path><path fill="#fff" d="M8 6.200c-1.600 0-3 2.300-3 4.700 0 1.900 1.200 3 3 3s3-1.100 3-3c0-2.400-1.400-4.700-3-4.700z"></path><circle cx="6.900" cy="3.900" r=".8" fill="#fff"></circle><circle cx="9.100" cy="3.900" r=".8" fill="#fff"></circle><path fill="#f5a623" d="M6.700 5.200 8 4.600l1.300.6L8 6.300zM2.600 14.100l2.300-1.700 1.900 2.500-1.300.8zM13.400 14.100l-2.300-1.700-1.900 2.500 1.300.8z"></path></svg>
-              <h3>Canvas for Linux</h3>
-              <dl class="facts">
-                <div><dt>Version</dt><dd>0.58.0 alpha</dd></div>
-                <div><dt>Size</dt><dd>885 KB tar.gz</dd></div>
-                <div><dt>Works on</dt><dd>64-bit Intel and AMD</dd></div>
-                <div><dt>You need</dt><dd>Node.js 20 or newer</dd></div>
-              </dl>
-              <a class="button second" href="downloads/canvas-0.58.0-alpha-linux-x64.tar.gz" download="">Download for Linux</a>
-            </article>
+        <div class="intro">
+          <h2>Select it, then say what to change</h2>
+          <p>Whatever you select on the canvas shows up in your Claude chat and goes along with your message, so “this” means the thing you clicked. Canvas comes with the plugin for Claude Code. Install it in Canvas, under <strong>Settings</strong>.</p>
+        </div>
+        <fieldset class="pick">
+          <legend>Select on the canvas</legend>
+          <div class="choice">
+            <label><input type="radio" name="ask" id="ask-headline" checked>Headline</label>
+            <label><input type="radio" name="ask" id="ask-section">Section</label>
+            <label><input type="radio" name="ask" id="ask-nothing">Nothing</label>
           </div>
-          <button class="see-older" type="button" aria-expanded="true" aria-controls="older-canvas" aria-label="See older versions of Canvas">See older versions</button>
-          <article id="older-canvas" class="older">
-            <h3>Older versions of Canvas</h3>
-            <p>For going back if a newer version does not suit you. These are alpha versions too.</p>
-            <ul class="older-list">
-              <li><strong>0.57.0 alpha</strong><span class="what">A new logo, a list of open files, and View in the File menu</span><span class="zip">891 KB zip</span><a href="downloads/canvas-0.57.0-alpha.zip" download="" aria-label="Download Canvas 0.57.0 alpha">Download</a></li>
-              <li><strong>0.57.0 alpha for Mac</strong><span class="what">A new logo, a list of open files, and View in the File menu</span><span class="zip">1.6 MB zip</span><a href="downloads/canvas-0.57.0-alpha-mac.zip" download="" aria-label="Download Canvas 0.57.0 alpha for Mac">Download</a></li>
-              <li><strong>0.57.0 alpha for Linux</strong><span class="what">A new logo, a list of open files, and View in the File menu</span><span class="zip">885 KB tar.gz</span><a href="downloads/canvas-0.57.0-alpha-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.57.0 alpha for Linux">Download</a></li>
-              <li><strong>0.53.1 alpha</strong><span class="what">Cursors of AI agents, a Folder tab, tidy up and rulers</span><span class="zip">877 KB zip</span><a href="downloads/canvas-0.53.1-alpha.zip" download="" aria-label="Download Canvas 0.53.1 alpha">Download</a></li>
-              <li><strong>0.53.1 alpha for Mac</strong><span class="what">Cursors of AI agents, a Folder tab, tidy up and rulers</span><span class="zip">1.5 MB zip</span><a href="downloads/canvas-0.53.1-alpha-mac.zip" download="" aria-label="Download Canvas 0.53.1 alpha for Mac">Download</a></li>
-              <li><strong>0.53.1 alpha for Linux</strong><span class="what">Cursors of AI agents, a Folder tab, tidy up and rulers</span><span class="zip">883 KB tar.gz</span><a href="downloads/canvas-0.53.1-alpha-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.53.1 alpha for Linux">Download</a></li>
-              <li><strong>0.46.0 alpha</strong><span class="what">An app for the Mac, and window buttons in the tab strip</span><span class="zip">845 KB zip</span><a href="downloads/canvas-0.46.0-alpha.zip" download="" aria-label="Download Canvas 0.46.0 alpha">Download</a></li>
-              <li><strong>0.46.0 alpha for Mac</strong><span class="what">An app for the Mac, and window buttons in the tab strip</span><span class="zip">1.5 MB zip</span><a href="downloads/canvas-0.46.0-alpha-mac.zip" download="" aria-label="Download Canvas 0.46.0 alpha for Mac">Download</a></li>
-              <li><strong>0.46.0 alpha for Linux</strong><span class="what">An app for the Mac, and window buttons in the tab strip</span><span class="zip">852 KB tar.gz</span><a href="downloads/canvas-0.46.0-alpha-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.46.0 alpha for Linux">Download</a></li>
-              <li><strong>0.43.1 alpha</strong><span class="what">Icons on the tabs for designs and previews</span><span class="zip">838 KB zip</span><a href="downloads/canvas-0.43.1-alpha.zip" download="" aria-label="Download Canvas 0.43.1 alpha">Download</a></li>
-              <li><strong>0.43.1 alpha for Linux</strong><span class="what">Icons on the tabs for designs and previews</span><span class="zip">847 KB tar.gz</span><a href="downloads/canvas-0.43.1-alpha-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.43.1 alpha for Linux">Download</a></li>
-              <li><strong>0.43.0 alpha</strong><span class="what">Better editing in web pages, documents, settings and live sync with GitHub</span><span class="zip">837 KB zip</span><a href="downloads/canvas-0.43.0-alpha.zip" download="" aria-label="Download Canvas 0.43.0 alpha">Download</a></li>
-              <li><strong>0.43.0 alpha for Linux</strong><span class="what">First version for Linux</span><span class="zip">847 KB tar.gz</span><a href="downloads/canvas-0.43.0-alpha-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.43.0 alpha for Linux">Download</a></li>
-              <li><strong>0.39.2 alpha</strong><span class="what">Joining and syncing through GitHub, and purple outlines for components</span><span class="zip">778 KB zip</span><a href="downloads/canvas-0.39.2-alpha.zip" download="" aria-label="Download Canvas 0.39.2 alpha">Download</a></li>
-              <li><strong>0.36.0 alpha</strong><span class="what">File menu for new files, sharing, history and exports</span><span class="zip">739 KB zip</span><a href="downloads/canvas-0.36.0-alpha.zip" download="" aria-label="Download Canvas 0.36.0 alpha">Download</a></li>
-              <li><strong>0.35.0 alpha</strong><span class="what">Version history, sharing, and a folder for each file</span><span class="zip">737 KB zip</span><a href="downloads/canvas-0.35.0-alpha.zip" download="" aria-label="Download Canvas 0.35.0 alpha">Download</a></li>
-              <li><strong>0.31.0 alpha</strong><span class="what">First version marked as alpha testing</span><span class="zip">671 KB zip</span><a href="downloads/canvas-0.31.0-alpha.zip" download="" aria-label="Download Canvas 0.31.0 alpha">Download</a></li>
-            </ul>
-            <details class="see-more">
-              <summary><span class="more">See more</span><span class="less">See less</span></summary>
-              <ul class="older-list">
-                <li><strong>0.30.0</strong><span class="what">Components list, variables, and Figma components</span><span class="zip">671 KB zip</span><a href="downloads/canvas-0.30.0.zip" download="" aria-label="Download Canvas 0.30.0">Download</a></li>
-                <li><strong>0.29.0</strong><span class="what">New color picker and lists, and resizing from every side</span><span class="zip">642 KB zip</span><a href="downloads/canvas-0.29.0.zip" download="" aria-label="Download Canvas 0.29.0">Download</a></li>
-                <li><strong>0.26.0</strong><span class="what">Turn any selected part of a page into a section of its own</span><span class="zip">633 KB zip</span><a href="downloads/canvas-0.26.0.zip" download="" aria-label="Download Canvas 0.26.0">Download</a></li>
-                <li><strong>0.25.0</strong><span class="what">Copy the sections of a page into frames of their own, from a list</span><span class="zip">633 KB zip</span><a href="downloads/canvas-0.25.0.zip" download="" aria-label="Download Canvas 0.25.0">Download</a></li>
-                <li><strong>0.24.1</strong><span class="what">Clearer setup steps</span><span class="zip">631 KB zip</span><a href="downloads/canvas-0.24.1.zip" download="" aria-label="Download Canvas 0.24.1">Download</a></li>
-                <li><strong>0.24.0</strong><span class="what">First version to download here</span><span class="zip">631 KB zip</span><a href="downloads/canvas-0.24.0.zip" download="" aria-label="Download Canvas 0.24.0">Download</a></li>
-              </ul>
-            </details>
+        </fieldset>
+        <div class="together-view">
+          <div class="result dotted">
+            <div class="frame home">
+              <p class="frame-name">home</p>
+              <div class="mini">
+                <div class="mini-text">
+                  <div class="mini-title long selected">Plants for rooms with little light<span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span></div>
+                  <div class="mini-title short selected">Plants for dim rooms<span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span></div>
+                  <p>Ferns, snake plants and other greens that do well away from the window.</p>
+                </div>
+                <img src="assets/snake-plant.svg" alt="">
+                <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+              </div>
+            </div>
+            <div class="frame pricing if-nothing if-after">
+              <p class="frame-name">pricing</p>
+              <div class="mini">
+                <div class="mini-title">What they cost</div>
+                <dl><div><dt>Small</dt><dd>$18</dd></div><div><dt>Medium</dt><dd>$34</dd></div><div><dt>Large</dt><dd>$60</dd></div></dl>
+              </div>
+            </div>
+            <div class="pointer if-after" style="--paint: #f58a55;" aria-hidden="true"><svg viewBox="-1.5 -1.5 25 25"><path d="M.065 1.765C-.268.705.741-.284 1.788.075l19.299 6.624c1.145.393 1.236 1.983.143 2.504l-8.262 3.942a1.5 1.5 0 0 0-.629.62l-3.708 7.484c-.54 1.09-2.129.966-2.495-.195L.064 1.764Z" style="fill: var(--paint)"></path></svg><span>Claude</span></div>
+          </div>
+          <div class="chat">
+            <p class="chat-name">Claude Code <span class="chat-folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500A1.500 1.500 0 0 1 4.500 5h4.800l2.200 2.500h8A1.500 1.500 0 0 1 21 9v8.500a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500z"/></svg>My website</span></p>
+            <div class="chat-log" aria-live="polite">
+              <p class="chat-hint if-before if-selected">What you select on the canvas shows above the message box.</p>
+              <p class="chat-hint if-before if-nothing">With nothing selected, you can still ask for something new.</p>
+              <p class="chat-sent if-after if-headline">Make this shorter and a bit bigger.</p>
+              <p class="chat-sent if-after if-section">Try this with the picture on the left.</p>
+              <p class="chat-sent if-after if-nothing">Add a pricing page in the same style.</p>
+              <p class="chat-answer if-after if-headline">The headline is now “Plants for dim rooms”, and it is larger.</p>
+              <p class="chat-answer if-after if-section">The plant is on the left now, with the text beside it.</p>
+              <p class="chat-answer if-after if-nothing">I added a pricing page next to the home page.</p>
+            </div>
+            <div class="chat-box">
+              <div class="chat-selection if-headline"><div class="thumb" aria-hidden="true"><div class="long">Plants for rooms with little light</div><div class="short">Plants for dim rooms</div></div><b>Canvas:</b><span class="long">Plants for rooms with little light, in home</span><span class="short">Plants for dim rooms, in home</span></div>
+              <div class="chat-selection if-section"><div class="thumb" aria-hidden="true">Plants for rooms<img src="assets/snake-plant.svg" alt=""></div><b>Canvas:</b><span>hero, in home</span></div>
+              <div class="chat-write">
+                <p class="if-before if-headline">Make this shorter and a bit bigger.</p>
+                <p class="if-before if-section">Try this with the picture on the left.</p>
+                <p class="if-before if-nothing">Add a pricing page in the same style.</p>
+                <p class="chat-empty if-after">Message Claude</p>
+                <label class="send"><input type="checkbox" id="sent"><span class="if-before">Send</span><span class="if-after">Start over</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="same-folder">
+          <div>
+            <h3>It works like any Claude Code project</h3>
+            <p>Canvas and Claude Code work in the same project folder. Claude reads and edits the same HTML files you see on the canvas, so there is nothing to export or copy over. On Windows, a new file can also go in the folder of a project you are already working on.</p>
+          </div>
+          <p>To keep a selection to yourself, turn off Claude under “Plugins” in the right panel.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="downloads dotted" id="download" data-part="Downloads.html">
+      <div class="wrap">
+        <h2>Download Canvas</h2>
+        <p class="lead">The newest version is 0.58.0 alpha. It needs Node.js 20 or newer. Things may break or change between versions, so keep a copy of your designs.</p>
+        <div class="systems">
+          <article class="download" data-system="windows">
+            <svg class="system-icon windows-icon" viewBox="0 0 16 16" width="52" height="52" aria-hidden="true"><path fill="#0078d4" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"></path></svg>
+            <h3>Windows</h3>
+            <p>Windows 10 and 11<br>891 KB zip</p>
+            <a class="button primary" href="downloads/canvas-0.58.0-alpha.zip" download="">Download for Windows</a>
+          </article>
+          <article class="download" data-system="mac">
+            <svg class="system-icon mac-icon" viewBox="0 0 16 16" width="52" height="52" aria-hidden="true"><path fill="currentColor" d="M11.180 8.460c-.020-1.640 1.340-2.430 1.400-2.470-.760-1.110-1.950-1.270-2.370-1.280-1.010-.100-1.970.590-2.480.590-.510 0-1.300-.580-2.140-.560-1.100.020-2.110.640-2.680 1.620-1.140 1.980-.290 4.920.820 6.530.550.790 1.200 1.670 2.050 1.640.820-.030 1.130-.530 2.130-.530.990 0 1.270.530 2.140.510.890-.010 1.450-.800 1.990-1.590.630-.920.890-1.810.900-1.850-.020-.010-1.730-.670-1.760-2.610zM9.540 3.640c.450-.550.760-1.310.670-2.070-.650.030-1.440.440-1.910.980-.420.480-.790 1.260-.690 2 .730.060 1.480-.370 1.930-.910z"></path></svg>
+            <h3>Mac</h3>
+            <p>macOS 14 or newer<br>1.6 MB zip</p>
+            <a class="button second" href="downloads/canvas-0.58.0-alpha-mac.zip" download="">Download for Mac</a>
+          </article>
+          <article class="download" data-system="linux">
+            <svg class="system-icon linux-icon" viewBox="0 0 16 16" width="52" height="52" aria-hidden="true"><path fill="#222" d="M8 .8c-2 0-3 1.5-3 3.4 0 2-.4 2.700-1.300 4.200C3 9.600 2.800 10.700 3.100 12c.5 1.900 2.500 3 4.900 3s4.400-1.100 4.900-3c.3-1.300.1-2.400-.6-3.600C11.400 6.900 11 6.200 11 4.200 11 2.300 10 .8 8 .8z"></path><path fill="#fff" d="M8 6.200c-1.600 0-3 2.300-3 4.700 0 1.900 1.200 3 3 3s3-1.100 3-3c0-2.400-1.400-4.700-3-4.700z"></path><circle cx="6.900" cy="3.900" r=".8" fill="#fff"></circle><circle cx="9.100" cy="3.900" r=".8" fill="#fff"></circle><path fill="#f5a623" d="M6.700 5.200 8 4.600l1.300.6L8 6.300zM2.600 14.100l2.300-1.700 1.900 2.500-1.300.8zM13.400 14.100l-2.300-1.700-1.900 2.500 1.300.8z"></path></svg>
+            <h3>Linux</h3>
+            <p>64-bit Intel and AMD<br>885 KB tar.gz</p>
+            <a class="button second" href="downloads/canvas-0.58.0-alpha-linux-x64.tar.gz" download="">Download for Linux</a>
           </article>
         </div>
+        <details class="older">
+          <summary><span class="more">See older versions</span><span class="less">Hide older versions</span></summary>
+          <div class="older-box">
+            <p>For going back if a newer version does not suit you.</p>
+            <table>
+              <thead><tr><th scope="col">Version</th><th scope="col">What was new</th><th scope="col">Windows</th><th scope="col">Mac</th><th scope="col">Linux</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0.57.0 alpha</th><td>A new logo, a list of open files, and View in the File menu</td><td><a href="downloads/canvas-0.57.0-alpha.zip" download="" aria-label="Download Canvas 0.57.0 alpha for Windows">891 KB</a></td><td><a href="downloads/canvas-0.57.0-alpha-mac.zip" download="" aria-label="Download Canvas 0.57.0 alpha for Mac">1.6 MB</a></td><td><a href="downloads/canvas-0.57.0-alpha-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.57.0 alpha for Linux">885 KB</a></td></tr>
+                <tr><th scope="row">0.53.1 alpha</th><td>Cursors of AI agents, a Folder tab, tidy up and rulers</td><td><a href="downloads/canvas-0.53.1-alpha.zip" download="" aria-label="Download Canvas 0.53.1 alpha for Windows">877 KB</a></td><td><a href="downloads/canvas-0.53.1-alpha-mac.zip" download="" aria-label="Download Canvas 0.53.1 alpha for Mac">1.5 MB</a></td><td><a href="downloads/canvas-0.53.1-alpha-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.53.1 alpha for Linux">883 KB</a></td></tr>
+                <tr><th scope="row">0.46.0 alpha</th><td>An app for the Mac, and window buttons in the tab strip</td><td><a href="downloads/canvas-0.46.0-alpha.zip" download="" aria-label="Download Canvas 0.46.0 alpha for Windows">845 KB</a></td><td><a href="downloads/canvas-0.46.0-alpha-mac.zip" download="" aria-label="Download Canvas 0.46.0 alpha for Mac">1.5 MB</a></td><td><a href="downloads/canvas-0.46.0-alpha-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.46.0 alpha for Linux">852 KB</a></td></tr>
+                <tr><th scope="row">0.43.1 alpha</th><td>Icons on the tabs for designs and previews</td><td><a href="downloads/canvas-0.43.1-alpha.zip" download="" aria-label="Download Canvas 0.43.1 alpha for Windows">838 KB</a></td><td></td><td><a href="downloads/canvas-0.43.1-alpha-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.43.1 alpha for Linux">847 KB</a></td></tr>
+                <tr><th scope="row">0.43.0 alpha</th><td>Better editing in web pages, documents, settings and live sync with GitHub</td><td><a href="downloads/canvas-0.43.0-alpha.zip" download="" aria-label="Download Canvas 0.43.0 alpha for Windows">837 KB</a></td><td></td><td><a href="downloads/canvas-0.43.0-alpha-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.43.0 alpha for Linux">847 KB</a></td></tr>
+                <tr><th scope="row">0.39.2 alpha</th><td>Joining and syncing through GitHub, and purple outlines for components</td><td><a href="downloads/canvas-0.39.2-alpha.zip" download="" aria-label="Download Canvas 0.39.2 alpha for Windows">778 KB</a></td><td></td><td></td></tr>
+                <tr><th scope="row">0.36.0 alpha</th><td>File menu for new files, sharing, history and exports</td><td><a href="downloads/canvas-0.36.0-alpha.zip" download="" aria-label="Download Canvas 0.36.0 alpha for Windows">739 KB</a></td><td></td><td></td></tr>
+                <tr><th scope="row">0.35.0 alpha</th><td>Version history, sharing, and a folder for each file</td><td><a href="downloads/canvas-0.35.0-alpha.zip" download="" aria-label="Download Canvas 0.35.0 alpha for Windows">737 KB</a></td><td></td><td></td></tr>
+                <tr><th scope="row">0.31.0 alpha</th><td>First version marked as alpha testing</td><td><a href="downloads/canvas-0.31.0-alpha.zip" download="" aria-label="Download Canvas 0.31.0 alpha for Windows">671 KB</a></td><td></td><td></td></tr>
+                <tr><th scope="row">0.30.0</th><td>Components list, variables, and Figma components</td><td><a href="downloads/canvas-0.30.0.zip" download="" aria-label="Download Canvas 0.30.0 for Windows">671 KB</a></td><td></td><td></td></tr>
+                <tr><th scope="row">0.29.0</th><td>New color picker and lists, and resizing from every side</td><td><a href="downloads/canvas-0.29.0.zip" download="" aria-label="Download Canvas 0.29.0 for Windows">642 KB</a></td><td></td><td></td></tr>
+                <tr><th scope="row">0.26.0</th><td>Turn any selected part of a page into a section of its own</td><td><a href="downloads/canvas-0.26.0.zip" download="" aria-label="Download Canvas 0.26.0 for Windows">633 KB</a></td><td></td><td></td></tr>
+                <tr><th scope="row">0.25.0</th><td>Copy the sections of a page into frames of their own, from a list</td><td><a href="downloads/canvas-0.25.0.zip" download="" aria-label="Download Canvas 0.25.0 for Windows">633 KB</a></td><td></td><td></td></tr>
+                <tr><th scope="row">0.24.1</th><td>Clearer setup steps</td><td><a href="downloads/canvas-0.24.1.zip" download="" aria-label="Download Canvas 0.24.1 for Windows">631 KB</a></td><td></td><td></td></tr>
+                <tr><th scope="row">0.24.0</th><td>First version to download here</td><td><a href="downloads/canvas-0.24.0.zip" download="" aria-label="Download Canvas 0.24.0 for Windows">631 KB</a></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </section>
 
     <section class="setup" id="install">
       <div class="wrap">
-        <div class="intro">
-          <h2>Install Canvas</h2>
-          <p>There is no installer. You unpack the download and open Canvas.</p>
+        <div class="setup-head">
+          <div class="intro">
+            <h2>Install Canvas</h2>
+            <p>There is no installer. You unpack the download and open Canvas.</p>
+          </div>
+          <fieldset class="choice" aria-label="Your system">
+            <label><input type="radio" name="system" id="on-windows" checked>Windows</label>
+            <label><input type="radio" name="system" id="on-mac">Mac</label>
+            <label><input type="radio" name="system" id="on-linux">Linux</label>
+            <label><input type="radio" name="system" id="on-browser">Browser</label>
+          </fieldset>
         </div>
         <ol class="steps">
           <li>
@@ -307,118 +558,51 @@
           </li>
           <li>
             <h3>Download Canvas</h3>
-            <p>Choose your system under <a href="#download">Download</a>. Chrome may stop the file and call it suspicious, because Canvas is new and not many people have downloaded it yet.</p>
+            <p>Choose your system under <a href="#download">Download</a>. Chrome may call the file suspicious, because Canvas is new and not many people have downloaded it yet.</p>
             <p>To keep it, open the downloads list at the top right of Chrome, choose the Canvas file, then “Download suspicious file”. Do this only for a file you got from this page.</p>
           </li>
-          <li>
-            <h3>Unpack Canvas</h3>
-            <p>On Windows and Linux, put the <code>canvas</code> folder where you want to keep it. Your designs are saved inside it. On a Mac, move <code>Canvas</code> to Applications.</p>
+          <li data-for="windows">
+            <h3>Unpack it</h3>
+            <p>Put the <code>canvas</code> folder where you want to keep it. Your designs are saved inside it.</p>
           </li>
-          <li>
-            <h3>On Windows, open Canvas.exe</h3>
+          <li class="last" data-for="windows">
+            <h3>Open Canvas.exe</h3>
             <p>It is in the <code>canvas</code> folder. Windows may warn that it does not know the app, because it is not signed. Choose “More info”, then “Run anyway”.</p>
           </li>
-          <li>
-            <h3>On a Mac, allow it once</h3>
-            <p>macOS stops Canvas the first time you open it, because it is not signed with an Apple account. Open System Settings, choose “Privacy &amp; Security”, and press “Open Anyway”. Your designs go in a folder named <code>Canvas</code> in your home folder.</p>
+          <li data-for="mac">
+            <h3>Move it to Applications</h3>
+            <p>Unpack the download and move <code>Canvas</code> to Applications. Your designs go in a folder named <code>Canvas</code> in your home folder.</p>
           </li>
-          <li>
-            <h3>On Linux, add it to your apps</h3>
+          <li class="last" data-for="mac">
+            <h3>Allow it once</h3>
+            <p>macOS stops Canvas the first time you open it, because it is not signed with an Apple account. Open System Settings, choose “Privacy &amp; Security”, and press “Open Anyway”.</p>
+          </li>
+          <li data-for="linux">
+            <h3>Unpack it</h3>
+            <p>Put the <code>canvas</code> folder where you want to keep it. Your designs are saved inside it.</p>
             <p>Canvas needs WebKitGTK 4.1. On Ubuntu and Debian, install it with:</p>
             <div class="command"><code>sudo apt install libwebkit2gtk-4.1-0</code><button class="copy" type="button" aria-label="Copy command">Copy</button></div>
-            <p>Then open a terminal in the <code>canvas</code> folder and run this. After that, open Canvas from your applications menu.</p>
+          </li>
+          <li class="last" data-for="linux">
+            <h3>Add it to your apps</h3>
+            <p>Open a terminal in the <code>canvas</code> folder and run this. After that, open Canvas from your applications menu.</p>
             <div class="command"><code>./add-to-menu.sh</code><button class="copy" type="button" aria-label="Copy command">Copy</button></div>
           </li>
-          <li>
-            <h3>Or use your browser</h3>
+          <li data-for="browser">
+            <h3>Unpack and start it</h3>
             <p>Open a terminal in the <code>canvas</code> folder and run this. Leave the terminal open while you work.</p>
             <div class="command"><code>node server.mjs</code><button class="copy" type="button" aria-label="Copy command">Copy</button></div>
-            <p>Then go to this address.</p>
+          </li>
+          <li class="last" data-for="browser">
+            <h3>Open it in your browser</h3>
+            <p>Go to this address.</p>
             <div class="command"><code>http://localhost:4400</code><button class="copy" type="button" aria-label="Copy address">Copy</button></div>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="guide" id="guide">
-      <div class="wrap">
-        <h2>How to use it</h2>
-        <div class="tasks">
-          <article class="task">
-            <h3>Add a frame</h3>
-            <p>Use a web frame for pages and sections, and a design frame for logos, icons and drawings. The arrow next to the frame tools has desktop, tablet and phone sizes.</p>
-            <dl class="keys">
-            <div><dt>Web frame</dt><dd><kbd>F</kbd></dd></div>
-            <div><dt>Design frame</dt><dd><kbd>D</kbd></dd></div>
-            </dl>
-          </article>
-          <article class="task">
-            <h3>Change what is in it</h3>
-            <p>Click a box to select it, and double-click to go inside it or to rewrite text. Drag it to move it, also into another frame. Drag the handles on a box to change its padding and gaps. Everything else is on the right.</p>
-            <dl class="keys">
-            <div><dt>Select the parent</dt><dd><kbd>Esc</kbd></dd></div>
-            <div><dt>Select the deepest element</dt><dd><kbd>Ctrl</kbd> <kbd>click</kbd></dd></div>
-            <div><dt>Duplicate</dt><dd><kbd>Alt</kbd> <kbd>drag</kbd></dd></div>
-            <div><dt>Group</dt><dd><kbd>Ctrl</kbd> <kbd>G</kbd></dd></div>
-            <div><dt>Ungroup</dt><dd><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>G</kbd></dd></div>
-            <div><dt>Undo</dt><dd><kbd>Ctrl</kbd> <kbd>Z</kbd></dd></div>
-            </dl>
-          </article>
-          <article class="task">
-            <h3>Draw</h3>
-            <p>In a design frame, combine shapes, draw with the pen, and turn anything you repeat into a component. Select a shape and press Enter to edit its points.</p>
-            <dl class="keys">
-            <div><dt>Pen</dt><dd><kbd>P</kbd></dd></div>
-            <div><dt>Rectangle</dt><dd><kbd>R</kbd></dd></div>
-            <div><dt>Text</dt><dd><kbd>T</kbd></dd></div>
-            <div><dt>Create component</dt><dd><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>K</kbd></dd></div>
-            </dl>
-          </article>
-          <article class="task">
-            <h3>Move around</h3>
-            <p>Scroll to pan. Press the question mark key to see every shortcut.</p>
-            <dl class="keys">
-            <div><dt>Zoom</dt><dd><kbd>Ctrl</kbd> <kbd>scroll</kbd></dd></div>
-            <div><dt>Fit everything</dt><dd><kbd>Shift</kbd> <kbd>1</kbd></dd></div>
-            <div><dt>Change page</dt><dd><kbd>Page Down</kbd> <kbd>Page Up</kbd></dd></div>
-            <div><dt>Show shortcuts</dt><dd><kbd>?</kbd></dd></div>
-            </dl>
-          </article>
-          <article class="task">
-            <h3>Keep a version</h3>
-            <p>Save a version of a page, section or drawing before you try something new. Canvas also backs up every file while you work. Open <strong>Version history</strong> in the File menu to bring back a frame or the whole file.</p>
-            <dl class="keys">
-            <div><dt>Save a version</dt><dd><kbd>Ctrl</kbd> <kbd>S</kbd></dd></div>
-            </dl>
-          </article>
-          <article class="task">
-            <h3>Keep notes with the design</h3>
-            <p>Drop a Markdown file on the canvas, such as a brief or the copy for a page. It is listed next to the pages, and you can read it in Canvas.</p>
-          </article>
-          <article class="task">
-            <h3>Preview the page</h3>
-            <p>Right-click a web frame and choose “Make this the main page”. Then press Preview at the top right to open it in its own tab, with its scripts running.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="claude dotted">
-      <div class="wrap">
-        <div class="intro">
-          <h2>Select it, then say what to change</h2>
-          <p>Canvas comes with a plugin for Claude Code. Install it in Canvas, under <strong>Settings</strong>. Then your selection goes along with your message, so “this” means the thing you clicked. Claude’s edits appear on the canvas right away.</p>
-          <p>To keep a selection to yourself, turn off Claude under “Plugins” in the right panel.</p>
-        </div>
-        <ul class="prompts">
-          <li><span>With a headline selected</span><strong>Make this shorter and a bit bigger.</strong></li>
-          <li><span>With a section selected</span><strong>Try this with the picture on the left.</strong></li>
-          <li><span>With nothing selected</span><strong>Add a pricing page in the same style.</strong></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="questions">
+    <section class="questions dotted" id="questions">
       <div class="wrap">
         <h2>Good to know</h2>
         <dl>
@@ -435,35 +619,31 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <a class="brand" href="#top"><svg class="logo" viewBox="0 0 20 20" width="28" height="28" aria-hidden="true"><path d="M15.52 0.94C15.84 0.94 16.12 1.15 16.22 1.46L17.14 4.39C17.28 4.86 16.93 5.34 16.44 5.34L6.22 5.34C5.49 5.34 4.9 5.93 4.9 6.66L4.9 12.83C4.9 13.56 5.49 14.15 6.22 14.15L7.65 14.15C7.97 14.15 8.26 14.36 8.35 14.66L9.28 17.6C9.43 18.07 9.08 18.55 8.58 18.55L5.49 18.55C2.73 18.55 0.5 16.32 0.5 13.56L0.5 5.93C0.5 3.17 2.73 0.94 5.49 0.94Z" fill="#0d99ff"/><path d="M7.73 8.2C7.55 7.63 8.09 7.1 8.65 7.29L19.01 10.85C19.62 11.06 19.67 11.91 19.09 12.19L14.65 14.31C14.51 14.38 14.39 14.5 14.31 14.64L12.32 18.66C12.03 19.24 11.18 19.17 10.98 18.55L7.72 8.2Z" fill="#ee7027"/></svg>Canvas</a>
+      <a class="brand" href="#top"><svg class="logo" viewBox="0 0 20 20" width="64" height="64" aria-hidden="true"><path d="M15.52 0.94C15.84 0.94 16.12 1.15 16.22 1.46L17.14 4.39C17.28 4.86 16.93 5.34 16.44 5.34L6.22 5.34C5.49 5.34 4.9 5.93 4.9 6.66L4.9 12.83C4.9 13.56 5.49 14.15 6.22 14.15L7.65 14.15C7.97 14.15 8.26 14.36 8.35 14.66L9.28 17.6C9.43 18.07 9.08 18.55 8.58 18.55L5.49 18.55C2.73 18.55 0.5 16.32 0.5 13.56L0.5 5.93C0.5 3.17 2.73 0.94 5.49 0.94Z" fill="#0d99ff"/><path d="M7.73 8.2C7.55 7.63 8.09 7.1 8.65 7.29L19.01 10.85C19.62 11.06 19.67 11.91 19.09 12.19L14.65 14.31C14.51 14.38 14.39 14.5 14.31 14.64L12.32 18.66C12.03 19.24 11.18 19.17 10.98 18.55L7.72 8.2Z" fill="#ee7027"/></svg>Canvas</a>
       <nav aria-label="Downloads">
-        <a href="downloads/canvas-0.46.0-alpha.zip" download="">Canvas for Windows</a>
-        <a href="downloads/canvas-0.46.0-alpha-mac.zip" download="">Canvas for Mac</a>
-        <a href="downloads/canvas-0.46.0-alpha-linux-x64.tar.gz" download="">Canvas for Linux</a>
+        <a href="downloads/canvas-0.58.0-alpha.zip" download="">Download for Windows</a>
+        <a href="downloads/canvas-0.58.0-alpha-mac.zip" download="">Download for Mac</a>
+        <a href="downloads/canvas-0.58.0-alpha-linux-x64.tar.gz" download="">Download for Linux</a>
       </nav>
+      <nav aria-label="On this page">
+        <a href="#install">Install</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <p>Canvas is in alpha testing, so the experience may not be smooth yet. Things may break or change between versions, so keep a copy of your designs.</p>
     </div>
   </footer>
 
   <script>
-    // The card for the visitor's own system comes first and has the filled button.
+    // The visitor's own system comes first, has the filled button, and is chosen in the install steps.
     const agent = navigator.userAgent, own = /Macintosh/.test(agent) ? 'mac' : /Linux|X11/.test(agent) && !/Android|CrOS/.test(agent) ? 'linux' : 'windows';
     for (const card of document.querySelectorAll('.download')) {
       card.querySelector('.button').className = `button ${card.dataset.system === own ? 'primary' : 'second'}`;
       if (card.dataset.system === own) card.parentElement.prepend(card);
     }
+    const ownSteps = document.getElementById(`on-${own}`);
+    if (ownSteps) ownSteps.checked = true;
     // The older versions are closed until someone asks for them.
-    for (const button of document.querySelectorAll('.see-older')) {
-      const list = document.getElementById(button.getAttribute('aria-controls')), name = button.getAttribute('aria-label').replace('See ', '');
-      const show = (open) => {
-        list.hidden = !open;
-        button.setAttribute('aria-expanded', String(open));
-        button.textContent = open ? 'Hide older versions' : 'See older versions';
-        button.setAttribute('aria-label', `${open ? 'Hide' : 'See'} ${name}`);
-      };
-      button.addEventListener('click', () => show(list.hidden));
-      show(false);
-    }
-    // Copy buttons, and the live size under the headline.
+    for (const list of document.querySelectorAll('.older')) list.open = false;
     for (const button of document.querySelectorAll('.copy')) {
       button.addEventListener('click', async () => {
         const code = button.previousElementSibling;
@@ -477,8 +657,39 @@
         setTimeout(() => { button.textContent = 'Copy'; }, 2000);
       });
     }
-    const box = document.querySelector('.selected');
-    new ResizeObserver(() => { box.querySelector('.size').textContent = `${box.offsetWidth} × ${box.offsetHeight}`; }).observe(box);
+    // A click on the small canvas selects there too. A new selection starts a new message.
+    const sent = document.getElementById('sent');
+    if (sent) {
+      const pick = (id) => { const choice = document.getElementById(id); if (!choice.checked) { choice.checked = true; sent.checked = false; } };
+      for (const choice of document.querySelectorAll('[name="ask"]')) choice.addEventListener('change', () => { sent.checked = false; });
+      document.querySelector('.result').addEventListener('click', (e) => pick(e.target.closest('.home .mini-title') ? 'ask-headline' : e.target.closest('.home .mini') ? 'ask-section' : 'ask-nothing'));
+    }
+    // The headline at the top can be edited, and its HTML follows.
+    const demo = document.querySelector('.demo');
+    if (demo) {
+      const find = (name) => demo.querySelector(name), title = find('.plant-title'), size = find('.demo-size'), first = title.textContent;
+      const write = () => { find('.source-text').textContent = title.textContent; };
+      title.setAttribute('contenteditable', 'plaintext-only');
+      if (title.contentEditable !== 'plaintext-only') title.contentEditable = 'true';
+      title.spellcheck = false;
+      title.setAttribute('role', 'textbox');
+      title.setAttribute('aria-label', 'Headline of the sample page');
+      title.addEventListener('input', write);
+      title.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); title.blur(); } });
+      title.addEventListener('blur', () => { if (!title.textContent.trim()) { title.textContent = first; write(); } });
+      const resize = () => {
+        title.style.fontSize = find('.source-size').textContent = `${size.value}px`;
+        find('.demo-px').textContent = size.value;
+      };
+      size.addEventListener('input', resize);
+      if (innerWidth <= 800) { size.value = 46; resize(); }
+      for (const swatch of demo.querySelectorAll('.swatches button')) swatch.addEventListener('click', () => {
+        for (const other of demo.querySelectorAll('.swatches button')) other.setAttribute('aria-pressed', String(other === swatch));
+        title.style.color = find('.source-color').textContent = swatch.dataset.color;
+      });
+      const box = find('.selected');
+      new ResizeObserver(() => { find('.plant-size').textContent = `${box.offsetWidth} × ${box.offsetHeight}`; }).observe(box);
+    }
   </script>
 </body>
 </html>
