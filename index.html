@@ -55,43 +55,30 @@
     .feature p { max-width: 34em; color: var(--muted); }
 
     .downloads { padding: 112px 0; }
-    .download-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
-    .download { display: flex; flex-direction: column; align-items: flex-start; padding: 36px 28px; background: var(--panel); border-radius: 16px; }
-    .download.plugin { background: var(--bar); color: #fff; }
-    .download .logo, .download .plug { height: 48px; width: auto; margin-bottom: 24px; }
+    .download-grid { display: grid; gap: 24px; margin-top: 48px; }
+    .download { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 80px; padding: 48px; background: var(--panel); border-radius: 16px; }
+    .download .logo { height: 48px; width: auto; margin-bottom: 24px; }
     .download h3 { font-size: clamp(24px, 2.2vw, 30px); white-space: nowrap; }
-    .download > p { margin: 10px 0 28px; max-width: 30em; }
+    .download .what-it-is p { margin-top: 10px; max-width: 30em; }
     .facts { width: 100%; margin: 0 0 28px; font-size: 15px; }
     .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
     .facts dt { white-space: nowrap; }
-    .plugin .facts div { border-color: #505050; }
     .facts dd { text-align: right; font-weight: 700; }
-    .download .button { margin-top: auto; width: 100%; padding: 14px 18px; font-size: 15px; text-align: center; white-space: nowrap; }
-    .systems { display: grid; gap: 10px; width: 100%; margin-top: auto; }
+    .download .button { padding: 14px 18px; font-size: 15px; text-align: center; white-space: nowrap; }
+    .get-it { display: grid; }
+    .systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
     .button.second { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; }
     .button.second:hover { background: var(--stage); }
     .platform { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
-    .see-older { align-self: center; margin: 12px 0 -12px; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+    .see-older { justify-self: center; margin: 12px 0 -12px; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
     .see-older:hover { text-decoration-thickness: 2px; }
-    /* Each list opens under its own card. On a phone that is already the order. */
-    @media (min-width: 720.02px) {
-      .download { grid-row: 1; }
-      .older { grid-row: 2; align-self: start; }
-      .download-grid > :nth-child(-n+2) { grid-column: 1; }
-      .download-grid > :nth-child(n+3):nth-child(-n+4) { grid-column: 2; }
-      .download-grid > :nth-child(n+5) { grid-column: 3; }
-    }
-    .older { padding: 36px 28px; background: var(--panel); border-radius: 16px; }
-    .older.plugin { background: var(--bar); color: #fff; }
+    .older { padding: 40px 48px; background: var(--panel); border-radius: 16px; }
     .older h3 { font-size: clamp(20px, 1.7vw, 24px); }
     .older > p { margin-top: 8px; color: var(--muted); }
-    .older.plugin > p, .older.plugin .zip { color: #bdbdbd; }
     .older-list { margin: 24px 0 0; padding: 0; list-style: none; font-size: 16px; }
-    .older-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 24px; padding: 11px 0; border-top: 1px solid var(--line); }
-    .older.plugin li { border-color: #505050; }
-    .older-list .what { grid-row: 2; grid-column: 1 / -1; }
-    .older-list .zip { grid-row: 3; color: var(--muted); }
-    .older-list a { grid-row: 1; grid-column: 2; font-weight: 700; }
+    .older-list li { display: grid; grid-template-columns: 200px minmax(0, 1fr) 110px auto; align-items: baseline; gap: 4px 24px; padding: 11px 0; border-top: 1px solid var(--line); }
+    .older-list .zip { color: var(--muted); }
+    .older-list a { font-weight: 700; }
     .see-more .older-list { margin-top: 0; }
     .see-more summary { display: inline-block; margin-top: 8px; padding: 9px 18px; border: 1.5px solid currentColor; border-radius: 999px; font-size: 15px; font-weight: 700; list-style: none; cursor: pointer; }
     .see-more summary::-webkit-details-marker { display: none; }
@@ -167,7 +154,10 @@
       .features, .guide, .questions { padding: 80px 0; }
       .downloads, .claude { padding: 72px 0; }
       .setup { padding-top: 80px; }
-      .download-grid, .claude .wrap, .task { grid-template-columns: 1fr; }
+      .download, .claude .wrap, .task { grid-template-columns: 1fr; }
+      .older-list li { grid-template-columns: minmax(0, 1fr) auto; }
+      .older-list .what, .older-list .zip { grid-column: 1 / -1; }
+      .older-list a { grid-row: 1; grid-column: 2; }
       .download, .older { padding: 28px 24px; }
       .steps > li { padding-left: 50px; }
       .command { flex-direction: column; }
@@ -184,7 +174,6 @@
       <nav class="site-nav" aria-label="Main">
         <a href="#download">Download</a>
         <a href="#install">Install</a>
-        <a href="#plugin">Plugin</a>
         <a href="#guide">How to use it</a>
       </nav>
     </div>
@@ -203,7 +192,6 @@
           <p>Canvas is a design tool that runs on your computer. Draw, drag and type on an open canvas, and every frame is saved as an ordinary HTML file. Claude can work on the same frames while you watch.</p>
           <div class="actions">
             <a class="button primary" href="#download">Download Canvas</a>
-            <a class="button dark" href="#plugin">Add a plugin</a>
           </div>
           <p class="alpha-note">Canvas is in alpha testing. Things may break or change between versions, so keep a copy of your designs.</p>
         </div>
@@ -234,20 +222,24 @@
         <h2>Download</h2>
         <div class="download-grid">
           <article class="download">
-            <svg class="logo" viewBox="0 0 20 16" width="60" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="11" fill="none" stroke="#0d99ff" stroke-width="1.2"></rect><path d="M1 1h3v3H1zM16 1h3v3h-3zM1 12h3v3H1zM16 12h3v3h-3z" fill="#fff" stroke="#0d99ff"></path><path d="M6.91 5.97C6.75 5.46 7.23 4.99 7.74 5.16L17.02 8.35C17.57 8.54 17.62 9.3 17.09 9.55L13.12 11.45C12.99 11.52 12.88 11.62 12.81 11.75L11.03 15.35C10.77 15.88 10 15.82 9.83 15.26L6.91 5.97z" fill="#ee7027"></path></svg>
-            <h3>Canvas</h3>
-            <p>The design tool itself, with a sample page to try things on. It opens in its own window on Windows and Linux, or in your browser.</p>
-            <dl class="facts">
-              <div><dt>Made for</dt><dd class="platform"><svg class="windows-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="#0078d4" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"></path></svg>Windows <svg class="linux-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="#222" d="M8 .8c-2 0-3 1.5-3 3.4 0 2-.4 2.700-1.300 4.200C3 9.600 2.800 10.700 3.100 12c.5 1.900 2.500 3 4.900 3s4.400-1.100 4.900-3c.3-1.300.1-2.400-.6-3.600C11.400 6.900 11 6.200 11 4.200 11 2.300 10 .8 8 .8z"></path><path fill="#fff" d="M8 6.200c-1.600 0-3 2.300-3 4.700 0 1.900 1.200 3 3 3s3-1.100 3-3c0-2.400-1.400-4.700-3-4.700z"></path><circle cx="6.900" cy="3.900" r=".8" fill="#fff"></circle><circle cx="9.100" cy="3.900" r=".8" fill="#fff"></circle><path fill="#f5a623" d="M6.700 5.200 8 4.600l1.300.6L8 6.300zM2.600 14.100l2.300-1.700 1.900 2.500-1.300.8zM13.400 14.100l-2.300-1.700-1.900 2.500 1.300.8z"></path></svg>Linux</dd></div>
-              <div><dt>Version</dt><dd>0.43.1 alpha</dd></div>
-              <div><dt>Size</dt><dd>838 KB zip, 847 KB tar.gz</dd></div>
-              <div><dt>You need</dt><dd>Node.js 20 or newer</dd></div>
-            </dl>
-            <div class="systems">
-              <a class="button primary" data-system="windows" href="downloads/canvas-0.43.1-alpha.zip" download="">Download for Windows</a>
-              <a class="button second" data-system="linux" href="downloads/canvas-0.43.1-alpha-linux-x64.tar.gz" download="">Download for Linux</a>
+            <div class="what-it-is">
+              <svg class="logo" viewBox="0 0 20 16" width="60" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="11" fill="none" stroke="#0d99ff" stroke-width="1.2"></rect><path d="M1 1h3v3H1zM16 1h3v3h-3zM1 12h3v3H1zM16 12h3v3h-3z" fill="#fff" stroke="#0d99ff"></path><path d="M6.91 5.97C6.75 5.46 7.23 4.99 7.74 5.16L17.02 8.35C17.57 8.54 17.62 9.3 17.09 9.55L13.12 11.45C12.99 11.52 12.88 11.62 12.81 11.75L11.03 15.35C10.77 15.88 10 15.82 9.83 15.26L6.91 5.97z" fill="#ee7027"></path></svg>
+              <h3>Canvas</h3>
+              <p>The design tool itself, with a sample page to try things on. It opens in its own window on Windows and Linux, or in your browser.</p>
             </div>
-            <button class="see-older" type="button" aria-expanded="true" aria-controls="older-canvas" aria-label="See older versions of Canvas">See older versions</button>
+            <div class="get-it">
+              <dl class="facts">
+                <div><dt>Made for</dt><dd class="platform"><svg class="windows-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="#0078d4" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"></path></svg>Windows <svg class="linux-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="#222" d="M8 .8c-2 0-3 1.5-3 3.4 0 2-.4 2.700-1.300 4.200C3 9.600 2.800 10.700 3.100 12c.5 1.900 2.500 3 4.900 3s4.400-1.100 4.900-3c.3-1.300.1-2.400-.6-3.600C11.400 6.900 11 6.200 11 4.200 11 2.300 10 .8 8 .8z"></path><path fill="#fff" d="M8 6.200c-1.600 0-3 2.300-3 4.700 0 1.900 1.200 3 3 3s3-1.100 3-3c0-2.400-1.400-4.700-3-4.700z"></path><circle cx="6.900" cy="3.900" r=".8" fill="#fff"></circle><circle cx="9.100" cy="3.900" r=".8" fill="#fff"></circle><path fill="#f5a623" d="M6.700 5.200 8 4.600l1.300.6L8 6.300zM2.600 14.100l2.300-1.700 1.900 2.500-1.300.8zM13.400 14.100l-2.300-1.700-1.900 2.500 1.300.8z"></path></svg>Linux</dd></div>
+                <div><dt>Version</dt><dd>0.43.1 alpha</dd></div>
+                <div><dt>Size</dt><dd>838 KB zip, 847 KB tar.gz</dd></div>
+                <div><dt>You need</dt><dd>Node.js 20 or newer</dd></div>
+              </dl>
+              <div class="systems">
+                <a class="button primary" data-system="windows" href="downloads/canvas-0.43.1-alpha.zip" download="">Download for Windows</a>
+                <a class="button second" data-system="linux" href="downloads/canvas-0.43.1-alpha-linux-x64.tar.gz" download="">Download for Linux</a>
+              </div>
+              <button class="see-older" type="button" aria-expanded="true" aria-controls="older-canvas" aria-label="See older versions of Canvas">See older versions</button>
+            </div>
           </article>
           <article id="older-canvas" class="older">
             <h3>Older versions of Canvas</h3>
@@ -271,54 +263,6 @@
                 <li><strong>0.24.0</strong><span class="what">First version to download here</span><span class="zip">631 KB zip</span><a href="downloads/canvas-0.24.0.zip" download="" aria-label="Download Canvas 0.24.0">Download</a></li>
               </ul>
             </details>
-          </article>
-          <article class="download plugin">
-            <svg class="plug" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M17 5v11M31 5v11" stroke-linecap="round"></path><path d="M10 16h28v8a14 14 0 0 1-28 0z" fill="#ee7027"></path><path d="M24 38v7" stroke-linecap="round"></path></svg>
-            <h3>Claude plugin</h3>
-            <p>Lets Claude Code see what you have selected and edit your frames, from any project.</p>
-            <dl class="facts">
-              <div><dt>Version</dt><dd>1.5.0</dd></div>
-              <div><dt>Size</dt><dd>14 KB zip</dd></div>
-              <div><dt>You need</dt><dd>Canvas and Claude Code</dd></div>
-            </dl>
-            <a class="button primary" href="downloads/canvas-plugin-1.5.0.zip" download="">Download the plugin</a>
-            <button class="see-older" type="button" aria-expanded="true" aria-controls="older-claude" aria-label="See older versions of the Claude plugin">See older versions</button>
-          </article>
-          <article id="older-claude" class="older plugin">
-            <h3>Older versions of the Claude plugin</h3>
-            <p>For going back to an earlier plugin.</p>
-            <ul class="older-list">
-              <li><strong>1.4.0</strong><span class="what">Shows a small picture of what is selected</span><span class="zip">13 KB zip</span><a href="downloads/canvas-plugin-1.4.0.zip" download="" aria-label="Download Claude plugin 1.4.0">Download</a></li>
-              <li><strong>1.3.1</strong><span class="what">Small fixes for plugin setup</span><span class="zip">12 KB zip</span><a href="downloads/canvas-plugin-1.3.1.zip" download="" aria-label="Download Claude plugin 1.3.1">Download</a></li>
-              <li><strong>1.3.0</strong><span class="what">Blue label on the selection row</span><span class="zip">12 KB zip</span><a href="downloads/canvas-plugin-1.3.0.zip" download="" aria-label="Download Claude plugin 1.3.0">Download</a></li>
-              <li><strong>1.2.0</strong><span class="what">Reads and saves variables with modes</span><span class="zip">12 KB zip</span><a href="downloads/canvas-plugin-1.2.0.zip" download="" aria-label="Download Claude plugin 1.2.0">Download</a></li>
-            </ul>
-            <details class="see-more">
-              <summary><span class="more">See more</span><span class="less">See less</span></summary>
-              <ul class="older-list">
-                <li><strong>1.1.1</strong><span class="what">Claude makes versions or copies only when asked</span><span class="zip">12 KB zip</span><a href="downloads/canvas-plugin-1.1.1.zip" download="" aria-label="Download Claude plugin 1.1.1">Download</a></li>
-                <li><strong>1.1.0</strong><span class="what">Shows your selection above the message box and sends it along</span><span class="zip">12 KB zip</span><a href="downloads/canvas-plugin-1.1.0.zip" download="" aria-label="Download Claude plugin 1.1.0">Download</a></li>
-              </ul>
-            </details>
-          </article>
-          <article class="download plugin">
-            <svg class="plug" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><defs><linearGradient id="ag-a" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3186ff"></stop><stop offset=".45" stop-color="#00b95c"></stop><stop offset=".75" stop-color="#ffe432"></stop><stop offset="1" stop-color="#fc413d"></stop></linearGradient><radialGradient id="ag-b" cx="16" cy="14" r="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3186ff"></stop><stop offset="1" stop-color="#3186ff" stop-opacity="0"></stop></radialGradient></defs><path d="M10.4 40.5C7.6 42.3 5.2 40.8 6.4 37.8 10.6 27.6 15.1 13.5 18.8 8.9 21.4 5.7 26.6 5.7 29.2 8.9 32.9 13.5 37.4 27.6 41.6 37.8 42.8 40.8 40.4 42.3 37.6 40.5 31.4 36.5 28.1 29.5 24 29.5S16.6 36.5 10.4 40.5Z" fill="url(#ag-a)"></path><path d="M10.4 40.5C7.6 42.3 5.2 40.8 6.4 37.8 10.6 27.6 15.1 13.5 18.8 8.9 21.4 5.7 26.6 5.7 29.2 8.9 32.9 13.5 37.4 27.6 41.6 37.8 42.8 40.8 40.4 42.3 37.6 40.5 31.4 36.5 28.1 29.5 24 29.5S16.6 36.5 10.4 40.5Z" fill="url(#ag-b)"></path></svg>
-            <h3>Antigravity plugin</h3>
-            <p>Connects Antigravity to your local Canvas so it can read selections and edit frames from any project.</p>
-            <dl class="facts">
-              <div><dt>Version</dt><dd>1.0.2</dd></div>
-              <div><dt>Size</dt><dd>8 KB zip</dd></div>
-              <div><dt>You need</dt><dd>Canvas and Antigravity</dd></div>
-            </dl>
-            <a class="button primary" href="downloads/canvas-antigravity-plugin-1.0.2.zip" download="">Download for Antigravity</a>
-            <button class="see-older" type="button" aria-expanded="true" aria-controls="older-antigravity" aria-label="See older versions of the Antigravity plugin">See older versions</button>
-          </article>
-          <article id="older-antigravity" class="older plugin">
-            <h3>Older versions of the Antigravity plugin</h3>
-            <p>For going back to an earlier plugin.</p>
-            <ul class="older-list">
-              <li><strong>1.0.1</strong><span class="what">First version to download here</span><span class="zip">8 KB zip</span><a href="downloads/canvas-antigravity-plugin-1.0.1.zip" download="" aria-label="Download Antigravity plugin 1.0.1">Download</a></li>
-            </ul>
           </article>
         </div>
       </div>
@@ -356,36 +300,6 @@
             <div class="command"><code>node server.mjs</code><button class="copy" type="button" aria-label="Copy command">Copy</button></div>
             <p>Then go to this address.</p>
             <div class="command"><code>http://localhost:4400</code><button class="copy" type="button" aria-label="Copy address">Copy</button></div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="setup" id="plugin" data-part="Add the Claude plugin.html">
-      <div class="wrap">
-        <div class="intro">
-          <h2>Add the Claude plugin</h2>
-          <p>Install Canvas first. You also need Claude Code, with the <code>claude</code> command working in your terminal.</p>
-          <p>The quick way: in Canvas, open <strong>Settings</strong> and install the Claude plugin there. Or do it by hand with these steps.</p>
-        </div>
-        <ol class="steps">
-          <li>
-            <h3>Unzip the plugin</h3>
-            <p>Keep the <code>canvas-plugin</code> folder after installing. Claude reads the plugin from there.</p>
-          </li>
-          <li>
-            <h3>Tell Claude Code where it is</h3>
-            <p>Open a terminal in the <code>canvas-plugin</code> folder and run:</p>
-            <div class="command"><code>claude plugin marketplace add ./</code><button class="copy" type="button" aria-label="Copy command">Copy</button></div>
-          </li>
-          <li>
-            <h3>Install it</h3>
-            <p>Replace <code>C:\canvas</code> with the folder where you put Canvas.</p>
-            <div class="command"><code>claude plugin install canvas@canvas-local --config canvas_folder="C:\canvas"</code><button class="copy" type="button" aria-label="Copy command">Copy</button></div>
-          </li>
-          <li>
-            <h3>Start a new Claude session</h3>
-            <p>Ask Claude to open your canvas. If Canvas is not running, the plugin starts it.</p>
           </li>
         </ol>
       </div>
@@ -458,7 +372,7 @@
       <div class="wrap">
         <div class="intro">
           <h2>Select it, then say what to change</h2>
-          <p>With the plugin, your selection goes along with your message, so “this” means the thing you clicked. Claude’s edits appear on the canvas right away.</p>
+          <p>Canvas comes with a plugin for Claude Code. Install it in Canvas, under <strong>Settings</strong>. Then your selection goes along with your message, so “this” means the thing you clicked. Claude’s edits appear on the canvas right away.</p>
           <p>To keep a selection to yourself, turn off Claude under “Plugins” in the right panel.</p>
         </div>
         <ul class="prompts">
@@ -490,8 +404,6 @@
       <nav aria-label="Downloads">
         <a href="downloads/canvas-0.43.1-alpha.zip" download="">Canvas for Windows</a>
         <a href="downloads/canvas-0.43.1-alpha-linux-x64.tar.gz" download="">Canvas for Linux</a>
-        <a href="downloads/canvas-plugin-1.5.0.zip" download="">Claude plugin</a>
-        <a href="downloads/canvas-antigravity-plugin-1.0.2.zip" download="">Antigravity plugin</a>
       </nav>
     </div>
   </footer>
