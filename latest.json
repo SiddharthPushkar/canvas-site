@@ -1,19 +1,19 @@
 {
-  "version": "0.76.0-alpha",
-  "title": "Design systems on the home page",
+  "version": "0.78.1-alpha",
+  "title": "Clearer cursors",
   "node": 20,
   "files": {
     "windows": {
-      "url": "downloads/canvas-0.76.0-alpha.zip",
-      "size": 1155622,
-      "sha256": "1fa080556e9cabe3f8cc0e50e0b8bb52120dfb4b6897b8d956ac230d713a12c1"
+      "url": "downloads/canvas-0.78.1-alpha.zip",
+      "size": 1157735,
+      "sha256": "ee546f4182a93e0eaef90f8c1ae906fd2b6c9d57fc31c7fa10b790d7e821922b"
     },
     "linux": {
-      "url": "downloads/canvas-0.76.0-alpha-linux-x64.tar.gz",
-      "size": 1117763,
-      "sha256": "b59ba08ff7ecd44bc87b44227828ddeb01343fa8352e3c1376bb876405055588"
+      "url": "downloads/canvas-0.78.1-alpha-linux-x64.tar.gz",
+      "size": 1119243,
+      "sha256": "4539db10f65eacd24e8415a7c8cd5a90172c8bbbc591bf1f2959c974c3f40a16"
     }
   },
-  "signed": "{\"version\":\"0.76.0-alpha\",\"title\":\"Design systems on the home page\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.76.0-alpha.zip\",\"size\":1155622,\"sha256\":\"1fa080556e9cabe3f8cc0e50e0b8bb52120dfb4b6897b8d956ac230d713a12c1\"},\"linux\":{\"url\":\"downloads/canvas-0.76.0-alpha-linux-x64.tar.gz\",\"size\":1117763,\"sha256\":\"b59ba08ff7ecd44bc87b44227828ddeb01343fa8352e3c1376bb876405055588\"}}}",
-  "signature": "DbcVAK+tUfi8mbbu+XSSPEBbS7SWPtsiqamLl3YSLV1kYwUIT5GzxB3X+c/65QR08fCR6b8DUnLlvI4j4DupCA=="
+  "signed": "{\"version\":\"0.78.1-alpha\",\"title\":\"Clearer cursors\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.78.1-alpha.zip\",\"size\":1157735,\"sha256\":\"ee546f4182a93e0eaef90f8c1ae906fd2b6c9d57fc31c7fa10b790d7e821922b\"},\"linux\":{\"url\":\"downloads/canvas-0.78.1-alpha-linux-x64.tar.gz\",\"size\":1119243,\"sha256\":\"4539db10f65eacd24e8415a7c8cd5a90172c8bbbc591bf1f2959c974c3f40a16\"}}}",
+  "signature": "5k/lcEEloqJDJlK9ANCf0IztDa2Vn74IFQ0yD/jCv/j+0Bv5yp7UG+EDMhy6TAjg/O3BgcoFuNWwvDJ4XBHKDw=="
 }
