@@ -1,17 +1,19 @@
 {
-  "version": "0.68.0-alpha",
-  "title": "Automatic updates",
+  "version": "0.76.0-alpha",
+  "title": "Design systems on the home page",
   "node": 20,
   "files": {
     "windows": {
-      "url": "downloads/canvas-0.68.0-alpha.zip",
-      "size": 1017363,
-      "sha256": "0a888a7635bd075fed2030a1e3a35a88fdc089ca21f7a4d505c629fd54ed3031"
+      "url": "downloads/canvas-0.76.0-alpha.zip",
+      "size": 1155622,
+      "sha256": "1fa080556e9cabe3f8cc0e50e0b8bb52120dfb4b6897b8d956ac230d713a12c1"
     },
     "linux": {
-      "url": "downloads/canvas-0.68.0-alpha-linux-x64.tar.gz",
-      "size": 996534,
-      "sha256": "c177ea3fb35910b648f8e5c2a871425421c200dce46e32a4766c6ca033d94129"
+      "url": "downloads/canvas-0.76.0-alpha-linux-x64.tar.gz",
+      "size": 1117763,
+      "sha256": "b59ba08ff7ecd44bc87b44227828ddeb01343fa8352e3c1376bb876405055588"
     }
-  }
+  },
+  "signed": "{\"version\":\"0.76.0-alpha\",\"title\":\"Design systems on the home page\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.76.0-alpha.zip\",\"size\":1155622,\"sha256\":\"1fa080556e9cabe3f8cc0e50e0b8bb52120dfb4b6897b8d956ac230d713a12c1\"},\"linux\":{\"url\":\"downloads/canvas-0.76.0-alpha-linux-x64.tar.gz\",\"size\":1117763,\"sha256\":\"b59ba08ff7ecd44bc87b44227828ddeb01343fa8352e3c1376bb876405055588\"}}}",
+  "signature": "DbcVAK+tUfi8mbbu+XSSPEBbS7SWPtsiqamLl3YSLV1kYwUIT5GzxB3X+c/65QR08fCR6b8DUnLlvI4j4DupCA=="
 }
