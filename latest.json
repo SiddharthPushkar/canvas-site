@@ -1,0 +1,17 @@
+{
+  "version": "0.68.0-alpha",
+  "title": "Automatic updates",
+  "node": 20,
+  "files": {
+    "windows": {
+      "url": "downloads/canvas-0.68.0-alpha.zip",
+      "size": 1017363,
+      "sha256": "0a888a7635bd075fed2030a1e3a35a88fdc089ca21f7a4d505c629fd54ed3031"
+    },
+    "linux": {
+      "url": "downloads/canvas-0.68.0-alpha-linux-x64.tar.gz",
+      "size": 996534,
+      "sha256": "c177ea3fb35910b648f8e5c2a871425421c200dce46e32a4766c6ca033d94129"
+    }
+  }
+}
