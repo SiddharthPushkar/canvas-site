@@ -1,19 +1,19 @@
 {
-  "version": "0.79.1-beta",
-  "title": "Install a plugin from the panel",
+  "version": "0.82.0-beta",
+  "title": "Your design system on a page of its own",
   "node": 20,
   "files": {
     "windows": {
-      "url": "downloads/canvas-0.79.1-beta.zip",
-      "size": 1166789,
-      "sha256": "b303e9aa013bff98e3c1ed88934c6ae0fb77ab9193fbd797cef726fa0faff17b"
+      "url": "downloads/canvas-0.82.0-beta.zip",
+      "size": 2471066,
+      "sha256": "cd0469f1a57df13bd7133f829027c70e701630c8d58cf753c0431be22fd74e90"
     },
     "linux": {
-      "url": "downloads/canvas-0.79.1-beta-linux-x64.tar.gz",
-      "size": 1127548,
-      "sha256": "810678b90125b0cfa3f98b409e6f701914556346b2f1a831017d8b30e6669a85"
+      "url": "downloads/canvas-0.82.0-beta-linux-x64.tar.gz",
+      "size": 2250733,
+      "sha256": "ced272a7c0ad7889d32aa156353952044845a2c9ab17cbb1df15c7e088c9607c"
     }
   },
-  "signed": "{\"version\":\"0.79.1-beta\",\"title\":\"Install a plugin from the panel\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.79.1-beta.zip\",\"size\":1166789,\"sha256\":\"b303e9aa013bff98e3c1ed88934c6ae0fb77ab9193fbd797cef726fa0faff17b\"},\"linux\":{\"url\":\"downloads/canvas-0.79.1-beta-linux-x64.tar.gz\",\"size\":1127548,\"sha256\":\"810678b90125b0cfa3f98b409e6f701914556346b2f1a831017d8b30e6669a85\"}}}",
-  "signature": "kHQYRx7LxcSJ6IVowfQ8SsvcbepIiEZAEKHuZhqv+OfOLVWcP6OJDNkgZZPM9uoc5oqUM2oTkAwLUQ4RhGe7Dw=="
+  "signed": "{\"version\":\"0.82.0-beta\",\"title\":\"Your design system on a page of its own\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.82.0-beta.zip\",\"size\":2471066,\"sha256\":\"cd0469f1a57df13bd7133f829027c70e701630c8d58cf753c0431be22fd74e90\"},\"linux\":{\"url\":\"downloads/canvas-0.82.0-beta-linux-x64.tar.gz\",\"size\":2250733,\"sha256\":\"ced272a7c0ad7889d32aa156353952044845a2c9ab17cbb1df15c7e088c9607c\"}}}",
+  "signature": "f8jDexJ1tKbiGpXRJ/Bn0af5QD3XzZS5h4Hr8Sv9yndiOAqIZeShMCVkEyJP6hX+P+1TPPGuWfC3Sob9k5zuCw=="
 }
