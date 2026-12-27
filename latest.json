@@ -1,19 +1,19 @@
 {
-  "version": "0.82.0-beta",
-  "title": "Your design system on a page of its own",
+  "version": "0.87.0-beta",
+  "title": "The chat floats, or is in the right panel",
   "node": 20,
   "files": {
     "windows": {
-      "url": "downloads/canvas-0.82.0-beta.zip",
-      "size": 2471066,
-      "sha256": "cd0469f1a57df13bd7133f829027c70e701630c8d58cf753c0431be22fd74e90"
+      "url": "downloads/canvas-0.87.0-beta.zip",
+      "size": 2478186,
+      "sha256": "3ae7f31a1535d86f66548d32a5f1ebe830a63bc72b5f43167bb571dd3705e41f"
     },
     "linux": {
-      "url": "downloads/canvas-0.82.0-beta-linux-x64.tar.gz",
-      "size": 2250733,
-      "sha256": "ced272a7c0ad7889d32aa156353952044845a2c9ab17cbb1df15c7e088c9607c"
+      "url": "downloads/canvas-0.87.0-beta-linux-x64.tar.gz",
+      "size": 2257244,
+      "sha256": "bae6e2c3a245f1bf85162028696e0f17f0712e45750a353b50ea7b2ec81ca2f9"
     }
   },
-  "signed": "{\"version\":\"0.82.0-beta\",\"title\":\"Your design system on a page of its own\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.82.0-beta.zip\",\"size\":2471066,\"sha256\":\"cd0469f1a57df13bd7133f829027c70e701630c8d58cf753c0431be22fd74e90\"},\"linux\":{\"url\":\"downloads/canvas-0.82.0-beta-linux-x64.tar.gz\",\"size\":2250733,\"sha256\":\"ced272a7c0ad7889d32aa156353952044845a2c9ab17cbb1df15c7e088c9607c\"}}}",
-  "signature": "f8jDexJ1tKbiGpXRJ/Bn0af5QD3XzZS5h4Hr8Sv9yndiOAqIZeShMCVkEyJP6hX+P+1TPPGuWfC3Sob9k5zuCw=="
+  "signed": "{\"version\":\"0.87.0-beta\",\"title\":\"The chat floats, or is in the right panel\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.87.0-beta.zip\",\"size\":2478186,\"sha256\":\"3ae7f31a1535d86f66548d32a5f1ebe830a63bc72b5f43167bb571dd3705e41f\"},\"linux\":{\"url\":\"downloads/canvas-0.87.0-beta-linux-x64.tar.gz\",\"size\":2257244,\"sha256\":\"bae6e2c3a245f1bf85162028696e0f17f0712e45750a353b50ea7b2ec81ca2f9\"}}}",
+  "signature": "Zm3Ij4tjj78hIu5w7amNWOHiiPf3CotPNXUCo5Xr03JnnrKeG6hHuz8XVhVnbQFHdaZxHvMJ6aJlX40ljsuDBA=="
 }
