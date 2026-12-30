@@ -1,19 +1,19 @@
 {
-  "version": "0.87.0-beta",
-  "title": "The chat floats, or is in the right panel",
+  "version": "0.92.0-beta",
+  "title": "Follow-ups in the chat, and side bars you can resize",
   "node": 20,
   "files": {
     "windows": {
-      "url": "downloads/canvas-0.87.0-beta.zip",
-      "size": 2478186,
-      "sha256": "3ae7f31a1535d86f66548d32a5f1ebe830a63bc72b5f43167bb571dd3705e41f"
+      "url": "downloads/canvas-0.92.0-beta.zip",
+      "size": 2494415,
+      "sha256": "8da173eb7d41a4d51bcdd55bd9efbcc613775ce5b14f822e206d6c11f99c0c6f"
     },
     "linux": {
-      "url": "downloads/canvas-0.87.0-beta-linux-x64.tar.gz",
-      "size": 2257244,
-      "sha256": "bae6e2c3a245f1bf85162028696e0f17f0712e45750a353b50ea7b2ec81ca2f9"
+      "url": "downloads/canvas-0.92.0-beta-linux-x64.tar.gz",
+      "size": 2273402,
+      "sha256": "a07b1f21fa6302f62399bb0a1ddd25a2c2add5bec5660589103ff683dca5f7f3"
     }
   },
-  "signed": "{\"version\":\"0.87.0-beta\",\"title\":\"The chat floats, or is in the right panel\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.87.0-beta.zip\",\"size\":2478186,\"sha256\":\"3ae7f31a1535d86f66548d32a5f1ebe830a63bc72b5f43167bb571dd3705e41f\"},\"linux\":{\"url\":\"downloads/canvas-0.87.0-beta-linux-x64.tar.gz\",\"size\":2257244,\"sha256\":\"bae6e2c3a245f1bf85162028696e0f17f0712e45750a353b50ea7b2ec81ca2f9\"}}}",
-  "signature": "Zm3Ij4tjj78hIu5w7amNWOHiiPf3CotPNXUCo5Xr03JnnrKeG6hHuz8XVhVnbQFHdaZxHvMJ6aJlX40ljsuDBA=="
+  "signed": "{\"version\":\"0.92.0-beta\",\"title\":\"Follow-ups in the chat, and side bars you can resize\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.92.0-beta.zip\",\"size\":2494415,\"sha256\":\"8da173eb7d41a4d51bcdd55bd9efbcc613775ce5b14f822e206d6c11f99c0c6f\"},\"linux\":{\"url\":\"downloads/canvas-0.92.0-beta-linux-x64.tar.gz\",\"size\":2273402,\"sha256\":\"a07b1f21fa6302f62399bb0a1ddd25a2c2add5bec5660589103ff683dca5f7f3\"}}}",
+  "signature": "CIXKm0XLBHXD+tpf4KMIPQgSKSHBMYCerHb3CwJf3sVxaCVcwrozro86O6h4j1EY2WB6VnusFcHxX11s9gvfCA=="
 }
