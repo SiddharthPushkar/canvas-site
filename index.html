@@ -181,6 +181,8 @@
     .download h3 { margin-top: 28px; font-size: 32px; letter-spacing: -0.035em; }
     .download p { margin: 6px 0 32px; color: var(--muted); }
     .download .button { margin-top: auto; }
+    .without-app { margin-top: 24px; text-align: center; }
+    .without-app a { font-weight: 700; }
     .older { margin-top: 24px; }
     .older > summary { width: fit-content; margin: 0 auto; padding: 8px 12px; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; list-style: none; cursor: pointer; }
     .older > summary::-webkit-details-marker { display: none; }
@@ -490,13 +492,13 @@
     <section class="downloads dotted" id="download" data-part="Downloads.html">
       <div class="wrap">
         <h2>Download Canvas</h2>
-        <p class="lead">The newest version is 0.93.0 beta. The setup file for Windows has everything in it. The other downloads need Node.js 20 or newer. Things may break or change between versions.</p>
+        <p class="lead">The newest version is 0.95.0 beta. The setup file for Windows has everything in it. The apps for Mac and Linux are 0.93.0 beta and update themselves after you open them. They need Node.js 20 or newer. Things may break or change between versions.</p>
         <div class="systems">
           <article class="download" data-system="windows">
             <svg class="system-icon windows-icon" viewBox="0 0 16 16" width="52" height="52" aria-hidden="true"><path fill="#0078d4" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"></path></svg>
             <h3>Windows</h3>
-            <p>Windows 10 and 11<br>29 MB setup file, or <a href="downloads/canvas-0.93.0-beta.zip" download="" aria-label="Download Canvas for Windows as a zip">a zip</a></p>
-            <a class="button primary" href="downloads/canvas-0.93.0-beta-setup.exe" download="">Download for Windows</a>
+            <p>Windows 10 and 11<br>29 MB setup file, or <a href="downloads/canvas-0.95.0-beta.zip" download="" aria-label="Download Canvas for Windows as a zip">a zip</a></p>
+            <a class="button primary" href="downloads/canvas-0.95.0-beta-setup.exe" download="">Download for Windows</a>
           </article>
           <article class="download" data-system="mac">
             <svg class="system-icon mac-icon" viewBox="0 0 16 16" width="52" height="52" aria-hidden="true"><path fill="currentColor" d="M11.180 8.460c-.020-1.640 1.340-2.430 1.400-2.470-.760-1.110-1.950-1.270-2.370-1.280-1.010-.100-1.970.590-2.480.590-.510 0-1.300-.580-2.140-.560-1.100.020-2.110.640-2.680 1.620-1.140 1.980-.290 4.920.820 6.530.550.790 1.200 1.670 2.050 1.640.820-.030 1.130-.530 2.130-.530.990 0 1.270.530 2.140.510.890-.010 1.450-.800 1.990-1.590.630-.920.890-1.810.900-1.850-.020-.010-1.730-.670-1.760-2.610zM9.540 3.640c.450-.550.760-1.310.670-2.070-.650.030-1.440.440-1.910.980-.420.480-.790 1.260-.690 2 .730.060 1.480-.370 1.930-.910z"></path></svg>
@@ -511,6 +513,7 @@
             <a class="button second" href="downloads/canvas-0.93.0-beta-linux-x64.tar.gz" download="">Download for Linux</a>
           </article>
         </div>
+        <p class="without-app">Rather use your own browser? On Windows, the setup file gives you an icon for that: <strong>Canvas in browser</strong>. For Mac and Linux, <a href="downloads/canvas-0.95.0-beta-browser.zip" download="">download Canvas without the app</a>, a 2.1 MB zip.</p>
         <details class="older">
           <summary><span class="more">See older versions</span><span class="less">Hide older versions</span></summary>
           <div class="older-box">
@@ -518,6 +521,7 @@
             <table>
               <thead><tr><th scope="col">Version</th><th scope="col">What was new</th><th scope="col">Windows</th><th scope="col">Mac</th><th scope="col">Linux</th></tr></thead>
               <tbody>
+                <tr><th scope="row">0.93.0 beta</th><td>A setup file for Windows</td><td><a href="downloads/canvas-0.93.0-beta.zip" download="" aria-label="Download Canvas 0.93.0 beta for Windows">2.5 MB</a></td><td><a href="downloads/canvas-0.93.0-beta-mac.zip" download="" aria-label="Download Canvas 0.93.0 beta for Mac">3.2 MB</a></td><td><a href="downloads/canvas-0.93.0-beta-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.93.0 beta for Linux">2.3 MB</a></td></tr>
                 <tr><th scope="row">0.92.0 beta</th><td>Follow-ups in the chat, and side bars you can resize</td><td><a href="downloads/canvas-0.92.0-beta.zip" download="" aria-label="Download Canvas 0.92.0 beta for Windows">2.5 MB</a></td><td></td><td><a href="downloads/canvas-0.92.0-beta-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.92.0 beta for Linux">2.3 MB</a></td></tr>
                 <tr><th scope="row">0.87.0 beta</th><td>AI in the toolbar, and a chat with Claude that floats</td><td><a href="downloads/canvas-0.87.0-beta.zip" download="" aria-label="Download Canvas 0.87.0 beta for Windows">2.5 MB</a></td><td><a href="downloads/canvas-0.87.0-beta-mac.zip" download="" aria-label="Download Canvas 0.87.0 beta for Mac">3.2 MB</a></td><td><a href="downloads/canvas-0.87.0-beta-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.87.0 beta for Linux">2.3 MB</a></td></tr>
                 <tr><th scope="row">0.82.0 beta</th><td>Your design system on a page of its own, comments, branches, libraries, plugins and AI</td><td><a href="downloads/canvas-0.82.0-beta.zip" download="" aria-label="Download Canvas 0.82.0 beta for Windows">2.5 MB</a></td><td><a href="downloads/canvas-0.82.0-beta-mac.zip" download="" aria-label="Download Canvas 0.82.0 beta for Mac">3.2 MB</a></td><td><a href="downloads/canvas-0.82.0-beta-linux-x64.tar.gz" download="" aria-label="Download Canvas 0.82.0 beta for Linux">2.3 MB</a></td></tr>
@@ -580,7 +584,7 @@
           </li>
           <li class="last" data-for="windows">
             <h3>Open Canvas</h3>
-            <p>It is in the Start menu. Your designs go in a folder named <code>Canvas</code> in your user folder.</p>
+            <p>Double-click <b>Canvas</b> on your desktop, or <b>Canvas in browser</b> to use it in your own browser. Both are in the Start menu too, and have the same designs. Those go in a folder named <code>Canvas</code> in your user folder.</p>
             <p>If you have Canvas from the zip, you do not need the setup file. It updates itself.</p>
           </li>
           <li data-for="mac">
@@ -603,14 +607,14 @@
             <div class="command"><code>./add-to-menu.sh</code><button class="copy" type="button" aria-label="Copy command">Copy</button></div>
           </li>
           <li data-for="browser">
-            <h3>Unpack and start it</h3>
-            <p>Open a terminal in the <code>canvas</code> folder and run this. Leave the terminal open while you work.</p>
-            <div class="command"><code>node server.mjs</code><button class="copy" type="button" aria-label="Copy command">Copy</button></div>
+            <h3>Unpack and open it</h3>
+            <p>This is the download without the app. With the setup file for Windows, you only double-click <b>Canvas in browser</b>. In the <code>canvas</code> folder of the zip, open <code>Open in browser.cmd</code> on Windows or <code>Open in browser.command</code> on a Mac. On Linux, run this in a terminal.</p>
+            <div class="command"><code>./open-in-browser.sh</code><button class="copy" type="button" aria-label="Copy command">Copy</button></div>
           </li>
           <li class="last" data-for="browser">
-            <h3>Open it in your browser</h3>
-            <p>Go to this address.</p>
-            <div class="command"><code>http://localhost:4400</code><button class="copy" type="button" aria-label="Copy address">Copy</button></div>
+            <h3>Keep the window open</h3>
+            <p>Canvas opens in your browser. Close the small window to stop it.</p>
+            <p>Windows and macOS may stop it the first time, because it is not signed. On Windows, choose “More info”, then “Run anyway”. On a Mac, press “Open Anyway” in System Settings, under “Privacy &amp; Security”.</p>
           </li>
         </ol>
       </div>
@@ -624,7 +628,7 @@
           <div><dt>Does Canvas upload anything?</dt><dd>Not unless you share a file. Canvas runs on your computer, and other computers can’t reach it until you do. It does load its font from Google Fonts. If you use Claude, Claude reads the frames it works on.</dd></div>
           <div><dt>Can I work on a file with others?</dt><dd>Yes. Open the file and press <strong>Share</strong>. Work live with people on the same network and see their cursors, or share the file on GitHub, where changes sync by themselves while you work. Everyone needs Canvas. Sharing on GitHub also needs GitHub’s command line tool. To work live over the internet, you need a relay server of your own.</dd></div>
           <div><dt>It says port 4400 is in use</dt><dd>Canvas is probably already running, or another program uses that port. Open localhost:4400 in your browser to check.</dd></div>
-          <div><dt>How do I update?</dt><dd>Canvas updates itself. When a new version is ready, press <b>Restart to update</b>. Versions before 0.68 need one last update by hand. On a Mac, replace the app; your designs stay. If you used the setup file on Windows, run the new one; your designs stay too. With the zip or on Linux, download the new version, then copy the <code>frames</code> and <code>.canvas</code> folders from your old one into it. If you chose another folder for your designs, copy only <code>.canvas</code> and choose that folder again.</dd></div>
+          <div><dt>How do I update?</dt><dd>Canvas updates itself. When a new version is ready, press <b>Restart to update</b>. Versions before 0.68 need one last update by hand. On a Mac, replace the app; your designs stay. If you used the setup file of 0.93 on Windows, run the new one once, since that version does not update itself; your designs stay too. With the zip or on Linux, download the new version, then copy the <code>frames</code> and <code>.canvas</code> folders from your old one into it. If you chose another folder for your designs, copy only <code>.canvas</code> and choose that folder again.</dd></div>
           <div><dt>Which systems does it run on?</dt><dd>Windows, Macs with macOS 14 or newer, and Linux on 64-bit Intel and AMD computers. Canvas is made and tested on Windows 11. The Mac and Linux apps are new, and were tested on macOS 15 and Ubuntu 22.04. Choosing another folder for your designs works on Windows only.</dd></div>
         </dl>
       </div>
@@ -635,7 +639,7 @@
     <div class="wrap">
       <a class="brand" href="#top"><svg class="logo" viewBox="0 0 20 20" width="64" height="64" aria-hidden="true"><path d="M15.52 0.94C15.84 0.94 16.12 1.15 16.22 1.46L17.14 4.39C17.28 4.86 16.93 5.34 16.44 5.34L6.22 5.34C5.49 5.34 4.9 5.93 4.9 6.66L4.9 12.83C4.9 13.56 5.49 14.15 6.22 14.15L7.65 14.15C7.97 14.15 8.26 14.36 8.35 14.66L9.28 17.6C9.43 18.07 9.08 18.55 8.58 18.55L5.49 18.55C2.73 18.55 0.5 16.32 0.5 13.56L0.5 5.93C0.5 3.17 2.73 0.94 5.49 0.94Z" fill="#0d99ff"></path><path d="M7.73 8.2C7.55 7.63 8.09 7.1 8.65 7.29L19.01 10.85C19.62 11.06 19.67 11.91 19.09 12.19L14.65 14.31C14.51 14.38 14.39 14.5 14.31 14.64L12.32 18.66C12.03 19.24 11.18 19.17 10.98 18.55L7.72 8.2Z" fill="#ee7027"></path></svg>Canvas</a>
       <nav aria-label="Downloads">
-        <a href="downloads/canvas-0.93.0-beta-setup.exe" download="">Download for Windows</a>
+        <a href="downloads/canvas-0.95.0-beta-setup.exe" download="">Download for Windows</a>
         <a href="downloads/canvas-0.93.0-beta-mac.zip" download="">Download for Mac</a>
         <a href="downloads/canvas-0.93.0-beta-linux-x64.tar.gz" download="">Download for Linux</a>
       </nav>

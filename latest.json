@@ -1,19 +1,19 @@
 {
-  "version": "0.93.0-beta",
-  "title": "A setup file for Windows",
+  "version": "0.95.0-beta",
+  "title": "Canvas in your browser",
   "node": 20,
   "files": {
     "windows": {
-      "url": "downloads/canvas-0.93.0-beta.zip",
-      "size": 2494445,
-      "sha256": "7e85588c132f10afbaedf5b9221b55d0e99ac21f3a1fc1c44b6c1ac81e783707"
+      "url": "downloads/canvas-0.95.0-beta.zip",
+      "size": 2501050,
+      "sha256": "4a8c0d9da94f4dec0c18a3f8409c4b7dc0e0485254978d130968039bfabdb19b"
     },
     "linux": {
-      "url": "downloads/canvas-0.93.0-beta-linux-x64.tar.gz",
-      "size": 2273432,
-      "sha256": "fccfcb8317f4dcc50e7fcb966bbc5e09fb16f262050e07a3484ed393cfa888a7"
+      "url": "downloads/canvas-0.95.0-beta.zip",
+      "size": 2501050,
+      "sha256": "4a8c0d9da94f4dec0c18a3f8409c4b7dc0e0485254978d130968039bfabdb19b"
     }
   },
-  "signed": "{\"version\":\"0.93.0-beta\",\"title\":\"A setup file for Windows\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.93.0-beta.zip\",\"size\":2494445,\"sha256\":\"7e85588c132f10afbaedf5b9221b55d0e99ac21f3a1fc1c44b6c1ac81e783707\"},\"linux\":{\"url\":\"downloads/canvas-0.93.0-beta-linux-x64.tar.gz\",\"size\":2273432,\"sha256\":\"fccfcb8317f4dcc50e7fcb966bbc5e09fb16f262050e07a3484ed393cfa888a7\"}}}",
-  "signature": "JqmJkzi4q5mWBjXGVm+1kzEbwhO4iFzz/un85njH8vanl/mXxCqxO003lxRE2qtLybh3oUhUnP2J++2O7I/0BQ=="
+  "signed": "{\"version\":\"0.95.0-beta\",\"title\":\"Canvas in your browser\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.95.0-beta.zip\",\"size\":2501050,\"sha256\":\"4a8c0d9da94f4dec0c18a3f8409c4b7dc0e0485254978d130968039bfabdb19b\"},\"linux\":{\"url\":\"downloads/canvas-0.95.0-beta.zip\",\"size\":2501050,\"sha256\":\"4a8c0d9da94f4dec0c18a3f8409c4b7dc0e0485254978d130968039bfabdb19b\"}}}",
+  "signature": "W2kv/nggYTzvJnj5b8700lgxoRY/MpboG8RQYe2dXQ49Yfd5reetkGcYYLbjXXTeGytqNH2CCMJ1oCgK8qEPCw=="
 }
