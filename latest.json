@@ -1,19 +1,19 @@
 {
-  "version": "0.95.0-beta",
-  "title": "Canvas in your browser",
+  "version": "0.100.1-beta",
+  "title": "Hug and Fill that work",
   "node": 20,
   "files": {
     "windows": {
-      "url": "downloads/canvas-0.95.0-beta.zip",
-      "size": 2501050,
-      "sha256": "4a8c0d9da94f4dec0c18a3f8409c4b7dc0e0485254978d130968039bfabdb19b"
+      "url": "downloads/canvas-0.100.1-beta.zip",
+      "size": 2545749,
+      "sha256": "0b6a0c7539fcf3b69aee0b2fcde3983bce5c0d2e2caabb9813b2bd7e88114c92"
     },
     "linux": {
-      "url": "downloads/canvas-0.95.0-beta.zip",
-      "size": 2501050,
-      "sha256": "4a8c0d9da94f4dec0c18a3f8409c4b7dc0e0485254978d130968039bfabdb19b"
+      "url": "downloads/canvas-0.100.1-beta.zip",
+      "size": 2545749,
+      "sha256": "0b6a0c7539fcf3b69aee0b2fcde3983bce5c0d2e2caabb9813b2bd7e88114c92"
     }
   },
-  "signed": "{\"version\":\"0.95.0-beta\",\"title\":\"Canvas in your browser\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.95.0-beta.zip\",\"size\":2501050,\"sha256\":\"4a8c0d9da94f4dec0c18a3f8409c4b7dc0e0485254978d130968039bfabdb19b\"},\"linux\":{\"url\":\"downloads/canvas-0.95.0-beta.zip\",\"size\":2501050,\"sha256\":\"4a8c0d9da94f4dec0c18a3f8409c4b7dc0e0485254978d130968039bfabdb19b\"}}}",
-  "signature": "W2kv/nggYTzvJnj5b8700lgxoRY/MpboG8RQYe2dXQ49Yfd5reetkGcYYLbjXXTeGytqNH2CCMJ1oCgK8qEPCw=="
+  "signed": "{\"version\":\"0.100.1-beta\",\"title\":\"Hug and Fill that work\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.100.1-beta.zip\",\"size\":2545749,\"sha256\":\"0b6a0c7539fcf3b69aee0b2fcde3983bce5c0d2e2caabb9813b2bd7e88114c92\"},\"linux\":{\"url\":\"downloads/canvas-0.100.1-beta.zip\",\"size\":2545749,\"sha256\":\"0b6a0c7539fcf3b69aee0b2fcde3983bce5c0d2e2caabb9813b2bd7e88114c92\"}}}",
+  "signature": "Hy0At/qvj2hnPGxo+5ceFCDHUhOi9u0S1IZnBYlcVijPnBc7hpR5RW0qcdcJ7BKOR0aiivYk+GWi9TbhmVrcAg=="
 }
