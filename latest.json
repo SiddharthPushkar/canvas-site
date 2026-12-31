@@ -1,19 +1,19 @@
 {
-  "version": "0.92.0-beta",
-  "title": "Follow-ups in the chat, and side bars you can resize",
+  "version": "0.93.0-beta",
+  "title": "A setup file for Windows",
   "node": 20,
   "files": {
     "windows": {
-      "url": "downloads/canvas-0.92.0-beta.zip",
-      "size": 2494415,
-      "sha256": "8da173eb7d41a4d51bcdd55bd9efbcc613775ce5b14f822e206d6c11f99c0c6f"
+      "url": "downloads/canvas-0.93.0-beta.zip",
+      "size": 2494445,
+      "sha256": "7e85588c132f10afbaedf5b9221b55d0e99ac21f3a1fc1c44b6c1ac81e783707"
     },
     "linux": {
-      "url": "downloads/canvas-0.92.0-beta-linux-x64.tar.gz",
-      "size": 2273402,
-      "sha256": "a07b1f21fa6302f62399bb0a1ddd25a2c2add5bec5660589103ff683dca5f7f3"
+      "url": "downloads/canvas-0.93.0-beta-linux-x64.tar.gz",
+      "size": 2273432,
+      "sha256": "fccfcb8317f4dcc50e7fcb966bbc5e09fb16f262050e07a3484ed393cfa888a7"
     }
   },
-  "signed": "{\"version\":\"0.92.0-beta\",\"title\":\"Follow-ups in the chat, and side bars you can resize\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.92.0-beta.zip\",\"size\":2494415,\"sha256\":\"8da173eb7d41a4d51bcdd55bd9efbcc613775ce5b14f822e206d6c11f99c0c6f\"},\"linux\":{\"url\":\"downloads/canvas-0.92.0-beta-linux-x64.tar.gz\",\"size\":2273402,\"sha256\":\"a07b1f21fa6302f62399bb0a1ddd25a2c2add5bec5660589103ff683dca5f7f3\"}}}",
-  "signature": "CIXKm0XLBHXD+tpf4KMIPQgSKSHBMYCerHb3CwJf3sVxaCVcwrozro86O6h4j1EY2WB6VnusFcHxX11s9gvfCA=="
+  "signed": "{\"version\":\"0.93.0-beta\",\"title\":\"A setup file for Windows\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.93.0-beta.zip\",\"size\":2494445,\"sha256\":\"7e85588c132f10afbaedf5b9221b55d0e99ac21f3a1fc1c44b6c1ac81e783707\"},\"linux\":{\"url\":\"downloads/canvas-0.93.0-beta-linux-x64.tar.gz\",\"size\":2273432,\"sha256\":\"fccfcb8317f4dcc50e7fcb966bbc5e09fb16f262050e07a3484ed393cfa888a7\"}}}",
+  "signature": "JqmJkzi4q5mWBjXGVm+1kzEbwhO4iFzz/un85njH8vanl/mXxCqxO003lxRE2qtLybh3oUhUnP2J++2O7I/0BQ=="
 }
