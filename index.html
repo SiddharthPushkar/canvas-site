@@ -2353,7 +2353,7 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
       <span>© 2027 Siddharth Pushkar</span>
       <a href="#top">Back to top</a>
     </div>
-    <p class="privacy" data-name="Privacy note">This website uses Microsoft Clarity, which can set cookies, to count visits and downloads and to record clicks and scrolling. The Canvas app doesn’t use it. <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener">Microsoft’s privacy statement</a></p>
+    <p class="privacy" data-name="Privacy note">This website uses Google Analytics and Microsoft Clarity, which can set cookies, to count visits and downloads. Clarity also records clicks and scrolling. The Canvas app doesn’t use them. Read the privacy statements of <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a> and <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener">Microsoft</a>.</p>
   </footer>
   <script>
   {
@@ -2500,22 +2500,27 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
   }
   </script>
   <script defer="" src="assets/canvas-site-motion.js"></script>
-<script>(function start(project, host) {
+<script>(function start(google, project, host) {
   if (location.hostname !== host || navigator.globalPrivacyControl) return;
+  const add = (src) => { const tag = document.createElement('script'); tag.async = true; tag.src = src; document.head.append(tag); };
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', google, { allow_google_signals: false, allow_ad_personalization_signals: false }); // only to count, not for ads
+  add(`https://www.googletagmanager.com/gtag/js?id=${google}`);
   // What people type in the demo is not recorded.
   document.querySelectorAll('[contenteditable], .source').forEach((el) => el.setAttribute('data-clarity-mask', 'true'));
   window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-  const tag = document.createElement('script');
-  tag.async = true;
-  tag.src = `https://www.clarity.ms/tag/${project}`;
-  document.head.append(tag);
+  add(`https://www.clarity.ms/tag/${project}`);
   const NAMES = { setup: 'Download Windows', browser: 'Download browser', zip: 'Download ZIP' };
   document.addEventListener('click', (e) => {
     const link = e.target.closest?.('a[data-release]');
     if (!link) return;
-    window.clarity('event', NAMES[link.dataset.release] ?? 'Download');
-    window.clarity('set', 'download', link.getAttribute('href').split('/').pop());
+    const name = NAMES[link.dataset.release] ?? 'Download', file = link.getAttribute('href').split('/').pop();
+    window.gtag('event', name.toLowerCase().replaceAll(' ', '_'), { file_name: file });
+    window.clarity('event', name);
+    window.clarity('set', 'download', file);
   });
-})("1027dnwa8l3", "canvas.siddharthpushkar.com");</script>
+})("G-CY73K9Y44Q", "1027dnwa8l3", "canvas.siddharthpushkar.com");</script>
 </body>
 </html>
