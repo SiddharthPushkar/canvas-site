@@ -1558,6 +1558,8 @@ h3:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *), p:wh
 .site-footer a:hover:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { color: var(--accent,#c63f12); text-decoration: underline; text-underline-offset: 4px; }
 .site-footer .brand:hover:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { color: rgb(30, 30, 30); text-decoration: none; }
 .site-footer .bottom:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; margin-top: clamp(44px, 4.4vw, 64px); padding-top: 22px; border-top: 1px solid var(--line,#e6e6e6); font-size: 14px; color: var(--muted,#636363); }
+.site-footer .privacy:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { max-width: 62em; margin-top: 14px; font-size: 14px; color: var(--muted,#636363); text-wrap: pretty; }
+.site-footer .privacy a:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1100px) {
 .site-footer:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { width: calc(100% - 64px); }
 }
@@ -2351,6 +2353,7 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
       <span>© 2027 Siddharth Pushkar</span>
       <a href="#top">Back to top</a>
     </div>
+    <p class="privacy" data-name="Privacy note">This website uses Microsoft Clarity, which can set cookies, to count visits and downloads and to record clicks and scrolling. The Canvas app doesn’t use it. <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener">Microsoft’s privacy statement</a></p>
   </footer>
   <script>
   {
@@ -2497,5 +2500,22 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
   }
   </script>
   <script defer="" src="assets/canvas-site-motion.js"></script>
+<script>(function start(project, host) {
+  if (location.hostname !== host || navigator.globalPrivacyControl) return;
+  // What people type in the demo is not recorded.
+  document.querySelectorAll('[contenteditable], .source').forEach((el) => el.setAttribute('data-clarity-mask', 'true'));
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = `https://www.clarity.ms/tag/${project}`;
+  document.head.append(tag);
+  const NAMES = { setup: 'Download Windows', browser: 'Download browser', zip: 'Download ZIP' };
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest?.('a[data-release]');
+    if (!link) return;
+    window.clarity('event', NAMES[link.dataset.release] ?? 'Download');
+    window.clarity('set', 'download', link.getAttribute('href').split('/').pop());
+  });
+})("1027dnwa8l3", "canvas.siddharthpushkar.com");</script>
 </body>
 </html>
