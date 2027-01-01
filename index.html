@@ -1558,8 +1558,6 @@ h3:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *), p:wh
 .site-footer a:hover:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { color: var(--accent,#c63f12); text-decoration: underline; text-underline-offset: 4px; }
 .site-footer .brand:hover:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { color: rgb(30, 30, 30); text-decoration: none; }
 .site-footer .bottom:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; margin-top: clamp(44px, 4.4vw, 64px); padding-top: 22px; border-top: 1px solid var(--line,#e6e6e6); font-size: 14px; color: var(--muted,#636363); }
-.site-footer .privacy:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { max-width: 62em; margin-top: 14px; font-size: 14px; color: var(--muted,#636363); text-wrap: pretty; }
-.site-footer .privacy a:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1100px) {
 .site-footer:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { width: calc(100% - 64px); }
 }
@@ -2270,35 +2268,35 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
           
         </div>
         <div class="list" data-name="Questions">
-          <details data-name="Do I need AI to use Canvas?" open="">
+          <details name="faq" data-name="Do I need AI to use Canvas?" open="">
             <summary><span class="num" aria-hidden="true">01</span><span>Do I need AI to use Canvas?</span><span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"></path></svg></span></summary>
             <p class="answer">No. You can design a page or draw a logo by hand. To design with Claude, you log in with your own Claude account.</p>
           </details>
-          <details data-name="Which AI tools does it work with?">
+          <details name="faq" data-name="Which AI tools does it work with?">
             <summary><span class="num" aria-hidden="true">02</span><span>Which AI tools does it work with?</span><span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"></path></svg></span></summary>
             <p class="answer">Claude Code, Antigravity and Gemini CLI. A plugin for ChatGPT and Codex is still experimental. You decide which of them can see what you select.</p>
           </details>
-          <details data-name="Where are my designs?">
+          <details name="faq" data-name="Where are my designs?">
             <summary><span class="num" aria-hidden="true">03</span><span>Where are my designs?</span><span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"></path></svg></span></summary>
             <p class="answer">In a folder on your computer. Each web frame is an HTML file, so you can open it in any browser or code editor. On Windows, you can choose another folder on the home page.</p>
           </details>
-          <details data-name="Does Canvas upload my work?">
+          <details name="faq" data-name="Does Canvas upload my work?">
             <summary><span class="num" aria-hidden="true">04</span><span>Does Canvas upload my work?</span><span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"></path></svg></span></summary>
             <p class="answer">Not unless you share or publish it. Canvas runs on your computer and goes online for fonts, for updates and to count how many people use it. The count holds nothing about you or your designs, and you can turn it off in Settings. If you use an AI tool, it reads the frames it works on.</p>
           </details>
-          <details data-name="Can I bring in designs from Figma?">
+          <details name="faq" data-name="Can I bring in designs from Figma?">
             <summary><span class="num" aria-hidden="true">05</span><span>Can I bring in designs from Figma?</span><span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"></path></svg></span></summary>
             <p class="answer">Yes. Import a <code>.fig</code> file, or copy layers in Figma and paste them into Canvas. You can also copy a drawing back to Figma.</p>
           </details>
-          <details data-name="Can I work with other people?">
+          <details name="faq" data-name="Can I work with other people?">
             <summary><span class="num" aria-hidden="true">06</span><span>Can I work with other people?</span><span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"></path></svg></span></summary>
             <p class="answer">Yes. Press Share to work live on the same network, or sync a file through GitHub. Everyone needs Canvas. Working live over the internet needs your own relay server for now.</p>
           </details>
-          <details data-name="Why does my computer warn me about it?">
+          <details name="faq" data-name="Why does my computer warn me about it?">
             <summary><span class="num" aria-hidden="true">07</span><span>Why does my computer warn me about it?</span><span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"></path></svg></span></summary>
             <p class="answer">Canvas is new and isn’t signed yet, so Windows and macOS don’t recognize it. On Windows, choose “More info”, then “Run anyway”. On a Mac, press “Open Anyway” in System Settings, under “Privacy &amp; Security”. Only do this for a file you downloaded from this page.</p>
           </details>
-          <details data-name="Does it work on a Mac?">
+          <details name="faq" data-name="Does it work on a Mac?">
             <summary><span class="num" aria-hidden="true">08</span><span>Does it work on a Mac?</span><span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"></path></svg></span></summary>
             <p class="answer">Yes, but it hasn’t been tested much there yet. Canvas is made and tested on Windows 11, so you may find a few rough edges on a Mac.</p>
           </details>
@@ -2353,7 +2351,6 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
       <span>© 2027 Siddharth Pushkar</span>
       <a href="#top">Back to top</a>
     </div>
-    <p class="privacy" data-name="Privacy note">This website uses Google Analytics and Microsoft Clarity, which can set cookies, to count visits and downloads. Clarity also records clicks and scrolling. The Canvas app doesn’t use them. Read the privacy statements of <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a> and <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener">Microsoft</a>.</p>
   </footer>
   <script>
   {

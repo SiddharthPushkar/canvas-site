@@ -30,13 +30,11 @@
   font: 700 11px/1.2 "DM Sans", sans-serif;
 }
 .ways .workflow-playback:hover { background: #f9efea; border-color: #a75a40; }
-.ways .example[data-motion-playback] *,
-.ways .example[data-motion-playback]::after { animation-iteration-count: 1; animation-fill-mode: both; }
-.ways .example[data-motion-playback]::after { animation-fill-mode: forwards; }
+.ways .example[data-motion-playback="complete"] *,
+.ways .example[data-motion-playback="complete"]::after { animation-iteration-count: 1; animation-fill-mode: both; }
+.ways .example[data-motion-playback="complete"]::after { animation-fill-mode: forwards; }
 .ways .example:is([data-motion-playback="ready"], [data-motion-playback="paused"]) *,
 .ways .example:is([data-motion-playback="ready"], [data-motion-playback="paused"])::after { animation-play-state: paused; }
-.ways .example.motion-restart *,
-.ways .example.motion-restart::after { animation-name: none !important; }
 
 .features .version-preview-controls {
   display: flex;

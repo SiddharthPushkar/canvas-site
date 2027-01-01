@@ -125,6 +125,7 @@
     }
   }
 
+  // The demos play over and over until someone pauses them. “complete” is for people who want no motion: it shows the end.
   document.querySelectorAll('.ways .example:is(.select-ask, .side-by-side, .ask-inside)').forEach(example => {
     const control = document.createElement('button');
     control.type = 'button';
@@ -133,7 +134,7 @@
     example.setAttribute('role', 'group');
     for (const child of example.children) child.setAttribute('aria-hidden', 'true');
     example.append(control);
-    const labels = { ready: 'Play demo', playing: 'Pause demo', paused: 'Resume demo', complete: 'Replay demo' };
+    const labels = { ready: 'Play demo', playing: 'Pause demo', paused: 'Resume demo', complete: '' };
 
     function playback(state) {
       example.dataset.motionPlayback = state;
@@ -142,13 +143,7 @@
 
     playback(reduced.matches ? 'complete' : 'ready');
     control.addEventListener('click', () => {
-      const state = example.dataset.motionPlayback;
-      if (state === 'complete') {
-        example.classList.add('motion-restart');
-        example.getBoundingClientRect();
-        example.classList.remove('motion-restart');
-      }
-      playback(state === 'playing' ? 'paused' : 'playing');
+      playback(example.dataset.motionPlayback === 'playing' ? 'paused' : 'playing');
     });
     example.addEventListener('animationstart', event => {
       if (event.animationName !== 'example-progress' || example.dataset.motionPlayback !== 'complete') return;
@@ -156,25 +151,19 @@
         if (Number.isFinite(animation.effect.getComputedTiming().endTime)) animation.finish();
       }
     });
-    example.addEventListener('animationend', event => {
-      if (event.animationName === 'example-progress' && event.target === example) playback('complete');
-    });
     reduced.addEventListener('change', () => {
       control.hidden = reduced.matches;
-      playback('complete');
+      playback(reduced.matches ? 'complete' : 'playing');
     });
     onceVisible(example, () => {
       if (example.dataset.motionPlayback === 'ready') playback('playing');
     });
   });
-  // A click or radio key selects the workflow, so moving across choices cannot interrupt playback.
+  // A demo that is chosen starts from the beginning, also when it was paused before.
   document.querySelectorAll('.ways .choices').forEach(choices => {
     choices.addEventListener('change', () => {
-      if (matchMedia('(max-width:850px)').matches) return;
-      choices.querySelectorAll('label:has(input:not(:checked)) + .example[data-motion-playback="playing"]').forEach(example => {
-        example.dataset.motionPlayback = 'complete';
-        example.querySelector('.workflow-playback').textContent = 'Replay demo';
-      });
+      const example = choices.querySelector('label:has(input:checked) + .example[data-motion-playback="paused"]');
+      example?.querySelector('.workflow-playback').click();
     });
   });
 
