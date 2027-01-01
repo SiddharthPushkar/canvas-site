@@ -107,9 +107,6 @@
     :where(.topbar, .intro.dotted) .demo{margin-top:clamp(38px,3.8vw,60px)}
     :where(.topbar, .intro.dotted) .caption{margin-top:23px;color:var(--muted);font-size:15px;text-align:center;text-wrap:balance}
     :where(.topbar, .intro.dotted) .caption strong{color:var(--ink)}
-    :where(.topbar, .intro.dotted) .lesson{display:flex;gap:14px;align-items:center;margin-bottom:16px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:16px}
-    :where(.topbar, .intro.dotted) .lesson p{color:var(--muted);font-size:15px}
-    :where(.topbar, .intro.dotted) .lesson .next{margin-left:auto}
     :where(.topbar, .intro.dotted) .dismiss{font:400 24px/1.2 Arial;width:32px;height:32px;border-radius:50%;flex:none}
     :where(.topbar, .intro.dotted) .dismiss:hover{background:var(--field)}
     /* The editor in the demo */
@@ -303,8 +300,6 @@
       :where(.topbar, .intro.dotted) .mast,:where(.topbar, .intro.dotted) .demo{width:calc(100% - 36px)}
       :where(.topbar, .intro.dotted) .your-cursor b{font-size:12px;padding:3px 8px}
       :where(.topbar, .intro.dotted) .pitch p{max-width:31em}
-      :where(.topbar, .intro.dotted) .lesson{flex-wrap:wrap;gap:10px}
-      :where(.topbar, .intro.dotted) .lesson .next{margin:0 auto 0 0}
     }
     @media(max-width:650px){
       .intro.dotted{padding:42px 0 26px}
@@ -329,7 +324,6 @@
       :where(.topbar, .intro.dotted) .board{--l:14px;--r:14px;height:calc(92vw + 49px)}
       :where(.topbar, .intro.dotted) .caption{font-size:14px;padding-inline:10px}
       :where(.topbar, .intro.dotted) .demo .window{border-radius:11px}
-      :where(.topbar, .intro.dotted) .lesson>div{width:100%}
     }
     @media(max-width:370px){:where(.topbar, .intro.dotted) .tool{width:28px}:where(.topbar, .intro.dotted) .actions .button{width:86%}:where(.topbar, .intro.dotted) .your-cursor b{display:none}}
     :where(.topbar, .intro.dotted) .pitch{position:relative}
@@ -1633,15 +1627,9 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
         <p>Describe a page to Claude, then edit it visually in Canvas. <br>Every change goes straight into your HTML file.</p>
         <div class="actions">
           <a class="button primary" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>Download Canvas</a>
-          <button class="button second" type="button" id="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 20 12 6 20Z" fill="currentColor"></path></svg>See how it works</button>
         </div>
       </div>
       <div id="demo" class="demo" role="region" aria-label="Interactive Canvas example">
-        <div class="lesson" hidden="">
-          <div aria-live="polite"><strong></strong><p></p></div>
-          <button type="button" class="next button dark">Next</button>
-          <button type="button" class="dismiss" aria-label="Close walkthrough">×</button>
-        </div>
         <div class="window" data-name="Alpine Journal editor">
           <div class="topline">
             <span class="menu">File</span><span class="menu">View</span><strong>Alpine Journal <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.500L8 9.500l3-3"></path></svg></strong><span class="at">Home</span>
@@ -2458,43 +2446,10 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
     };
     render();
 
-    const lesson = $('.lesson'), next = $('.next');
-    const steps = [
-      ['1 of 3 · Start with a prompt', '“Claude, create a Swiss Alps travel journal with a full-width photo and a big headline.” Here’s the sample draft.', 'Edit the draft'],
-      ['2 of 3 · Make it yours', 'Type a new headline directly on the photo. Try changing its font, size or color in Design.', 'See HTML'],
-      ['3 of 3 · See your HTML', 'This is the code for your headline. Copy it, or switch back to Design to keep editing.', 'Finish']
-    ];
-    let step = 0;
-    function closeTour() {
-      lesson.hidden = true;
-      preview(false);
-      showCode(false);
-      $('#tour').focus({preventScroll:true});
-    }
-    function tour(index) {
-      if (index === steps.length) return closeTour();
-      step = index;
-      lesson.hidden = false;
-      preview(false);
-      showCode(index === 2);
-      $('.lesson strong').textContent = steps[index][0];
-      $('.lesson p').textContent = steps[index][1];
-      next.textContent = steps[index][2];
-      $('#demo').scrollIntoView({block:'start'});
-      if (index === 1) {
-        headline.focus({preventScroll:true});
-        getSelection().selectAllChildren(headline);
-      } else next.focus({preventScroll:true});
-      if (index === 2 && matchMedia('(max-width:650px)').matches) $('.source').scrollIntoView({block:'center'});
-    }
-    $('#tour').onclick = () => tour(0);
-    next.onclick = () => tour(step+1);
-    $('.lesson .dismiss').onclick = closeTour;
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
       if (!picker.hidden) openPicker(false);
       else if (board.classList.contains('full')) preview(false);
-      else if (!lesson.hidden) closeTour();
     });
     intro.querySelectorAll('.copy').forEach(button => {
       const original = button.textContent;

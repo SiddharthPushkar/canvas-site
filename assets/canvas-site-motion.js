@@ -30,11 +30,7 @@
       enter(hero.querySelector('#promise'), 440, 10);
       enter(hero.querySelector('.pitch > p'), 290, 5, 55);
     });
-    const lesson = hero.querySelector('.lesson');
     hero.addEventListener('click', event => {
-      if (event.target.closest('#tour, .lesson .next') && lesson && !lesson.hidden) {
-        enter(lesson.querySelector('[aria-live]'), 200, 4);
-      }
       const panel = event.target.closest('[data-view]')?.dataset.view;
       if (panel) enter(hero.querySelector(panel === 'code' ? '.source' : '.settings'), 170, 3);
     });
