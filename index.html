@@ -1118,6 +1118,8 @@ h2:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Ca
 .content:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *) { align-self: center; }
 h2:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *), h3:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *) { font: 700 clamp(40px, 4.5vw, 66px) / 1.06 "DM Sans", "Segoe UI", sans-serif; letter-spacing: -0.055em; }
 .intro:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *) { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.5; letter-spacing: -0.019em; color: var(--muted,#636363); margin: 18px 0px 34px; max-width: 29em; text-wrap: pretty; }
+.beta-note:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *) { width: min(100%, 572px); margin: 0px 0px 28px; padding: 16px 20px; border: 1px solid rgb(239, 211, 196); border-radius: 14px; background: rgb(255, 255, 255); font-size: 16px; line-height: 1.5; color: var(--muted,#636363); }
+.beta-note strong:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *) { color: var(--ink,#1e1e1e); }
 .packages:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *) { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: min(100%, 572px); }
 .package:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *) { text-align: center; font-size: 14px; line-height: 1.55; color: var(--muted,#636363); }
 .button:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *) { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 12px 15px; margin: 0px 0px 14px; border: 1px solid rgb(208, 208, 208); border-radius: 999px; text-decoration: none; color: rgb(30, 30, 30); background: white; font-size: 16px; font-weight: 700; letter-spacing: -0.025em; transition: transform 0.16s, background 0.16s; }
@@ -1149,6 +1151,7 @@ code:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download 
 .delivery:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *) { width: min(62%, 260px); margin: auto; }
 .intro:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *) { margin: 16px auto 28px; text-wrap: balance; }
 .packages:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *), details:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *) { margin: auto; }
+.beta-note:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *) { margin: 0px auto 28px; text-align: left; }
 details:where([data-part="05 - Download Canvas-3.html"], [data-part="05 - Download Canvas-3.html"] *) { text-align: left; }
 }
 @media (max-width: 560px) {
@@ -1907,6 +1910,10 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
       <img class="delivery" loading="lazy" width="1100" height="1100" src="assets/canvas-parachute-kitten-ink.webp" alt="A kitten delivers a download by parachute."><div class="content">
         <h2 id="download-title">Download Canvas</h2>
         <p class="intro">Install the Windows app or run Canvas in your browser. Your designs stay on your computer.</p>
+        <div class="beta-note" data-name="Beta note">
+          <p><strong>Before you download</strong></p>
+          <p>Canvas works well with AI agents, but editing by hand still has a lot of bugs. I’m redesigning it to work properly with HTML. It will take some time.</p>
+        </div>
         <div class="packages">
           <div class="package" data-name="Windows installer">
             <a class="button primary" href="downloads/canvas-0.100.1-beta-setup.exe" data-release="setup" download="" aria-describedby="windows-info">
