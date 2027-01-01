@@ -1,0 +1,87 @@
+/* Feedback for the site's existing controls. */
+:is(a.button, button.button, .roadmap-cta, button.try, .version-preview-controls button, .workflow-playback) {
+  transition: scale 130ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+}
+:is(a.button, button.button, .roadmap-cta, button.try, .version-preview-controls button, .workflow-playback):active {
+  scale: .975;
+}
+:is(.problem button.try, .ways .workflow-playback, .features .version-preview-controls button,
+    .site-footer a, .roadmap-cta, .faq summary, #download summary):focus-visible {
+  outline: 2px solid #147dcc;
+  outline-offset: 4px;
+}
+.problem .try { background: none; border: 0; cursor: pointer; padding: 0 2px; }
+.problem .try svg { width: 17px; height: 17px; transition: transform 180ms ease-out; }
+.problem .cover.dragging .movable { box-shadow: 0 0 0 2px #0d99ff, 0 4px 14px #10182650; }
+.problem .source output { font-variant-numeric: tabular-nums; }
+.ways .example[data-motion-playback] { pointer-events: auto; }
+.ways .workflow-playback {
+  position: absolute;
+  z-index: 5;
+  top: 11px;
+  right: 13px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid #bfb9b2;
+  border-radius: 30px;
+  background: #fff;
+  color: #5d392e;
+  cursor: pointer;
+  font: 700 11px/1.2 "DM Sans", sans-serif;
+}
+.ways .workflow-playback:hover { background: #f9efea; border-color: #a75a40; }
+.ways .example[data-motion-playback] *,
+.ways .example[data-motion-playback]::after { animation-iteration-count: 1; animation-fill-mode: both; }
+.ways .example[data-motion-playback]::after { animation-fill-mode: forwards; }
+.ways .example:is([data-motion-playback="ready"], [data-motion-playback="paused"]) *,
+.ways .example:is([data-motion-playback="ready"], [data-motion-playback="paused"])::after { animation-play-state: paused; }
+.ways .example.motion-restart *,
+.ways .example.motion-restart::after { animation-name: none !important; }
+
+.features .version-preview-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line, #e6e6e6);
+}
+.features .version-preview-controls button {
+  padding: 5px 13px;
+  min-height: 34px;
+  border: 1px solid var(--line, #e6e6e6);
+  border-radius: 999px;
+  background: var(--panel, #fff);
+  color: var(--ink, #1e1e1e);
+  cursor: pointer;
+  font: 700 13px/1.3 "DM Sans", sans-serif;
+}
+.features .version-preview-controls button:hover { border-color: #8bbce6; }
+.features .version-preview-controls button[aria-pressed="true"] { color: #17476d; border-color: #85b3d8; background: #edf6ff; }
+
+@media (hover: hover) and (pointer: fine) {
+  .compare tbody tr:hover > :is(th, td) { box-shadow: inset 0 0 0 80px #0d99ff0a; }
+  .roadmap-cta svg, .finale .button svg, .intro .button.primary svg { transition: translate 170ms ease-out; }
+  .roadmap-cta:hover svg { translate: 3px 0; }
+  :is(.finale .button, .intro .button.primary):hover svg { translate: 0 2px; }
+}
+@media (max-width: 620px) {
+  .ways .workflow-playback { top: auto; bottom: 8px; right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(a.button, button.button, .roadmap-cta, button.try, .version-preview-controls button,
+      .workflow-playback, .problem .try svg, .roadmap-cta svg, .finale .button svg, .intro .button.primary svg) {
+    transition: none;
+  }
+  :is(a.button, button.button, .roadmap-cta, button.try, .version-preview-controls button):active { scale: none; }
+  :is(.roadmap-cta, .finale .button, .intro .button.primary):hover svg { translate: none; }
+}
+
+/* Opening “How to install”. These are here and not in the section's frame, since Canvas leaves rules for an open element out of the main page. */
+#download details[open] summary svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  #download details[open] summary:hover svg { translate: 0 -2px; }
+  #download details { interpolate-size: allow-keywords; }
+  #download details::details-content { height: 0; overflow: clip; transition: height .28s cubic-bezier(.2, .7, .25, 1), content-visibility .28s allow-discrete; }
+  #download details[open]::details-content { height: auto; }
+}
