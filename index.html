@@ -1557,7 +1557,13 @@ h3:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *), p:wh
 .site-footer li a:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { display: inline-block; padding: 4px 0px; }
 .site-footer a:hover:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { color: var(--accent,#c63f12); text-decoration: underline; text-underline-offset: 4px; }
 .site-footer .brand:hover:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { color: rgb(30, 30, 30); text-decoration: none; }
-.site-footer .bottom:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; margin-top: clamp(44px, 4.4vw, 64px); padding-top: 22px; border-top: 1px solid var(--line,#e6e6e6); font-size: 14px; color: var(--muted,#636363); }
+.site-footer .bottom:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 28px; margin-top: clamp(44px, 4.4vw, 64px); padding-top: 22px; border-top: 1px solid var(--line,#e6e6e6); font-size: 14px; color: var(--muted,#636363); }
+.site-footer .privacy:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { flex: 1 1 0%; }
+.site-footer .privacy summary:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { width: fit-content; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 4px; }
+.site-footer .privacy summary:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *)::-webkit-details-marker { display: none; }
+.site-footer .privacy summary:hover:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { color: var(--accent,#c63f12); }
+.site-footer .privacy p:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { max-width: 50em; margin-top: 8px; text-wrap: pretty; }
+.site-footer .privacy a:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 1100px) {
 .site-footer:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { width: calc(100% - 64px); }
 }
@@ -1566,6 +1572,7 @@ h3:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *), p:wh
 .site-footer .top:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { grid-template-columns: 1fr 1fr; gap: 34px 24px; }
 .site-footer .intro-block:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { grid-column: 1 / -1; }
 .site-footer li a:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { padding: 6px 0px; }
+.site-footer .privacy:where([data-part="11 - Footer.html"], [data-part="11 - Footer.html"] *) { order: 1; flex-basis: 100%; }
 }
 </style><meta name="canvas-main" content="yes"><style data-part="03 - What is Canvas-3 - Overview v1.html">
 *:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 - What is Canvas-3 - Overview v1.html"] *) { box-sizing: border-box; }
@@ -2349,6 +2356,10 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
     </div>
     <div class="bottom">
       <span>© 2027 Siddharth Pushkar</span>
+      <details class="privacy" data-name="Privacy note">
+        <summary>Privacy</summary>
+        <p>This website uses Google Analytics and Microsoft Clarity to count visits and downloads. Clarity also records clicks and scrolling. Both can set cookies. The Canvas app doesn’t use them. Read more from <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a> and <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener">Microsoft</a>.</p>
+      </details>
       <a href="#top">Back to top</a>
     </div>
   </footer>
