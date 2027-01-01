@@ -4,22 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
-  <title>Canvas — Design websites with AI. Make them yours.</title>
-  <meta name="description" content="A canvas for designers who start with AI. Explore ideas with Claude, edit real HTML frames by hand, and keep every file on your own computer. For Windows and Mac.">
+  <title>Canvas: Design websites with AI and edit the real HTML</title>
+  <meta name="description" content="Free website design app for Windows and Mac. Ask Claude for a page, then change it visually on a canvas. Every page is an HTML file on your computer.">
   <link rel="icon" href="assets/canvas-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/canvas-icon.png">
   <link rel="canonical" href="https://canvas.siddharthpushkar.com/">
   <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Canvas">
   <meta property="og:url" content="https://canvas.siddharthpushkar.com/">
-  <meta property="og:title" content="Canvas — Design websites with AI. Make them yours.">
+  <meta property="og:title" content="Canvas: Design websites with AI. Make them yours.">
   <meta property="og:description" content="Describe a page to Claude, then edit it visually in Canvas. Every change goes straight into your HTML file.">
   <meta property="og:image" content="https://canvas.siddharthpushkar.com/assets/canvas-share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Design websites with AI. Make them yours.">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;550;700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
   <style data-canvas="variables">
     :root { --panel: #ffffff; --canvas: #eaeaea; --ink: #1e1e1e; --line: #e6e6e6; --field: #f5f5f5; --hover: #ededed; --on-accent: #ffffff; --bar: #2d2d2d; --dots: #d9d9d9; --select: #0d99ff; }
@@ -117,8 +120,8 @@
     :where(.topbar, .intro.dotted) .window{--app:var(--panel);--on:var(--ink);--soft:var(--muted);--edge:var(--line);--box:var(--field);--lit:var(--panel);--pick:var(--select);position:relative;border-radius:12px;overflow:hidden;text-align:left;background:var(--app);color:var(--on);font:500 12px/1.4 Manrope,Inter,'Segoe UI',system-ui,sans-serif;letter-spacing:0;box-shadow:0 0 0 1px #00000014,0 2px 4px #0000000a,0 32px 64px -24px #00000038}
     :where(.topbar, .intro.dotted) .window svg{flex:none}
     :where(.topbar, .intro.dotted) .window :is(.topline,.layers,.toolbar,.inspector,.picker) svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
-    :where(.topbar, .intro.dotted) .window h4{display:flex;align-items:center;justify-content:space-between;margin:0;font:inherit;font-weight:600;letter-spacing:0}
-    :where(.topbar, .intro.dotted) .window h4 span{display:flex;gap:10px}
+    :where(.topbar, .intro.dotted) .window .cap{display:flex;align-items:center;justify-content:space-between;margin:0;font:inherit;font-weight:600;letter-spacing:0}
+    :where(.topbar, .intro.dotted) .window .cap span{display:flex;gap:10px}
     :where(.topbar, .intro.dotted) .window :is(button,input,select){font:inherit;color:inherit;letter-spacing:inherit}
     :where(.topbar, .intro.dotted) .topline{display:flex;align-items:center;gap:0;height:44px;padding:0 10px 0 14px;border-bottom:1px solid var(--edge);white-space:nowrap}
     :where(.topbar, .intro.dotted) .topline .menu{margin-right:14px;font-size:13px}
@@ -141,8 +144,8 @@
     :where(.topbar, .intro.dotted) .desk{display:grid;grid-template-columns:240px minmax(0,1fr) 264px;height:716px}
     :where(.topbar, .intro.dotted) .layers,:where(.topbar, .intro.dotted) .inspector{min-width:0;overflow:hidden}
     :where(.topbar, .intro.dotted) .layers{border-right:1px solid var(--edge)}
-    :where(.topbar, .intro.dotted) .layers h4{height:38px;padding:2px 12px 0 16px}
-    :where(.topbar, .intro.dotted) .layers h4 span{gap:8px}
+    :where(.topbar, .intro.dotted) .layers .cap{height:38px;padding:2px 12px 0 16px}
+    :where(.topbar, .intro.dotted) .layers .cap span{gap:8px}
     :where(.topbar, .intro.dotted) .layers .documents{height:39px;margin-top:10px;padding-top:0;border-top:1px solid var(--edge)}
     :where(.topbar, .intro.dotted) .page{display:flex;align-items:center;justify-content:space-between;height:30px;margin:0 8px 1px;padding:0 4px 0 8px;border-radius:6px;white-space:nowrap}
     :where(.topbar, .intro.dotted) .page.on{background:var(--box);font-weight:600}
@@ -199,11 +202,11 @@
     :where(.topbar, .intro.dotted) .side{padding:7px 12px 5px;border-bottom:1px solid var(--edge)}
     :where(.topbar, .intro.dotted) .panel{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#cdcdd3 transparent}
     :where(.topbar, .intro.dotted) .picked{position:sticky;top:0;z-index:1;padding:8px 14px 0;background:var(--app)}
-    :where(.topbar, .intro.dotted) .picked h4{height:36px}
+    :where(.topbar, .intro.dotted) .picked .cap{height:36px}
     :where(.topbar, .intro.dotted) .group{padding:12px 14px;border-top:1px solid var(--edge)}
     :where(.topbar, .intro.dotted) .group.type{padding-top:11px;border-top:0}
-    :where(.topbar, .intro.dotted) .group h4{height:24px;padding-right:4px}
-    :where(.topbar, .intro.dotted) .type h4{margin-bottom:6px}
+    :where(.topbar, .intro.dotted) .group .cap{height:24px;padding-right:4px}
+    :where(.topbar, .intro.dotted) .type .cap{margin-bottom:6px}
     :where(.topbar, .intro.dotted) .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     :where(.topbar, .intro.dotted) .type>*+.rest,:where(.topbar, .intro.dotted) .type>*+.fields{margin-top:6px}
     :where(.topbar, .intro.dotted) .field,:where(.topbar, .intro.dotted) .settings select{display:flex;align-items:center;gap:4px;min-width:0;height:26px;padding:0 6px;border:0;border-radius:5px;background:var(--box);white-space:nowrap}
@@ -457,7 +460,7 @@ h3:where([data-part="02 - Show the problem-7.html"], [data-part="02 - Show the p
 .problem:where([data-part="02 - Show the problem-7.html"], [data-part="02 - Show the problem-7.html"] *) { max-width: 1248px; grid-template-columns: 1.02fr 1fr; gap: clamp(50px, 7vw, 108px); padding: clamp(64px, 6.6vw, 100px) 0px; }
 .dismiss-art:where([data-part="02 - Show the problem-7.html"], [data-part="02 - Show the problem-7.html"] *) { display: none; }
 .art:where([data-part="02 - Show the problem-7.html"], [data-part="02 - Show the problem-7.html"] *), .workspace:where([data-part="02 - Show the problem-7.html"], [data-part="02 - Show the problem-7.html"] *) { grid-area: 1 / 1; min-width: 0px; }
-.art img:where([data-part="02 - Show the problem-7.html"], [data-part="02 - Show the problem-7.html"] *) { width: 100%; display: block; mix-blend-mode: multiply; }
+.art img:where([data-part="02 - Show the problem-7.html"], [data-part="02 - Show the problem-7.html"] *) { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
 .story:where([data-part="02 - Show the problem-7.html"], [data-part="02 - Show the problem-7.html"] *) { grid-area: 1 / 2; }
 .story .intro-line:where([data-part="02 - Show the problem-7.html"], [data-part="02 - Show the problem-7.html"] *) { display: flex; align-items: center; gap: 8px; font: 700 12.5px / 1 Manrope, "Segoe UI", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent,#c63f12); margin-bottom: 18px; }
 .story .intro-line:where([data-part="02 - Show the problem-7.html"], [data-part="02 - Show the problem-7.html"] *)::before { content: ""; flex: 0 0 auto; width: 6px; height: 6px; border-radius: 999px; background: currentcolor; opacity: 0.85; }
@@ -1603,6 +1606,7 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
 }
 </style>
   <link rel="stylesheet" href="assets/canvas-site-motion.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://canvas.siddharthpushkar.com/#website","name":"Canvas","url":"https://canvas.siddharthpushkar.com/","inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://canvas.siddharthpushkar.com/#app","name":"Canvas","url":"https://canvas.siddharthpushkar.com/","description":"Free website design app for Windows and Mac. Ask Claude for a page, then change it visually on a canvas. Every page is an HTML file on your computer.","image":"https://canvas.siddharthpushkar.com/assets/canvas-share.png","applicationCategory":"DesignApplication","operatingSystem":"Windows 10, Windows 11, macOS","softwareVersion":"0.100.1-beta","downloadUrl":"https://canvas.siddharthpushkar.com/downloads/canvas-0.100.1-beta-setup.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Siddharth Pushkar"}}]}</script>
 </head>
 <body id="top">
   <header class="topbar">
@@ -1644,10 +1648,10 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
           </div>
           <div class="desk">
             <div class="layers" aria-hidden="true">
-              <h4>Pages <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg></span></h4>
+              <div class="cap">Pages <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg></span></div>
               <div class="page on">Home <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h.01M8 8h.01M12 8h.01" stroke-width="2"></path></svg></div>
               <div class="page">Journal</div>
-              <h4 class="documents">Documents <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h.01M8 8h.01M12 8h.01" stroke-width="2"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg></span></h4>
+              <div class="cap documents">Documents <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h.01M8 8h.01M12 8h.01" stroke-width="2"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg></span></div>
               <div class="page">Launch notes</div>
               <div class="holder"><div class="tabs"><span class="on">Layers</span><span>Components</span><span>Folder</span></div></div>
               <div class="tree">
@@ -1690,10 +1694,10 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
               <div class="panel">
                 <div class="picked">
                   <div class="switch tabs"><button type="button" aria-pressed="true" data-view="design">Design</button><button type="button" aria-pressed="false" data-view="code">HTML</button></div>
-                  <h4 aria-hidden="true">Heading 1 <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 9l2-2M6.500 5l1.700-1.700a2.700 2.700 0 0 1 3.900 3.900L10.500 9M9.500 11l-1.700 1.700a2.700 2.700 0 0 1-3.900-3.900L5.500 7"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V4M4.500 7L8 3.500 11.500 7"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.500" y="5.500" width="8" height="8" rx="1"></rect><path d="M10.500 5.500v-3h-8v8h3"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 4.500h11M6 4.500v-2h4v2M4 4.500l.7 9h6.600l.7-9"></path></svg></span></h4>
+                  <div class="cap" aria-hidden="true">Heading 1 <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 9l2-2M6.500 5l1.700-1.700a2.700 2.700 0 0 1 3.900 3.900L10.500 9M9.500 11l-1.700 1.700a2.700 2.700 0 0 1-3.900-3.900L5.500 7"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V4M4.500 7L8 3.500 11.500 7"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.500" y="5.500" width="8" height="8" rx="1"></rect><path d="M10.500 5.500v-3h-8v8h3"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 4.500h11M6 4.500v-2h4v2M4 4.500l.7 9h6.600l.7-9"></path></svg></span></div>
                 </div>
                 <div class="settings">
-                  <div class="group type"><h4>Typography <span><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.700"></circle><circle cx="11" cy="5" r="1.700"></circle><circle cx="5" cy="11" r="1.700"></circle><circle cx="11" cy="11" r="1.700"></circle></g></svg></span></h4>
+                  <div class="group type"><div class="cap">Typography <span><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.700"></circle><circle cx="11" cy="5" r="1.700"></circle><circle cx="5" cy="11" r="1.700"></circle><circle cx="11" cy="11" r="1.700"></circle></g></svg></span></div>
                     <select id="face" aria-label="Headline font"><option value="Georgia">Georgia</option><option value="Arial">Arial</option><option value="Courier New">Courier New</option></select>
                     <div class="fields"><span aria-hidden="true" class="field select">Regular <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.500L8 9.500l3-3"></path></svg></span><label class="field size" title="Drag the icon to change the size"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 4.500v-2h11v2M8 2.500v11M6 13.500h4"></path></svg><input type="number" id="scale" aria-label="Headline size" min="40" max="160" value="129"></label></div>
                     <div class="fields rest" aria-hidden="true"><span class="field"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 2.500h11M2.500 13.500h11M5.500 11L8 5l2.500 6M6.400 9h3.200"></path></svg><span>1</span></span><span class="field"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 2.500v11M13.500 2.500v11M5.500 11L8 5l2.500 6M6.400 9h3.200"></path></svg><span><span class="tracking">-8.38</span></span></span></div>
@@ -1705,10 +1709,10 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
                     <span class="caps">Text color</span>
                     <div class="field paint"><button type="button" class="chip" aria-label="Choose a text color" aria-expanded="false"></button><input class="hex" aria-label="Text color, hex" value="FFFFFF" maxlength="7" spellcheck="false"><span class="percent" aria-hidden="true">100 <b>%</b></span></div>
                   </div>
-                  <div class="group add" aria-hidden="true"><h4>Fill <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg></span></h4></div>
-                  <div class="group add" aria-hidden="true"><h4>Stroke <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg></span></h4></div>
-                  <div class="group add" aria-hidden="true"><h4>Effects <span><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.700"></circle><circle cx="11" cy="5" r="1.700"></circle><circle cx="5" cy="11" r="1.700"></circle><circle cx="11" cy="11" r="1.700"></circle></g></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg></span></h4></div>
-                  <div class="group add" aria-hidden="true"><h4>Motion</h4>
+                  <div class="group add" aria-hidden="true"><div class="cap">Fill <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg></span></div></div>
+                  <div class="group add" aria-hidden="true"><div class="cap">Stroke <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg></span></div></div>
+                  <div class="group add" aria-hidden="true"><div class="cap">Effects <span><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.700"></circle><circle cx="11" cy="5" r="1.700"></circle><circle cx="5" cy="11" r="1.700"></circle><circle cx="11" cy="11" r="1.700"></circle></g></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg></span></div></div>
+                  <div class="group add" aria-hidden="true"><div class="cap">Motion</div>
                     <div class="pair"><span>Appear</span><span class="field select">None <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.500L8 9.500l3-3"></path></svg></span></div>
                     <div class="pair"><span>On scroll</span><span class="field select">None <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.500L8 9.500l3-3"></path></svg></span></div>
                   </div>
@@ -1730,7 +1734,7 @@ h2:where([data-part="03 - What is Canvas-3 - Overview v1.html"], [data-part="03 
     <section class="problem" aria-labelledby="problem-title" data-part="02 - Show the problem-7.html">
       <!-- part of Website -->
       <div class="art" id="artwork">
-        <img src="assets/canvas-designer-plum-linework.webp" alt="A designer on a stepladder moves a large letter A while a robotic arm holds the cursor.">
+        <img loading="lazy" width="1100" height="1100" src="assets/canvas-designer-plum-linework.webp" alt="A designer on a stepladder moves a large letter A while a robotic arm holds the cursor.">
       </div>
       <div class="story">
         <div class="intro-line">Why I built Canvas</div>
