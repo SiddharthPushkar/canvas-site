@@ -1,19 +1,19 @@
 {
-  "version": "0.110.0-beta",
-  "title": "The count also says which country",
+  "version": "0.113.3-beta",
+  "title": "New file in the tab row, and a calmer look",
   "node": 20,
   "files": {
     "windows": {
-      "url": "downloads/canvas-0.110.0-beta.zip",
-      "size": 2569116,
-      "sha256": "f0f9370e3ded744b15c3ccb0d0780b5d953760946de2f88eee5de703d884d88d"
+      "url": "downloads/canvas-0.113.3-beta.zip",
+      "size": 2578299,
+      "sha256": "a67f2bcb949161eb79a91e90508cd9159bf182ca8440be960fe8b8f7a031ab3c"
     },
     "linux": {
-      "url": "downloads/canvas-0.110.0-beta.zip",
-      "size": 2569116,
-      "sha256": "f0f9370e3ded744b15c3ccb0d0780b5d953760946de2f88eee5de703d884d88d"
+      "url": "downloads/canvas-0.113.3-beta.zip",
+      "size": 2578299,
+      "sha256": "a67f2bcb949161eb79a91e90508cd9159bf182ca8440be960fe8b8f7a031ab3c"
     }
   },
-  "signed": "{\"version\":\"0.110.0-beta\",\"title\":\"The count also says which country\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.110.0-beta.zip\",\"size\":2569116,\"sha256\":\"f0f9370e3ded744b15c3ccb0d0780b5d953760946de2f88eee5de703d884d88d\"},\"linux\":{\"url\":\"downloads/canvas-0.110.0-beta.zip\",\"size\":2569116,\"sha256\":\"f0f9370e3ded744b15c3ccb0d0780b5d953760946de2f88eee5de703d884d88d\"}}}",
-  "signature": "kht0MaGr6XQCWc1LyqARmal/68t4miq2mtPtJrZ7knsVNxAQ6XRitg7Da+pINaYjV2WojiZK1X/Yu1dBL3YhBw=="
+  "signed": "{\"version\":\"0.113.3-beta\",\"title\":\"New file in the tab row, and a calmer look\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.113.3-beta.zip\",\"size\":2578299,\"sha256\":\"a67f2bcb949161eb79a91e90508cd9159bf182ca8440be960fe8b8f7a031ab3c\"},\"linux\":{\"url\":\"downloads/canvas-0.113.3-beta.zip\",\"size\":2578299,\"sha256\":\"a67f2bcb949161eb79a91e90508cd9159bf182ca8440be960fe8b8f7a031ab3c\"}}}",
+  "signature": "nYsR/MnzQmprzAfgc09GcQqizXR0siVaYl4DjhGRPqCeMiae/cEHWQ04SeWM+d8uaYeU4XKiusiTJ7QJyEbdBQ=="
 }
