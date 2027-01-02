@@ -1,19 +1,19 @@
 {
-  "version": "0.109.0-beta",
-  "title": "Canvas counts how many people use it",
+  "version": "0.110.0-beta",
+  "title": "The count also says which country",
   "node": 20,
   "files": {
     "windows": {
-      "url": "downloads/canvas-0.109.0-beta.zip",
-      "size": 2565476,
-      "sha256": "9738174cfe0fc6f5d2a65a614915f467bcb5fa6788360f6c96c15f56dfcc5444"
+      "url": "downloads/canvas-0.110.0-beta.zip",
+      "size": 2569116,
+      "sha256": "f0f9370e3ded744b15c3ccb0d0780b5d953760946de2f88eee5de703d884d88d"
     },
     "linux": {
-      "url": "downloads/canvas-0.109.0-beta.zip",
-      "size": 2565476,
-      "sha256": "9738174cfe0fc6f5d2a65a614915f467bcb5fa6788360f6c96c15f56dfcc5444"
+      "url": "downloads/canvas-0.110.0-beta.zip",
+      "size": 2569116,
+      "sha256": "f0f9370e3ded744b15c3ccb0d0780b5d953760946de2f88eee5de703d884d88d"
     }
   },
-  "signed": "{\"version\":\"0.109.0-beta\",\"title\":\"Canvas counts how many people use it\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.109.0-beta.zip\",\"size\":2565476,\"sha256\":\"9738174cfe0fc6f5d2a65a614915f467bcb5fa6788360f6c96c15f56dfcc5444\"},\"linux\":{\"url\":\"downloads/canvas-0.109.0-beta.zip\",\"size\":2565476,\"sha256\":\"9738174cfe0fc6f5d2a65a614915f467bcb5fa6788360f6c96c15f56dfcc5444\"}}}",
-  "signature": "AumeGFUkI7D1q+YXfxpB2sQPuJ5vvRx5SoBGsd7MKbgF+68MdZOPznbPiTlNtViG6yDS1XRGUUQHHkkMBOyODw=="
+  "signed": "{\"version\":\"0.110.0-beta\",\"title\":\"The count also says which country\",\"node\":20,\"files\":{\"windows\":{\"url\":\"downloads/canvas-0.110.0-beta.zip\",\"size\":2569116,\"sha256\":\"f0f9370e3ded744b15c3ccb0d0780b5d953760946de2f88eee5de703d884d88d\"},\"linux\":{\"url\":\"downloads/canvas-0.110.0-beta.zip\",\"size\":2569116,\"sha256\":\"f0f9370e3ded744b15c3ccb0d0780b5d953760946de2f88eee5de703d884d88d\"}}}",
+  "signature": "kht0MaGr6XQCWc1LyqARmal/68t4miq2mtPtJrZ7knsVNxAQ6XRitg7Da+pINaYjV2WojiZK1X/Yu1dBL3YhBw=="
 }
